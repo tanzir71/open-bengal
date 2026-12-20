@@ -25,3 +25,9 @@ Built docs and played the opening in Chrome without console errors. Next, replac
 Ported reference/journey net, rides, goods and tuning, re-exporting Rivers' identical RNG. Adapted the Sonargaon walk after checking Kuakata, Dhaka needs, lookdev shots and lamp shader, Sky HUD controls and the existing road batches. Added timed calls, transfers, destination selector, map bookings, daylight, needs and sleep. New lives now start on foot at Mohakhali. When the planner has no bus, a through coach fills the gap. Crossings currently consume their scheduled time. Kept existing version 1 saves.
 
 Build and Chrome ride clear. Next, truck lifts, trust and driving.
+
+## Milestone 3 · Add truck lifts, driver trust and steering
+
+Reused Dhaka driving and traffic clearance ideas, Kolkata regulars, Rangamati comfort, Rivers horn and the event stream from rides. T or Truck opens the stall. The three returning drivers remember calls and completed trips. Trucks wait for night near Dhaka. Steering follows road curvature, with player-controlled throttle, brake and lateral movement in the left lanes. Step down requests use the next safe stop. The helper can save a shifting or wet load. Built and boarded a truck in Chrome without errors.
+
+Next, deliveries, encounters, journey history and tea breaks.

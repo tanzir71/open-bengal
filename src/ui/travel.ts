@@ -2,6 +2,7 @@
 import type { Journey } from '../road/journey'
 import { dayAndTime } from '../life/roles'
 import { bangla, bar } from './pixel'
+import { truckHud } from './trucks'
 import { GAME } from './game'
 import { btn, title, body, panel, wrap, spr, glyph } from './parts'
 import { RIDES,TRAVEL as T } from '../road/tuning'
@@ -15,7 +16,7 @@ export function travelUI(j:Journey,hud:HTMLElement){
     options=j.routes(to)
     return options.map((p,i)=>{
       const l=p.legs[0],end=p.legs.at(-1)!.to
-      const line=p.legs.map(l=>RIDES[l.ride.kind].en).join(' → ')
+      const line=p.legs.map(l=>RIDES[l.ride.kind].en).join(' → ')+(l.ride.key.endsWith(':'+j.s.t)&&l.ride.leave===Math.ceil(j.s.t)+T.changeMin?' · Through booking':'')
       return `<button class="fare row g12 p-paper" data-act="buy:${i}">${spr(l.ride.kind==='coach'?'v_bus_red':'v_bus_green')}
       <span class="col g4">${title(clock(l.leave)+' · '+name(end))}${body(line+' · '+Math.round(j.net.km(j.here.id,end))+' km','mutp')}
       ${body((p.legs.length>1?'Change at '+name(l.to)+' · ':'')+'Arrive '+clock(p.arrive),'teal')}</span>${title('Tk '+p.tk)}</button>`
@@ -37,8 +38,9 @@ export function travelUI(j:Journey,hud:HTMLElement){
   function buy(i:number){return options[i]&&j.buy(options[i])}
   function controls(){
     const a=j.ticket?btn('down',j.s.down?'Stay aboard':'Get down','ink','pin'):btn('board','Departures','mustard','ticket')
-    return wrap(a+btn('sleep',j.s.sleep?'Wake up':j.s.dwell?'Leave now':j.ticket?'Sleep':'Rest','ink','moon')+
-      (!j.moving?btn('food','Tea · Tk '+T.foodTk,'ink','food')+btn('water','Tk '+T.waterTk,'ink','water'):btn('look','Look','ink','map'))+btn('pause','Pause','ink','pause'),'actions')
+    const truck=j.s.truck
+    return wrap(a+(!truck&&!j.ticket?btn('truck','Truck','ink','truck'):'')+(truck?.mode==='driver'?'':btn('sleep',j.s.sleep?'Wake up':j.s.dwell?'Leave now':j.ticket?'Sleep':'Rest','ink','moon'))+
+      (!j.moving?btn('food','Tea · Tk '+T.foodTk,'ink','food')+btn('water','Tk '+T.waterTk,'ink','water'):truck?.mode==='sacks'?'':btn('look','Look','ink','map'))+btn('pause','Pause','ink','pause'),'actions')
   }
   function update(t:number,force=false){
     if(!force&&t<next)return
@@ -48,9 +50,10 @@ export function travelUI(j:Journey,hud:HTMLElement){
     if(force||last!==key){
       last=key
       hud.innerHTML=panel('ink',wrap(bangla(j.here.bn,14)+title(j.here.en,'must'))+'<span id="time" class="t-body"></span>','col g6 sign')+
-        '<div id="trip"></div><div id="needs" class="p-ink col g4"></div>'+controls()
+        '<div id="truck" class="p-ink col g6"></div><div id="trip"></div><div id="needs" class="p-ink col g4"></div>'+controls()
     }
     const set=(id:string,html:string)=>{const el=hud.querySelector('#'+id)!;if(el.innerHTML!==html)el.innerHTML=html}
+    set('truck',truckHud(j))
     set('time',dayAndTime(s.t)+' · Tk '+c.Tk)
     set('needs',s.needs.map((v,i)=>`<span class="row g8" aria-label="${GAME.meters[i][0]}">${glyph(GAME.meters[i][0])}${bar(v,GAME.meters[i][1],8)}</span>`).join(''))
     if(j.ticket){

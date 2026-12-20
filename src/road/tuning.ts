@@ -37,3 +37,6 @@ export const TRAVEL = {
   stopViewM: 48, busViewM: 62, lookM: 16, minStepS: 1/60, noticeS: 7,
   pullOverM: 1.4, lightLengthM: 22, lightWidthM: 7
 }
+
+export const DRIVE={waitMin:40,brakeMps2:54,accelMps2:21,coastMps2:4,gripPerS:6,lateralMps:4.2,shoulderM:1.1,
+turnMps:95,gapShare:.68,brakeLoss:.1,shiftLoss:.28,damageShare:.12,delayMin:3,loosenPerS:.001,clearanceM:24}

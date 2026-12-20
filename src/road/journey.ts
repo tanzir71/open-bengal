@@ -1,8 +1,9 @@
 // From reference/journey/rides.js and src/sim/ride.ts. Keep tickets and stopovers on the one life.
 import type { Life } from '../life/life'
 import { makeNet } from './net'
-import { departures, plan, schedule, fare, type Plan, type Call, type Ticket } from './rides'
-import { RIDES, TRAVEL as T } from './tuning'
+import { tripState,drive,nightWait,spill } from './truck'
+import { events,departures, plan, schedule, fare, type Plan, type Call, type Ticket } from './rides'
+import { RIDES, TRUST, DRIVE, TRAVEL as T } from './tuning'
 import { board,step,type Ride } from '../sim/ride'
 import { station, feet, walk } from '../sim/walk'
 import type { Roads } from '../world/roads'
@@ -10,7 +11,7 @@ import { clamp } from '../world/world'
 import { ROAD,type Note } from '../life/notes'
 
 export function roadState(){
-  return {t:400,stop:'mohakhali',ride:null as Pick<Ride,'from'|'to'|'model'|'d'|'flow'>|null,
+  return {...tripState(),t:400,stop:'mohakhali',ride:null as Pick<Ride,'from'|'to'|'model'|'d'|'flow'>|null,
     feet:feet(),needs:[1,1,1],tickets:[] as Ticket[],dwell:0,sleep:false,down:false}
 }
 export class Journey {
@@ -20,6 +21,7 @@ export class Journey {
   keys=new Set<string>()
   look=false
   slow=false
+  horn=(_ok:boolean)=>{}
   onChange=()=>{}
   get s(){return this.life.road}
   get here(){return this.net.by[this.s.stop]}
@@ -29,7 +31,7 @@ export class Journey {
   get dest(){return this.s.tickets.at(-1)?.to||this.s.stop}
   get where(){return this.ticket?'To '+this.net.by[this.dest].en:this.here.en}
   get goal(){
-    const key=this.s.dwell?'call':this.s.down?'down':this.ticket?'coach':'stop'
+    const key=this.s.dwell?'call':this.s.sleep?'sleep':this.s.truck?(this.s.event?.kind||this.s.truck.mode):this.s.down?'down':this.ticket?'coach':'stop'
     const at=this.moving?this.net.by[this.ride.to]:this.here
     return {kind:'arrive',stayS:T.noticeS,bn:at.bn,place:(this.moving?'To ':'')+at.en,...ROAD[key]} satisfies Note
   }
@@ -39,6 +41,7 @@ export class Journey {
     return this.site.spot(f.a,this.site.half+4+f.b)
   }
   get hour(){return this.s.t/60%24}
+  get season(){return ['winter','summer','monsoon','autumn'][Math.floor(this.s.t/1440)%4]}
   get mood(){
     const h=this.hour
     return h<T.dawnHour||h>=T.nightHour?'night':h<T.fogHour?'fogm':h<T.morningHour||h>=T.duskHour?'dawn':'day'
@@ -107,6 +110,10 @@ export class Journey {
     const s=this.s,l=this.leg!,t=this.ticket!
     s.dwell=0
     this.advance(Math.max(0,l.leave-s.t))
+    if(s.truck)this.advance(nightWait(this))
+    s.elapsed=0
+    s.event=null
+    s.events=events(this.life.seed,t.ride,l,this.season).filter(e=>s.truck&&s.truck.mode!=='sacks'&&['rain','shift','gap'].includes(e.kind))
     if(l.note==='ferry'||l.note==='border'){
       this.advance(Math.max(0,l.arrive-s.t))
       this.arrive()
@@ -117,6 +124,8 @@ export class Journey {
   }
   leave(){
     const s=this.s
+    s.event=null
+    s.truck=null
     s.tickets=[]
     s.dwell=0
     s.sleep=s.down=false
@@ -127,8 +136,12 @@ export class Journey {
     const s=this.s,t=this.ticket!,l=t.legs.shift()!
     s.stop=l.to
     this.site=station(this.roads,this.here)
-    if(!t.legs.length)s.tickets.shift()
-    const call=t.ride.kind==='local'||this.here.kind!=='food'||!!l.note||!t.legs.length
+    if(!t.legs.length){
+      s.tickets.shift()
+      if(s.truck&&s.truck.mode!=='sacks')s.trust[s.truck.id]+=TRUST.perTrip
+    }
+    s.event=null
+    const call=!!s.down||t.ride.kind!=='truck'&&(t.ride.kind==='local'||this.here.kind!=='food'||!!l.note||!t.legs.length)
     if(!this.ticket||s.down&&call)return this.leave()
     if(!call)return this.depart()
     s.dwell=Math.max(l.stop,this.leg!.leave-s.t,1)
@@ -148,7 +161,24 @@ export class Journey {
       return
     }
     const r=this.ride,d=r.d
-    const more=step(this.roads,r,dt,this.slow||this.look,RIDES[this.ticket!.ride.kind].kmh/0.6)
+    const truck=s.truck
+    if(s.events.length&&!s.event&&d/(r.km*100)>=s.events[0].at){
+      s.event=s.events.shift()!
+      s.elapsed=0
+      s.sleep=false
+      this.onChange()
+    }
+    if(s.event&&(s.elapsed+=dt)>=s.event.secs){
+      if(truck&&['rain','shift'].includes(s.event.kind))spill(this)
+      s.event=null
+      this.onChange()
+    }
+    if(truck&&truck.mode!=='sacks'){
+      truck.ropes=clamp(truck.ropes-dt*DRIVE.loosenPerS)
+      if(!truck.ropes){spill(this);truck.ropes=.5}
+    }
+    const cruise=truck?.mode==='driver'?drive(truck,r,this.keys,dt):RIDES[this.ticket!.ride.kind].kmh/.6
+    const more=step(this.roads,r,dt,this.slow||this.look||!!s.event,cruise,truck?.offset||0,truck?.turn||0)
     this.advance((r.d-d)*this.leg!.km/Math.max(.1,r.km*100-24)*60/RIDES[this.ticket!.ride.kind].kmh)
     if(!more)this.arrive()
   }

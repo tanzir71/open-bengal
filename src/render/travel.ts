@@ -46,6 +46,12 @@ export function travelView(j:Journey,scene:Scene){
     if(!j.moving)stop()
     else{
       b.put(r.model,p.x,p.y,p.z,p.yaw,1.12,1.12,p.pitch)
+      const truck=j.s.truck
+      if(truck){
+        const off=truck.mode==='helper'?1.4:0,z=truck.mode==='sacks'?-1.5:1.65
+        b.put('sacks',p.x-Math.sin(p.yaw),p.y+1.55,p.z-Math.cos(p.yaw),p.yaw,1.05)
+        if(truck.mode!=='driver')b.put('helper_'+j.life.who,p.x+Math.sin(p.yaw)*z+Math.cos(p.yaw)*off,p.y+(off?.52:2.1),p.z+Math.cos(p.yaw)*z-Math.sin(p.yaw)*off,p.yaw,1.05)
+      }
       beam.position.set(p.x,p.y+.12,p.z)
       beam.rotation.set(p.pitch,p.yaw,0,'YXZ')
       traffic(r,car)

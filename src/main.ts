@@ -9,6 +9,9 @@ import { makeLost } from './life/lost'
 import { arriving, paused, reminding } from './life/notes'
 import { autosave, makeSaves } from './life/save'
 import { makeStage } from './life/stage'
+import { Sound } from './audio/sound'
+import { callGap } from './road/truck'
+import { truckUI } from './ui/trucks'
 import { Journey } from './road/journey'
 import { travelView } from './render/travel'
 import { travelUI } from './ui/travel'
@@ -30,7 +33,11 @@ const resumeAt = life.role
 // A closed tab can leave the purse in the trade. Settle it once before any new visit.
 leave(life)
 const j=new Journey(roads,life)
-const hud=document.getElementById('hud')!,ui=travelUI(j,hud)
+const sound=new Sound()
+addEventListener('pointerdown',()=>sound.init(),{once:true})
+addEventListener('keydown',()=>sound.init(),{once:true})
+j.horn=ok=>sound.horn(ok)
+const hud=document.getElementById('hud')!,ui=travelUI(j,hud),trucks=truckUI(j)
 await world.prepare(j.point.x,j.point.z)
 const scene=new Scene(world,box),{focus,draw}=travelView(j,scene)
 scene.stream(focus(),true)
@@ -141,7 +148,10 @@ function be(id:string){
 }
 function action(a:string){
   const [cmd,id]=a.split(':')
-  if(cmd==='board'){ render('board');bar.innerHTML=ui.terminal(id||'') }
+  if(cmd==='truck'){render('truck');bar.innerHTML=trucks.screen(id)}
+  else if(cmd==='mount'){if(trucks.take(id))be('road');else note.show({kind:'remind',goal:'Take a free lift as helper instead.',stayS:4,keys:[]})}
+  else if(['hold','wave','ropes','horn'].includes(cmd))callGap(j,cmd==='wave'?'go':cmd)
+  else if(cmd==='board'){ render('board');bar.innerHTML=ui.terminal(id||'') }
   else if(cmd==='buy'){
     if(ui.buy(Number(id)))be('road')
     else note.show({kind:'remind',goal:'You need more taka for this fare.',keys:[],stayS:4})
@@ -150,6 +160,7 @@ function action(a:string){
     if(j.s.dwell)j.leave()
     else {j.s.down=!j.s.down;onRoad()}
   }else if(cmd==='sleep'){
+    if(j.s.truck?.mode==='driver')return
     if(j.s.dwell)j.depart()
     else if(j.moving){j.s.sleep=!j.s.sleep;onRoad()}
     else{j.s.sleep=true;j.advance(T.sleepMin);j.s.sleep=false;onRoad()}
@@ -176,7 +187,7 @@ function action(a:string){
       if(returnTo==='title')render('title')
       else if(returnTo==='pause')render('pause')
       else be(returnTo)
-    }else if(screen==='pause'||screen==='board')render('')
+    }else if(screen==='pause'||screen==='board'||screen==='truck')render('')
     else render('title')
   }else if(cmd==='map'||cmd==='trades'){
     if(!['map','trades','failed'].includes(screen)){
@@ -227,6 +238,11 @@ addEventListener('keydown',e=>{
   if(!screen){
     lost.touch(sec())
     j.keys.add(k)
+    if(j.s.truck){
+      if(k==='KeyR')action('ropes')
+      if(k==='KeyH')action('horn')
+      if(j.s.truck.mode==='helper'&&j.s.event?.kind==='gap'&&(k==='KeyA'||k==='KeyD'))action(k==='KeyA'?'hold':'wave')
+    }else if(!j.ticket&&k==='KeyT')action('truck')
     if(k==='KeyE')action(j.ticket?'down':'board')
     if(k==='KeyZ')action('sleep')
     if(k==='KeyC')action('look')
@@ -276,4 +292,3 @@ Object.assign(window, {
   cousinOf: role,
   cousinPin: (id: RoleId) => country(role(id).pin[0], role(id).pin[1]),
 })
-

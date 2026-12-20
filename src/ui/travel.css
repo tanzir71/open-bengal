@@ -26,3 +26,8 @@ select{background:var(--paper);color:var(--ink);padding:6px;width:100%;border:4p
   #needs{bottom:150px}
   .actions{max-width:90vw}
 }
+
+#truck{position:absolute;right:18px;top:90px;padding:8px;max-width:340px}
+#truck:empty{display:none}
+#bar[data-screen=truck]{background:#0e2a2e99}
+@media(max-width:900px){#truck{right:12px;top:68px;max-width:44vw}}
