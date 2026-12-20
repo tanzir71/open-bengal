@@ -6,10 +6,13 @@ import { leave, newLife, type Life } from './life/life'
 import './cousins'
 import { ROLES, country, role, type RoleId } from './life/roles'
 import { makeLost } from './life/lost'
-import { ROAD, arriving, paused, reminding } from './life/notes'
+import { arriving, paused, reminding } from './life/notes'
 import { autosave, makeSaves } from './life/save'
 import { makeStage } from './life/stage'
-import { board, step, traffic, type Ride } from './sim/ride'
+import { Journey } from './road/journey'
+import { travelView } from './render/travel'
+import { travelUI } from './ui/travel'
+import { TRAVEL as T } from './road/tuning'
 import { Scene } from './render/scene'
 import { makeLowerThird } from './ui/lower-third'
 import { openRoads } from './world/roads'
@@ -26,19 +29,11 @@ await document.fonts.load('700 18px "Anek Bangla"').catch(()=>[])
 const resumeAt = life.role
 // A closed tab can leave the purse in the trade. Settle it once before any new visit.
 leave(life)
-const r = (life.road.ride ??= { from: life.road.stop, to: 'cumilla', model: 'bus_red', d: 12, flow: 0 })
-let ride: Ride = board(roads, r.from, r.to, r.model)
-Object.assign(ride, { d: r.d, flow: r.flow })
-step(roads, ride, 0, false)
-await world.prepare(ride.pose.x, ride.pose.z)
-const scene = new Scene(world, box),
-  focus = () => ({
-    ...ride.pose,
-    vx: Math.sin(ride.pose.yaw) * ride.v,
-    vz: Math.cos(ride.pose.yaw) * ride.v,
-    view: 62,
-  })
-scene.stream(focus(), true)
+const j=new Journey(roads,life)
+const hud=document.getElementById('hud')!,ui=travelUI(j,hud)
+await world.prepare(j.point.x,j.point.z)
+const scene=new Scene(world,box),{focus,draw}=travelView(j,scene)
+scene.stream(focus(),true)
 
 // ---- what to do here. The goal changes with the place, so every arrival says it, a lost player is reminded, and pause shows it
 const note = makeLowerThird(document.body),
@@ -46,10 +41,19 @@ const note = makeLowerThird(document.body),
   sec = () => performance.now() / 1000
 let here: RoleId | 'road' = 'road',
   quiet = false // a map, a card or a pause screen is up
-const onRoad = () => note.show({ kind: 'arrive', stayS: 7, bn: roads.stops.find((s) => s.id === ride.to)!.bn, place: 'To ' + roads.stops.find((s) => s.id === ride.to)!.en, ...ROAD.coach })
+const onRoad = () => {
+  note.show(j.goal)
+  lost.arrive(sec())
+  ui.update(performance.now(),true)
+}
 const watch = setInterval(() => {
-  if (here === 'road' || document.hidden) return // a passenger cannot get lost. Walking and driving can: milestone 2
-  if (quiet) return lost.quiet(sec())
+  if(quiet||document.hidden)return lost.quiet(sec())
+  if(here==='road'){
+    if(j.moving)return
+    const n=lost.look(sec(),j.s.stop,[j.point.x,j.point.z])
+    if(n)note.show({...j.goal,kind:'remind',stayS:6,keys:n>1?j.goal.keys.slice(0,1):[]})
+    return
+  }
   // The game saves itself every few seconds. Reading that is enough: nothing in it is disturbed
   const run = stage.saved(here)
   if (!run) return
@@ -86,16 +90,19 @@ const stage = makeStage(life, box, {
 })
 const saved = autosave(saves, () => {
   if(!started) return null
-  life.road.ride = { from: ride.from, to: ride.to, model: ride.model, d: ride.d, flow: ride.flow }
+  j.snapshot()
   return life
 })
 const mapKey=document.querySelector<HTMLButtonElement>('#switch')!
 let screen='',started=false,canResume=!!previous,who=life.who,selected=1,target='road',resumeId=resumeAt
-let returnTo='title', origin=[ride.pose.x,ride.pose.z]
-const where=()=> 'To '+roads.stops.find(s=>s.id===ride.to)!.en
-const position=()=>[ride.pose.x,ride.pose.z]
+const position=()=>[j.point.x,j.point.z]
+let returnTo='title', origin=position()
+const where=()=>j.where
+j.onChange=()=>{onRoad();saved.now()}
 function render(next:string){
   screen=next
+  j.keys.clear()
+  hud.hidden=!!screen||stage.open
   quiet=!!screen
   bar.dataset.screen=screen
   note.hide()
@@ -103,11 +110,12 @@ function render(next:string){
   const at=resumeId==='road'?where():role(resumeId).place
   bar.innerHTML=screen==='title'?home(canResume?at:'',saves.persistent):
     screen==='about'?about:screen==='new'?setup(who,canResume):
+    screen==='board'?ui.terminal(ui.dest):
     screen==='pause'?pause(life,where()):
-    screen==='map'||screen==='trades'?atlas(screen,selected,life,position(),where(),stage.peek):
+    screen==='map'||screen==='trades'?atlas(screen,selected,life,position(),where(),stage.peek,screen==='map'&&started?ui.map(ROLES[selected-1]?.stops[0]):''):
     screen==='lift'?lift(role(target),origin):
     screen==='failed'?panel('ink',title('Could not open '+role(target).place+'. Your journey is saved.')+btn('back','Go back','mustard')):''
-  if(screen==='pause') note.show({kind:'pause',stayS:0,place:where(),...ROAD.coach})
+  if(screen==='pause') note.show({...j.goal,kind:'pause',stayS:0})
   bar.querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'nearest',block:'nearest'})
 }
 function be(id:string){
@@ -133,11 +141,29 @@ function be(id:string){
 }
 function action(a:string){
   const [cmd,id]=a.split(':')
-  if(cmd==='new'){ target='road'; who=life.who; render('new') }
+  if(cmd==='board'){ render('board');bar.innerHTML=ui.terminal(id||'') }
+  else if(cmd==='buy'){
+    if(ui.buy(Number(id)))be('road')
+    else note.show({kind:'remind',goal:'You need more taka for this fare.',keys:[],stayS:4})
+  }else if(cmd==='wait'){j.advance(T.boardWaitMin);render('board')}
+  else if(cmd==='down'){
+    if(j.s.dwell)j.leave()
+    else {j.s.down=!j.s.down;onRoad()}
+  }else if(cmd==='sleep'){
+    if(j.s.dwell)j.depart()
+    else if(j.moving){j.s.sleep=!j.s.sleep;onRoad()}
+    else{j.s.sleep=true;j.advance(T.sleepMin);j.s.sleep=false;onRoad()}
+  }else if(cmd==='look')j.look=!j.look
+  else if(cmd==='food'||cmd==='water'){
+    const food=cmd==='food'
+    if(j.pay(food?T.foodTk:T.waterTk))j.s.needs[food?0:1]=1
+    else note.show({kind:'remind',goal:'You need more taka.',keys:[],stayS:4})
+  }
+  else if(cmd==='new'){ target='road'; who=life.who; render('new') }
   else if(cmd==='who'){who=id==='m'?'m':'f';render('new')}
   else if(cmd==='start'){
     Object.assign(life,newLife(newSeed(),who))
-    ride=board(roads,life.road.stop,'cumilla')
+    j.reset()
     origin=position()
     started=canResume=true
     saved.now()
@@ -150,7 +176,7 @@ function action(a:string){
       if(returnTo==='title')render('title')
       else if(returnTo==='pause')render('pause')
       else be(returnTo)
-    }else if(screen==='pause')render('')
+    }else if(screen==='pause'||screen==='board')render('')
     else render('title')
   }else if(cmd==='map'||cmd==='trades'){
     if(!['map','trades','failed'].includes(screen)){
@@ -177,6 +203,11 @@ function action(a:string){
   }else if(cmd==='go')be(ROLES[selected-1]?.id||'road')
   else render(cmd)
 }
+bar.onchange=e=>{const el=e.target as HTMLSelectElement;if(el.id==='destination')bar.innerHTML=ui.terminal(el.value)}
+hud.onclick=e=>{
+  const a=(e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act
+  if(a){lost.touch(sec()); action(a)}
+}
 bar.onclick=e=>{
   const a=(e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act
   if(a&&screen!=='lift')action(a)
@@ -193,7 +224,14 @@ addEventListener('keydown',e=>{
   const k=e.code,menu=screen==='map'||screen==='trades'
   if(k==='KeyK'){e.preventDefault();action(screen==='lift'?'cancel':menu?'back':'map');return}
   if(stage.open)return
-  if(!screen)lost.touch(sec())
+  if(!screen){
+    lost.touch(sec())
+    j.keys.add(k)
+    if(k==='KeyE')action(j.ticket?'down':'board')
+    if(k==='KeyZ')action('sleep')
+    if(k==='KeyC')action('look')
+  }
+  if(screen==='board'&&Number(e.key)>0)action('buy:'+(Number(e.key)-1))
   if(k==='Escape'&&screen!=='title')action(screen?'back':'pause')
   else if(menu&&k==='Tab'){e.preventDefault();action(screen==='map'?'trades':'map')}
   else if(menu&&['ArrowRight','ArrowLeft','KeyA','KeyD'].includes(k))action(k==='KeyD'||k==='ArrowRight'?'next':'prev')
@@ -206,32 +244,23 @@ addEventListener('keydown',e=>{
   }
 })
 
-// Fixed steps, drawing once a frame. The road waits while you are somebody else.
-let slow = false,
-  then = performance.now(),
-  owed = 0
-const tick = (n: number) => {
-  for (let i = 0; i < n; i++) {
-    if (!step(roads, ride, 1 / 60, slow)) {
-      ride = board(roads, ride.to, ride.from, ride.model) // the end of the line: turn round and go home
-    }
-    life.road.t += 1 / 60
-  }
-  world.stream(ride.pose.x, ride.pose.z, ride.pose.yaw)
+addEventListener('keyup',e=>j.keys.delete(e.code))
+addEventListener('blur',()=>j.keys.clear())
+// Fixed steps, drawing once per frame. Sleep still visits each stop.
+let then=performance.now(),owed=0
+const tick=(n:number)=>{
+  for(let i=0;i<n;i++)j.tick(T.minStepS)
+  const p=j.point
+  world.stream(p.x,p.z,p.yaw)
 }
-const draw = (t: number) =>
-  scene.draw(focus(), t / 1000, (s) => {
-    const p = ride.pose
-    s.batches.put(ride.model, p.x, p.y, p.z, p.yaw, 1.12, 1.12, p.pitch)
-    traffic(ride, (name, road, at, g, lane) => s.drive(name, road, at, g, lane))
-  })
 const frame = (now: number) => {
   requestAnimationFrame(frame)
   const dt = Math.min(0.1, (now - then) / 1000)
   then = now
   if (stage.open || document.hidden) return
   if(quiet){ if(screen==='pause')draw(now); return }
-  owed += dt
+  ui.update(now)
+  owed += dt*(j.s.sleep?T.sleepRate:1)
   const n = Math.floor(owed * 60)
   owed -= n / 60
   tick(n)
@@ -242,8 +271,9 @@ render('title')
 // For the checks in handover/tools. Keep these names.
 Object.assign(window, {
   life, stage, log, scene, world, tick, draw, note, lost, watch,
-  ride: () => ride,
-  setSlow: (v: boolean) => (slow = v),
+  ride: () => j.ride, journey:j,
+  setSlow: (v: boolean) => (j.slow = v),
   cousinOf: role,
   cousinPin: (id: RoleId) => country(role(id).pin[0], role(id).pin[1]),
 })
+

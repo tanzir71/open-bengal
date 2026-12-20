@@ -19,3 +19,9 @@ Chittagong, Bogura and Rajshahi are being built in their own folders, with `hand
 Reused the stage, life, pixel kit, reference/ui artwork, logo, screen layouts and Dhaka setup. Added responsive DOM controls, role-driven pins and cards, lift and return, pause, title and a project About section. The old life stays until Start. A saved active trade is settled before resume. K saves and closes a trade, then reopens it on return. Used the GitHub account name and author site for public copy, leaving the profile alone.
 
 Built docs and played the opening in Chrome without console errors. Next, replace the prototype coach loop with the real schedules and stops.
+
+## Milestone 2 · Connect departures, walking stops and timed bus journeys
+
+Ported reference/journey net, rides, goods and tuning, re-exporting Rivers' identical RNG. Adapted the Sonargaon walk after checking Kuakata, Dhaka needs, lookdev shots and lamp shader, Sky HUD controls and the existing road batches. Added timed calls, transfers, destination selector, map bookings, daylight, needs and sleep. New lives now start on foot at Mohakhali. When the planner has no bus, a through coach fills the gap. Crossings currently consume their scheduled time. Kept existing version 1 saves.
+
+Build and Chrome ride clear. Next, truck lifts, trust and driving.

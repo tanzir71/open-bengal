@@ -1,4 +1,5 @@
 // One life, many roles. Pure data and pure functions: no page, no clock, no Three.js. Run by tests/stitch.mjs and the bot.
+import { roadState } from '../road/journey'
 import { readRun, trim, writeRun, type Shelf } from './seam'
 import { role, type RoleId } from './roles'
 
@@ -17,12 +18,7 @@ export interface Life {
   /** How many times you have arrived at each trade, and which kinds of road moment you have met */
   seen: Record<string, number>
   /** Yourself on the road. It waits, like every other role, while you are somebody else */
-  road: {
-    /** Clock minutes since the first midnight */
-    t: number
-    stop: string
-    ride: { from: string; to: string; model: string; d: number; flow: number } | null
-  }
+  road: ReturnType<typeof roadState>
 }
 export const newLife = (seed: string, who: 'm' | 'f' = 'm'): Life => ({
   version: 1,
@@ -33,7 +29,7 @@ export const newLife = (seed: string, who: 'm' | 'f' = 'm'): Life => ({
   shelves: {},
   float: {},
   seen: {},
-  road: { t: 6 * 60 + 40, stop: 'mohakhali', ride: null },
+  road: roadState(),
 })
 export const shelf = (life: Life, id: RoleId) => (life.shelves[id] ??= {})
 

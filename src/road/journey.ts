@@ -1,0 +1,155 @@
+// From reference/journey/rides.js and src/sim/ride.ts. Keep tickets and stopovers on the one life.
+import type { Life } from '../life/life'
+import { makeNet } from './net'
+import { departures, plan, schedule, fare, type Plan, type Call, type Ticket } from './rides'
+import { RIDES, TRAVEL as T } from './tuning'
+import { board,step,type Ride } from '../sim/ride'
+import { station, feet, walk } from '../sim/walk'
+import type { Roads } from '../world/roads'
+import { clamp } from '../world/world'
+import { ROAD,type Note } from '../life/notes'
+
+export function roadState(){
+  return {t:400,stop:'mohakhali',ride:null as Pick<Ride,'from'|'to'|'model'|'d'|'flow'>|null,
+    feet:feet(),needs:[1,1,1],tickets:[] as Ticket[],dwell:0,sleep:false,down:false}
+}
+export class Journey {
+  net
+  ride!:Ride
+  site!:ReturnType<typeof station>
+  keys=new Set<string>()
+  look=false
+  slow=false
+  onChange=()=>{}
+  get s(){return this.life.road}
+  get here(){return this.net.by[this.s.stop]}
+  get ticket():Ticket|undefined{return this.s.tickets[0]}
+  get leg(){return this.ticket?.legs[0]}
+  get moving(){return !!this.ticket&&!this.s.dwell}
+  get dest(){return this.s.tickets.at(-1)?.to||this.s.stop}
+  get where(){return this.ticket?'To '+this.net.by[this.dest].en:this.here.en}
+  get goal(){
+    const key=this.s.dwell?'call':this.s.down?'down':this.ticket?'coach':'stop'
+    const at=this.moving?this.net.by[this.ride.to]:this.here
+    return {kind:'arrive',stayS:T.noticeS,bn:at.bn,place:(this.moving?'To ':'')+at.en,...ROAD[key]} satisfies Note
+  }
+  get point(){
+    if(this.moving)return this.ride.pose
+    const f=this.s.feet
+    return this.site.spot(f.a,this.site.half+4+f.b)
+  }
+  get hour(){return this.s.t/60%24}
+  get mood(){
+    const h=this.hour
+    return h<T.dawnHour||h>=T.nightHour?'night':h<T.fogHour?'fogm':h<T.morningHour||h>=T.duskHour?'dawn':'day'
+  }
+  constructor(readonly roads:Roads,readonly life:Life){
+    this.net=makeNet(roads.stops)
+    this.reset()
+  }
+  reset(){
+    this.life.road={...roadState(),...this.life.road}
+    const s=this.s,r=s.ride
+    this.site=station(this.roads,this.here)
+    if(r){
+      this.ride=board(this.roads,r.from,r.to,r.model)
+      Object.assign(this.ride,r)
+      step(this.roads,this.ride,0,false)
+      if(!this.ticket){
+        const call=this.direct(r.to)
+        this.s.tickets=this.quote(call).legs
+        this.ticket!.legs=[{from:r.from,to:r.to,kind:'road',km:this.ride.km,stop:0,note:'',leave:s.t,arrive:s.t+this.ride.km}]
+      }
+    }else this.idle()
+  }
+  idle(){
+    this.ride=board(this.roads,this.s.stop,String(this.here.links[0][0]))
+    this.s.ride=null
+    this.s.feet=feet()
+  }
+  snapshot(){
+    const {from,to,model,d,flow}=this.ride
+    this.s.ride=this.moving?{from,to,model,d,flow}:null
+  }
+  direct(to:string):Call{
+    return {key:this.s.stop+':coach:'+this.s.t,kind:'coach',model:'bus_red',to,leave:Math.ceil(this.s.t)+T.changeMin,way:this.net.way(this.s.stop,to)!,via:[]}
+  }
+  quote(ride:Call):Plan{
+    const s=schedule(this.net,ride.kind,ride.way,ride.leave),km=ride.way.reduce((k,w)=>k+w.km,0),tk=fare(ride.kind,km)
+    return {legs:[{...s,from:this.s.stop,to:ride.to,km,tk,ride}],tk,arrive:s.arrive,min:s.arrive-this.s.t}
+  }
+  routes(to?:string){
+    const {stop,t}=this.s
+    if(!to)return departures(this.net,this.life.seed,stop,t,720).filter(c=>c.kind!=='truck').slice(0,T.boardRows).map(c=>this.quote(c))
+    if(stop===to)return []
+    const options=plan(this.net,this.life.seed,stop,to,t).filter(o=>o.legs.every(l=>l.ride.kind!=='truck'))
+    // Keep a through booking possible even at a small stand with no bus in the planner window.
+    if(!options.length)options.push(this.quote(this.direct(to)))
+    return options
+  }
+  pay(tk:number){
+    if(tk>this.life.purse.Tk)return false
+    this.life.purse.Tk-=tk
+    return true
+  }
+  buy(p:Plan){
+    if(this.ticket||!this.pay(p.tk))return false
+    this.s.tickets=structuredClone(p.legs)
+    this.depart()
+    return true
+  }
+  advance(min:number){
+    const s=this.s
+    s.t+=min
+    for(let i=0;i<3;i++)s.needs[i]=clamp(s.needs[i]+(s.sleep&&i===2?min/T.sleepMin:-min/T.needsMin[i]))
+  }
+  depart(){
+    const s=this.s,l=this.leg!,t=this.ticket!
+    s.dwell=0
+    this.advance(Math.max(0,l.leave-s.t))
+    if(l.note==='ferry'||l.note==='border'){
+      this.advance(Math.max(0,l.arrive-s.t))
+      this.arrive()
+      return
+    }
+    this.ride=board(this.roads,l.from,l.to,t.ride.model)
+    this.onChange()
+  }
+  leave(){
+    const s=this.s
+    s.tickets=[]
+    s.dwell=0
+    s.sleep=s.down=false
+    this.idle()
+    this.onChange()
+  }
+  arrive(){
+    const s=this.s,t=this.ticket!,l=t.legs.shift()!
+    s.stop=l.to
+    this.site=station(this.roads,this.here)
+    if(!t.legs.length)s.tickets.shift()
+    const call=t.ride.kind==='local'||this.here.kind!=='food'||!!l.note||!t.legs.length
+    if(!this.ticket||s.down&&call)return this.leave()
+    if(!call)return this.depart()
+    s.dwell=Math.max(l.stop,this.leg!.leave-s.t,1)
+    this.idle()
+    this.onChange()
+  }
+  tick(dt:number){
+    const s=this.s
+    if(!this.moving){
+      walk(s.feet,this.site.yaw,this.keys,dt,s.needs.includes(0))
+      this.advance(dt)
+      this.ride.flow+=dt*26
+      if(s.dwell){
+        s.dwell=Math.max(0,s.dwell-dt)
+        if(!s.dwell)this.depart()
+      }
+      return
+    }
+    const r=this.ride,d=r.d
+    const more=step(this.roads,r,dt,this.slow||this.look,RIDES[this.ticket!.ride.kind].kmh/0.6)
+    this.advance((r.d-d)*this.leg!.km/Math.max(.1,r.km*100-24)*60/RIDES[this.ticket!.ride.kind].kmh)
+    if(!more)this.arrive()
+  }
+}

@@ -25,6 +25,7 @@ const light: Record<string, string> = {
   golpata_nypa: 'far_palm',
 }
 const files = Object.fromEntries(models.map((m) => [m.name, m.file]))
+for(const suit of ['road','helper'])for(const who of ['m','f']) files[suit+'_'+who]='person/'+suit+'_'+who+'.glb'
 const loader = new GLTFLoader()
 const library = new Map<string, Promise<THREE.Object3D>>()
 export function load(name: string) {

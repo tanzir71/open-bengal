@@ -42,8 +42,12 @@ const named = (id: RoleId, key?: string) => (key ? [role(id).keys.find(([k]) => 
 
 /** The road has no cousin.json, so its words are here. Milestones 2 to 5 add to this list */
 export const ROAD: Record<string, Pick<Note, 'icon' | 'job' | 'goal' | 'keys'>> = {
+  call:{icon:'bus',job:'Pulling in',goal:'Step down now or stay aboard for the next stop',keys:[['E','Get down'],['Z','Leave now']]},
+  down:{icon:'pin',job:'Stop requested',goal:'Get down at the next stop. Press E to stay aboard',keys:[['E','Stay aboard']]},
+  board:{icon:'ticket',job:'Departures',goal:'Choose a destination and buy a seat',keys:[['1–5','Buy'],['Esc','Walk']]},
+  sleep:{icon:'bed',job:'Asleep',goal:'Rest until your stop or wake up with Z',keys:[['Z','Wake up']]},
   coach: { icon: 'bus', job: 'Window seat', goal: 'Sleep to your stop, or see who sits down beside you', keys: [['Z', 'Sleep'], ['E', 'Get down'], ['K', 'Map and trades']] },
-  stop: { icon: 'pin', job: 'On foot', goal: 'Find a ride, find work, or walk into a trade', keys: [['E', 'Board, talk, enter'], ['J', 'Work'], ['K', 'Map and trades']] },
+  stop: { icon: 'pin', job: 'On foot', goal: 'Walk with WASD or open departures to buy a seat', keys: [['E', 'Departures'], ['Z', 'Rest'], ['K', 'Map and trades']] },
   helper: { icon: 'truck', job: 'Truck helper', goal: 'Call the gaps and keep the load tied', keys: [['A', 'Hold him'], ['D', 'Wave him past'], ['R', 'Ropes']] },
   driver: { icon: 'truck', job: 'Truck driver', goal: 'Bring the load in whole. Your helper calls the gaps', keys: [['W A S D', 'Drive'], ['Space', 'Brake'], ['H', 'Horn']] },
   ferry: { icon: 'ship', job: 'On the ferry', goal: 'Stretch your legs. The bus leaves when the ramp drops', keys: [['W A S D', 'Walk'], ['E', 'Eat, talk'], ['C', 'Look round']] },

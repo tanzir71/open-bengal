@@ -1,4 +1,5 @@
 // A vehicle on its way from one stop to another, and the traffic around it. Pure: no page, no Three.js, no Math.random.
+import { TRAVEL } from '../road/tuning'
 import { laneOff, type Road, type Roads } from '../world/roads'
 import { hash } from '../world/world'
 
@@ -39,7 +40,7 @@ export function whereOn(ride: Ride) {
 }
 function place(roads: Roads, ride: Ride) {
   const { r, s, g } = whereOn(ride),
-    p = roads.point(r, s, laneOff(r, g, 1)),
+    p = roads.point(r, s, laneOff(r, g, 1)-g*TRAVEL.pullOverM*Math.max(0,1-Math.min(ride.d,ride.km*100-ride.d)/RIDE.pullInM)),
     rise = roads.deck(r, s + 4 * g) - roads.deck(r, s - 4 * g)
   const yaw = p.yaw + (g < 0 ? Math.PI : 0),
     turn = Math.atan2(Math.sin(yaw - ride.pose.yaw), Math.cos(yaw - ride.pose.yaw)),
@@ -53,9 +54,9 @@ function place(roads: Roads, ride: Ride) {
   }
 }
 /** One fixed step. slow: someone is talking to you, or you are looking round */
-export function step(roads: Roads, ride: Ride, dt: number, slow: boolean) {
+export function step(roads: Roads, ride: Ride, dt: number, slow: boolean,cruise=RIDE.cruiseMps) {
   const left = ride.km * 100 - 12 - ride.d,
-    want = left <= 0.5 ? 0 : Math.min(slow ? RIDE.slowMps : RIDE.cruiseMps, 6 + (left / RIDE.pullInM) * RIDE.cruiseMps)
+    want = left <= 0.5 ? 0 : Math.min(slow ? RIDE.slowMps : cruise, 6 + (left / RIDE.pullInM) * RIDE.cruiseMps)
   ride.v += (want - ride.v) * Math.min(1, dt / (RIDE.easeS * 0.4))
   if (left <= 0.5) ride.v = 0
   ride.d += Math.min(ride.v * dt, Math.max(left, 0))
@@ -63,6 +64,7 @@ export function step(roads: Roads, ride: Ride, dt: number, slow: boolean) {
   place(roads, ride)
   return left > 0.5
 }
+const OUTER = ['rickshaw','bus_blue','leguna','cng','bus_green','motorbike','double_decker']
 const MIX = ['bus_blue', 'truck', 'bus', 'cng', 'truck', 'suv_white', 'bus_green', 'motorbike', 'car_silver', 'leguna', 'truck', 'car_black']
 /** Everything else on this road near s, as a function of the flow alone. Same flow, same traffic. */
 export function traffic(ride: Ride, put: (name: string, r: Road, s: number, g: number, lane: number) => void, reachM = 170) {
@@ -79,7 +81,8 @@ export function traffic(ride: Ride, put: (name: string, r: Road, s: number, g: n
         if (h > 0.72) continue
         const at = k * gap + run + h * 20
         if (at < 4 || at > r.len - 4 || (ours && lane === 1 && Math.abs(at - s) < 22)) continue
-        put(MIX[Math.floor((h / 0.72) * MIX.length)], r, at, side, lane)
+        const mix=lane===1&&r.lanes>1?OUTER:MIX
+        put(mix[Math.floor((h / 0.72) * mix.length)], r, at, side, lane)
       }
     }
 }
