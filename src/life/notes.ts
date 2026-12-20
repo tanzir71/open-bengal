@@ -15,6 +15,7 @@ export interface Note {
   job?: string
   goal: string
   keys: string[][]
+  primaryKey?: string
   /** Seconds on screen. 0 stays until it is taken away */
   stayS: number
 }
@@ -92,7 +93,7 @@ export const ROAD: Record<string, Pick<Note, 'icon' | 'job' | 'goal' | 'keys'>> 
     goal: 'Walk with WASD, find a ride or take a job',
     keys: [
       ['E', 'Departures'],
-      ['J', 'Work'],
+      ['J', 'Take a job'],
       ['T', 'Truck'],
       ['K', 'Map and trades'],
     ],
@@ -102,7 +103,7 @@ export const ROAD: Record<string, Pick<Note, 'icon' | 'job' | 'goal' | 'keys'>> 
     job: 'Tea break',
     goal: 'Eat or ask for work before the bus leaves',
     keys: [
-      ['J', 'Work'],
+      ['J', 'Take a job'],
       ['Z', 'Leave now'],
     ],
   },

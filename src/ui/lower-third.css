@@ -7,6 +7,7 @@
 .lower-third .badge { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0 0 4px }
 .lower-third .who { align-items: flex-end }
 .lower-third .keys { flex-wrap: wrap; margin-top: 2px }
+.lower-third .key.must .cap { background: var(--mustard) }
 /* Steps, not easing: three frames in, two out */
 @media (prefers-reduced-motion: no-preference) {
   .lower-third { transform: translateX(-12px); transition: opacity 0.16s steps(2), transform 0.16s steps(2), visibility 0s 0.16s }

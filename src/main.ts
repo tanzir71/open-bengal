@@ -56,7 +56,7 @@ const imports = bring(life, j.net),
   options = settings(saves),
   offline = watchOffline(life.seen)
 const hud = document.getElementById('hud')!,
-  ui = travelUI(j, hud),
+  ui = travelUI(j, hud, options.keyLabel),
   trucks = truckUI(j)
 await world.prepare(j.point.x, j.point.z)
 const scene = new Scene(world, box),
@@ -64,7 +64,7 @@ const scene = new Scene(world, box),
 scene.stream(focus(), true)
 
 // ---- what to do here. The goal changes with the place, so every arrival says it, a lost player is reminded, and pause shows it
-const note = makeLowerThird(document.body),
+const note = makeLowerThird(document.body, options.keyLabel),
   lost = makeLost(),
   sec = () => performance.now() / 1000
 const touchControls = controls(j, box, hud, () => lost.touch(sec()))
@@ -146,6 +146,7 @@ j.onChange = () => {
   if (j.s.receipt) render('work')
 }
 function render(next: string) {
+  if (screen === 'settings' && next === 'pause') ui.update(performance.now(), true)
   screen = next
   if ((next === 'map' || next === 'trades') && selected) stage.warm(ROLES[selected - 1].id)
   j.keys.clear()
@@ -480,7 +481,7 @@ addEventListener('keydown', (e) => {
     render('settings')
     return
   }
-  const k = screen ? e.code : options.keyFor(e.code),
+  const k = screen && screen !== 'work' ? e.code : options.keyFor(e.code),
     menu = screen === 'map' || screen === 'trades'
   if (k === 'KeyK') {
     e.preventDefault()

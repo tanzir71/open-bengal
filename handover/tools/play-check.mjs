@@ -47,7 +47,31 @@ async function play(phone) {
     await click('start')
     await p.waitForTimeout(1800)
     await shot('stop')
+    if (phone) {
+      for (const size of [
+        { width: 360, height: 740 },
+        { width: 667, height: 375 },
+        { width, height },
+      ]) {
+        await p.setViewportSize(size)
+        await p.waitForFunction(
+          () => {
+            const note = document.querySelector('.lower-third.in')
+            const action = document.querySelector('#hud [data-act=work]')
+            return note && action && note.getBoundingClientRect().bottom <= action.getBoundingClientRect().top
+          },
+          null,
+          { timeout: 3000 },
+        )
+      }
+    }
     const work = async () => {
+      const trigger = p.locator('#hud [data-act=work]')
+      assert.equal(await p.locator('#hud [data-act^="enter:"]').count(), 0)
+      assert.equal(await p.locator('#hud .actions .p-mustard').count(), 1)
+      assert.ok(await trigger.evaluate((b) => b.classList.contains('p-mustard')))
+      assert.match(await trigger.innerText(), phone ? /Take a job/ : /J\s*·\s*Take a job/)
+      assert.equal(await p.locator('.lower-third .key.must .cap').textContent(), 'J')
       await (phone ? click('work') : p.keyboard.press('j'))
       await p.locator('[data-screen=work]').waitFor()
       assert.equal(await p.locator('[data-act^="trade:"]').count(), list.length)
@@ -72,6 +96,7 @@ async function play(phone) {
     await click('buy:0')
     await p.waitForTimeout(2300)
     await shot('ride')
+    assert.equal(await p.locator('#hud [data-act=work].p-mustard').count(), 0)
     const read = () =>
       p.evaluate(() => ({
         time: life.road.t,
@@ -118,14 +143,22 @@ async function play(phone) {
     assert.deepEqual(end.purse, start.purse)
     assert.ok(end.time >= riding.time)
     // Use the real arrival, job board and stage with a fresh stop fixture.
+    const arrive = (id) =>
+      p.evaluate(async (stop) => {
+        life.road = { stop }
+        journey.reset()
+        await world.prepare(journey.point.x, journey.point.z)
+        journey.onChange()
+      }, id)
+    await arrive('benapole')
+    assert.equal(await p.locator('#hud [data-act=board].p-mustard').count(), 1)
+    assert.equal(await p.locator('#hud [data-act=gate]').innerText(), 'Border')
+    await arrive('paturia')
+    assert.equal(await p.locator('#hud [data-act=gate]').innerText(), 'Ferry')
+    assert.equal(await p.locator('#hud [data-act^="enter:"]').count(), 0)
     const city = 'kolkata'
     const local = list.find((c) => c.stops.includes(city))
-    await p.evaluate(async (stop) => {
-      life.road = { stop }
-      journey.reset()
-      await world.prepare(journey.point.x, journey.point.z)
-      journey.onChange()
-    }, city)
+    await arrive(city)
     await shot('arrival')
     await work()
     await shot('local')

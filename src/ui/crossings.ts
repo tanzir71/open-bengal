@@ -40,15 +40,7 @@ export function crossingCard(j: Journey) {
       ),
   )
 }
-export function signs(j: Journey) {
-  if (j.moving || j.s.crossing) return ''
-  const near = j.near
-  return (
-    j.doors
-      .map((d, i) =>
-        btn('enter:' + d.c.id, (d === near ? 'E · ' : '') + d.c.job, !i && !j.ticket ? 'mustard' : 'ink', d.c.icon),
-      )
-      .join('') +
-    (!j.ticket && port(j.here.id) ? btn('gate', j.here.kind === 'border' ? 'Border' : 'Ferry', 'teal') : '')
-  )
+export function crossingGate(j: Journey) {
+  if (j.ticket || j.s.crossing || j.s.roadside || !port(j.here.id)) return ''
+  return btn('gate', j.here.kind === 'border' ? 'Border' : 'Ferry', 'teal')
 }

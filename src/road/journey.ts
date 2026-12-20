@@ -105,9 +105,10 @@ export class Journey {
         ? {
             icon: local.icon,
             job: local.job,
-            goal: `Choose ${local.job} in Work or walk to the sign`,
+            goal: `Choose ${local.job} under Take a job`,
+            primaryKey: 'J',
             keys: [
-              ['J', local.job],
+              ['J', 'Take a job'],
               ['E', this.near?.c.job || 'Departures'],
               ['K', 'Map and trades'],
             ],

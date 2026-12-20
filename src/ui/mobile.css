@@ -135,7 +135,7 @@ summary {
   #trip {
     top: calc(10px + var(--t));
   }
-  #doors {
+  #hud [data-act='gate'] {
     top: calc(60px + var(--t));
     right: var(--r);
   }
@@ -156,7 +156,7 @@ summary {
     max-width: calc(100vw - 145px);
     bottom: calc(30px + var(--b));
   }
-  #doors {
+  #hud [data-act='gate'] {
     top: calc(90px + var(--t));
     max-width: 88vw;
   }
@@ -236,6 +236,19 @@ summary {
 
 .lower-third:not(.in) {
   transition: none;
+}
+#hud:not([hidden]) ~ .lower-third.in {
+  bottom: max(148px, calc(var(--road-actions-h, 0px) + 54px));
+}
+@media (max-width: 900px), (pointer: coarse) {
+  #hud:not([hidden]) ~ .lower-third.in {
+    bottom: calc(var(--road-actions-h, 40px) + 42px + var(--b));
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  #hud:not([hidden]) ~ .lower-third.in {
+    bottom: calc(max(206px, var(--road-actions-h, 180px)) + 42px + var(--b));
+  }
 }
 @media (max-width: 900px), (pointer: coarse) {
   #bar .preview {

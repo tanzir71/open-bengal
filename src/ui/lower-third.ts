@@ -6,7 +6,7 @@ import './lower-third.css'
 import type { Note } from '../life/notes'
 
 let styled = false
-export function makeLowerThird(box: HTMLElement) {
+export function makeLowerThird(box: HTMLElement, keyLabel: (key: string) => string) {
   if (!styled) document.head.append(Object.assign(document.createElement('style'), { textContent: panelCss() }))
   styled = true
   const el = document.createElement('aside')
@@ -28,7 +28,10 @@ export function makeLowerThird(box: HTMLElement) {
     show(n: Note) {
       clearTimeout(timer)
       now = n
-      const keys = n.keys.filter(([, what]) => what).map(([k, what]) => `<span class="key"><span class="cap">${k}</span><span class="t-body">${what}</span></span>`)
+      const keys = n.keys.filter(([, what]) => what).map(([k, what]) => {
+        const primary = k === n.primaryKey
+        return `<span class="key${primary ? ' must' : ''}"><span class="cap">${primary ? keyLabel('Key' + k) : k}</span><span class="t-body">${what}</span></span>`
+      })
       el.dataset.kind = n.kind
       el.innerHTML =
         n.kind === 'remind'

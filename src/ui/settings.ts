@@ -17,7 +17,7 @@ const controls: Record<string, string> = {
   KeyA: 'Left',
   KeyD: 'Right',
   KeyE: 'Use',
-  KeyJ: 'Work',
+  KeyJ: 'Take a job',
   KeyH: 'Horn',
   KeyZ: 'Sleep',
   KeyC: 'Look',
@@ -46,9 +46,11 @@ export const settings = (saves: ReturnType<typeof makeSaves>) => {
   apply()
   const save = () => saves.saveSettings({ ...saves.settings(), road: { values, keys } })
   const keyFor = (k: string) => keys[k] || k
+  const keyLabel = (k: string) => (Object.keys(keys).find((i) => keys[i] === k) || k).slice(3)
   return {
     values,
     keyFor,
+    keyLabel,
     get pending() {
       return pending
     },
@@ -98,7 +100,7 @@ export const settings = (saves: ReturnType<typeof makeSaves>) => {
               .map(([k, name]) =>
                 btn(
                   'set:' + k,
-                  name + ' · ' + (Object.keys(keys).find((i) => keys[i] === k) || k).slice(3),
+                  name + ' · ' + keyLabel(k),
                   pending === k ? 'mustard' : 'paper',
                 ),
               )

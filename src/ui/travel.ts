@@ -2,7 +2,7 @@
 import type { Journey } from '../road/journey'
 import { dayAndTime } from '../life/roles'
 import { bangla, bar } from './pixel'
-import { crossingCard, signs } from './crossings'
+import { crossingCard, crossingGate } from './crossings'
 import { cargo, encounter } from './work'
 import { truckHud } from './trucks'
 import { GAME } from './game'
@@ -11,8 +11,12 @@ import { RIDES, TRAVEL as T } from '../road/tuning'
 import type { Plan } from '../road/rides'
 import './travel.css'
 export const clock = (t: number) => dayAndTime(t).split(' · ')[1]
-export function travelUI(j: Journey, hud: HTMLElement) {
+export function travelUI(j: Journey, hud: HTMLElement, keyLabel: (key: string) => string) {
   const drawn = new Map<string, string>()
+  // Buttons can wrap when the screen rotates or larger type is enabled.
+  const actionSize = new ResizeObserver(([row]) => {
+    if (row.contentRect.height) document.body.style.setProperty('--road-actions-h', row.contentRect.height + 'px')
+  })
   let options: Plan[] = [],
     last = '',
     next = 0
@@ -62,13 +66,19 @@ export function travelUI(j: Journey, hud: HTMLElement) {
         (j.s.crossing === 'ferry' ? btn('sleep', 'Rest', 'ink', 'moon') : '') + btn('pause', 'Pause'),
         'actions',
       )
-    const a = j.ticket
+    const local = !j.moving && j.doors.length > 0
+    const work = btn(
+      'work',
+      `<span class="desktop">${keyLabel('KeyJ')} ·</span>${j.moving ? 'Work' : 'Take a job'}`,
+      local ? 'mustard' : 'ink',
+      'bag',
+    )
+    const ride = j.ticket
       ? btn('down', j.s.down ? 'Stay aboard' : 'Get down', 'ink', 'pin')
-      : btn('board', 'Departures', j.doors.length ? 'ink' : 'mustard', 'ticket')
+      : btn('board', 'Departures', local ? 'ink' : 'mustard', 'ticket')
     const truck = j.s.truck
     return wrap(
-      a +
-        btn('work', 'Work', 'ink', 'bag') +
+      (local ? work + ride : ride + work) +
         (!truck && !j.ticket ? btn('truck', 'Truck', 'ink', 'truck') : '') +
         (truck?.mode === 'driver'
           ? ''
@@ -98,21 +108,23 @@ export function travelUI(j: Journey, hud: HTMLElement) {
     if (force || last !== key) {
       last = key
       drawn.clear()
+      actionSize.disconnect()
       hud.innerHTML =
         panel(
           'ink',
           wrap(bangla(j.here.bn, 14) + title(j.here.en, 'must')) + '<span id="time" class="t-body"></span>',
           'col g6 sign',
         ) +
-        '<div id="doors" class="row g6 wrap"></div><div id="event"></div><div id="truck" class="p-ink col g6"></div><div id="trip"></div><div id="needs" class="p-ink col g4"></div>' +
+        crossingGate(j) +
+        '<div id="event"></div><div id="truck" class="p-ink col g6"></div><div id="trip"></div><div id="needs" class="p-ink col g4"></div>' +
         controls()
+      actionSize.observe(hud.querySelector('.actions')!)
     }
     const set = (id: string, html: string) => {
       if (drawn.get(id) === html) return
       drawn.set(id, html)
       hud.querySelector('#' + id)!.innerHTML = html
     }
-    set('doors', s.roadside ? '' : signs(j))
     set('event', s.roadside ? '' : j.s.crossing ? crossingCard(j) : encounter(j))
     set('truck', s.roadside ? '' : truckHud(j))
     set('time', dayAndTime(s.t) + ' · Tk ' + c.Tk)

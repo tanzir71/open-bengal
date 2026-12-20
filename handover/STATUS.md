@@ -93,3 +93,9 @@ The 844 × 390 Chrome touch run passed the same 112 switches. Median and longest
 A cold visit to the food cart on Pages took 3.48 seconds after the local checks. Reused stage.warm, the existing HTTP cache and the files read by Kolkata loadWorld and View.init. A featured entrance now warms the game page, shared bridge and first-run module on foot. The Kolkata module also requests its four map files and model index together. Browsers reporting Data Saver skip these hints. No game is started or save touched by the hints.
 
 Confirmed that the game reused all five response bodies, that Work opened the pitch board on touch and that a cold first stop stayed within budget at 3,565,436 bytes. Heavy processor load can still delay a launch beyond three seconds. Next, repeat on physical devices over mobile data.
+
+## Road controls · One job button at each stop
+
+Removed the separate top-right trade shortcut. The road now highlights **J · Take a job** on the action bar and the arrival card when the stop has a local trade. On touch the button reads **Take a job**. Departures stays primary at other stops. The job board still lists local trades first. Kept the physical signs and E interaction, the map, and the separate ferry and border controls.
+
+Reused the existing entrance data, the settings key lookup, the road controls from reference/ui and the stable HUD pattern from the pilot game. Checked the reuse map, src/ui, reference/ui and places for a way to keep the arrival card above wrapped controls. The action row now reports its height when it resizes. The browser check covers the highlighted button, ordinary stops, crossing controls, narrow layouts and opening the Kolkata food cart from the board. Next, include portrait and landscape in the physical phone checks.

@@ -151,15 +151,13 @@ select {
   }
 }
 
-#doors {
+#hud [data-act='gate'] {
   position: absolute;
   right: 24px;
   top: 18px;
-  max-width: 50vw;
-  justify-content: flex-end;
 }
 @media (max-width: 900px), (pointer: coarse) {
-  #doors {
+  #hud [data-act='gate'] {
     right: 10px;
     top: 58px;
   }

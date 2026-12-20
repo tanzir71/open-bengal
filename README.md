@@ -8,7 +8,7 @@ Open Bengal is a browser game about travelling through Bangladesh and working al
 
 Choose **New life** and start as Rahim or Rima. Open **Departures**, pick Kuakata and buy a seat. You can watch the road from the window or sleep between stops. When you reach the coast, walk up to the fishing sign or tap the job to take a shampan out to sea.
 
-Press **J** or tap **Work** at a stop. The local trade comes first. In Kolkata, choose **Food vendor** to pick a pitch, buy ingredients and cook to order. Deliveries and trades in other places appear further down the board.
+Press **J** or tap **Take a job** at a stop. The button turns yellow when a local trade is available. In Kolkata, choose **Food vendor** to pick a pitch, buy ingredients and cook to order. Deliveries and trades in other places appear further down the board.
 
 Press **K** anywhere to open the map. You can take up another trade in the middle of a journey. When you return, your bus is where you left it and the money you earned travels with you.
 
