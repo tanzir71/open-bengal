@@ -74,6 +74,7 @@ const onRoad = () => {
   note.show(j.goal)
   lost.arrive(sec())
   ui.update(performance.now(), true)
+  if (!j.ticket && !j.s.crossing && j.doors.length) stage.warm(j.doors[0].c.id)
 }
 const watch = setInterval(() => {
   if (!options.values.reminders || quiet || document.hidden) return lost.quiet(sec())

@@ -87,3 +87,9 @@ Verified both keyboard J and touch Work from the road and a Kolkata arrival. The
 The local Chrome desktop run passed all 56 directed pairs for each character. Median and longest were 683 and 2,992 ms for the man, 436 and 684 ms for the woman. JavaScript heap growth after 20 switches was 13.2 and 12.5 MiB. The check starts at selection and waits for a visible game frame after loading. Fresh visits in Windows WebKit took 868–1,667 ms across all eight trades, including 1,442 ms for Kuakata, 1,392 ms for Rangamati and 1,667 ms for Kolkata. Under heavy CPU contention some separate runs took over three seconds. These measurements apply to local builds. Network speed and processor load can change them.
 
 The 844 × 390 Chrome touch run passed the same 112 switches. Median and longest were 488 and 1,537 ms for the man, 444 and 702 ms for the woman. A final 15-second ride after the last launch changes transferred 3,549,915 bytes through the first stop and ran at 59.94 fps. Next, run the ride and switch checks on Android Chrome and iPhone Safari and compare with these desktop measurements.
+
+## Pages follow-up · Prepare the local trade on arrival
+
+A cold visit to the food cart on Pages took 3.48 seconds after the local checks. Reused stage.warm, the existing HTTP cache and the files read by Kolkata loadWorld and View.init. A featured entrance now warms the game page, shared bridge and first-run module on foot. The Kolkata module also requests its four map files and model index together. Browsers reporting Data Saver skip these hints. No game is started or save touched by the hints.
+
+Confirmed that the game reused all five response bodies, that Work opened the pitch board on touch and that a cold first stop stayed within budget at 3,565,436 bytes. Heavy processor load can still delay a launch beyond three seconds. Next, repeat on physical devices over mobile data.

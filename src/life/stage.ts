@@ -7,7 +7,7 @@ import { pack } from './save'
 import clothes from '../../public/person/index.json'
 
 // Optional pure constructors reuse a game's new-run defaults. Games without one use the first buttons.
-const starts = import.meta.glob<() => unknown>('../starts/*.mjs', { import: 'default' })
+const starts = import.meta.glob<{ default: () => unknown; preload?: string[] }>('../starts/*.mjs')
 
 interface PlaceWindow extends Window {
   OBX?: { save(): void; tap(a: string): boolean; retire?(): void }
@@ -31,6 +31,16 @@ export function makeStage(life: Life, box: HTMLElement, on: StageEvents) {
     entered = false,
     deadline = 0
   const page = () => frame?.contentWindow as PlaceWindow | null
+  const warmed = new Set<string>()
+  const dataSaver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  const warmFile = (path: string) => {
+    if (warmed.has(path)) return
+    warmed.add(path)
+    // Use the normal HTTP cache and the existing worker. No extra copy in the game heap.
+    void fetch(path, { priority: 'low' })
+      .then((response) => response.blob())
+      .catch(() => warmed.delete(path))
+  }
   // Even without an active run a returning player may have cards or other history.
   // Let that game's own menu create the next run from its saved records.
   const starter = (id: string) =>
@@ -96,7 +106,13 @@ export function makeStage(life: Life, box: HTMLElement, on: StageEvents) {
       return readRun(shelf(life, id))
     },
     warm(id: RoleId) {
-      void starter(id)?.().catch(() => {})
+      if (dataSaver) return
+      const dir = 'places/' + id + '/'
+      warmFile('places/bridge.js')
+      warmFile(dir + 'index.html')
+      void starter(id)?.()
+        .then(({ preload }) => preload?.forEach((file) => warmFile(dir + file)))
+        .catch(() => {})
     },
     async show(id: RoleId) {
       this.close()
@@ -112,7 +128,7 @@ export function makeStage(life: Life, box: HTMLElement, on: StageEvents) {
       const start = starter(id)
       if (start) {
         try {
-          const make = await start()
+          const { default: make } = await start()
           if (frame !== next) return
           // Do not leave a partial run or transfer money if the lift is cancelled or fails.
           const slot = { ...life.shelves[id], [role(id).saveKey + '.run.a']: pack(make(), 1) }
