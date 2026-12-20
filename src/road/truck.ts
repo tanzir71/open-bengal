@@ -31,6 +31,7 @@ export function offers(j:Journey,to?:string){
 export function mount(j:Journey,p:Plan,id:number,load:string,mode:Mode){
   if(j.ticket||mode==='driver'&&j.s.trust[id]<TRUST.wheelAt)return false
   if(mode==='sacks'&&!j.pay(p.tk))return false
+  if(mode==='sacks'&&j.s.cargo)j.s.cargo.fares+=p.tk
   j.s.truck={...truckState(),id,load,mode}
   if(mode!=='sacks')j.s.needs[0]=1
   j.s.tickets=structuredClone(p.legs)

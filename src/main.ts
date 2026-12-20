@@ -9,6 +9,9 @@ import { makeLost } from './life/lost'
 import { arriving, paused, reminding } from './life/notes'
 import { autosave, makeSaves } from './life/save'
 import { makeStage } from './life/stage'
+import { jobs, take, errand } from './road/work'
+import { work } from './ui/work'
+import { WORK } from './road/tuning'
 import { Sound } from './audio/sound'
 import { callGap } from './road/truck'
 import { truckUI } from './ui/trucks'
@@ -105,7 +108,7 @@ let screen='',started=false,canResume=!!previous,who=life.who,selected=1,target=
 const position=()=>[j.point.x,j.point.z]
 let returnTo='title', origin=position()
 const where=()=>j.where
-j.onChange=()=>{onRoad();saved.now()}
+j.onChange=()=>{onRoad();saved.now();if(j.s.receipt)render('work')}
 function render(next:string){
   screen=next
   j.keys.clear()
@@ -117,6 +120,7 @@ function render(next:string){
   const at=resumeId==='road'?where():role(resumeId).place
   bar.innerHTML=screen==='title'?home(canResume?at:'',saves.persistent):
     screen==='about'?about:screen==='new'?setup(who,canResume):
+    screen==='work'||screen==='history'?work(j,screen==='history'):
     screen==='board'?ui.terminal(ui.dest):
     screen==='pause'?pause(life,where()):
     screen==='map'||screen==='trades'?atlas(screen,selected,life,position(),where(),stage.peek,screen==='map'&&started?ui.map(ROLES[selected-1]?.stops[0]):''):
@@ -148,12 +152,25 @@ function be(id:string){
 }
 function action(a:string){
   const [cmd,id]=a.split(':')
-  if(cmd==='truck'){render('truck');bar.innerHTML=trucks.screen(id)}
+  if(cmd==='job'){
+    if(j.ticket)j.leave()
+    take(j,jobs(j)[Number(id)])
+    saved.now()
+    render('work')
+  }else if(cmd==='more'){j.s.receipt=null;render('work')}
+  else if(cmd==='errand')errand(j)
+  else if(cmd==='lamp'||cmd==='pass'){
+    if(cmd==='lamp')j.advance(WORK.lampMin)
+    j.s.event=null;onRoad()
+  }else if(cmd==='egg'||cmd==='meal'){
+    if(j.pay(cmd==='egg'?WORK.eggTk:T.mealTk))j.s.needs[0]=1
+  }else if(cmd==='truck'){render('truck');bar.innerHTML=trucks.screen(id)}
   else if(cmd==='mount'){if(trucks.take(id))be('road');else note.show({kind:'remind',goal:'Take a free lift as helper instead.',stayS:4,keys:[]})}
   else if(['hold','wave','ropes','horn'].includes(cmd))callGap(j,cmd==='wave'?'go':cmd)
   else if(cmd==='board'){ render('board');bar.innerHTML=ui.terminal(id||'') }
   else if(cmd==='buy'){
-    if(ui.buy(Number(id)))be('road')
+    if(j.s.cargo?.job.size==='load')action('truck:'+j.s.cargo.job.to)
+    else if(ui.buy(Number(id)))be('road')
     else note.show({kind:'remind',goal:'You need more taka for this fare.',keys:[],stayS:4})
   }else if(cmd==='wait'){j.advance(T.boardWaitMin);render('board')}
   else if(cmd==='down'){
@@ -183,7 +200,9 @@ function action(a:string){
   else if(cmd==='cancel'||cmd==='road')be('road')
   else if(cmd==='title'){saved.now();started=false;resumeId='road';render('title')}
   else if(cmd==='back'){
-    if(screen==='map'||screen==='trades'||screen==='failed'){
+    if(screen==='work'||screen==='history'){
+      j.s.receipt=null;render('');onRoad();saved.now()
+    }else if(screen==='map'||screen==='trades'||screen==='failed'){
       if(returnTo==='title')render('title')
       else if(returnTo==='pause')render('pause')
       else be(returnTo)
@@ -243,7 +262,13 @@ addEventListener('keydown',e=>{
       if(k==='KeyH')action('horn')
       if(j.s.truck.mode==='helper'&&j.s.event?.kind==='gap'&&(k==='KeyA'||k==='KeyD'))action(k==='KeyA'?'hold':'wave')
     }else if(!j.ticket&&k==='KeyT')action('truck')
-    if(k==='KeyE')action(j.ticket?'down':'board')
+    const event=j.s.event?.kind
+    if(k==='KeyJ')action('work')
+    if(event==='hawker'&&e.key==='1')action('egg')
+    if(event==='hawker'&&e.key==='2')action('water')
+    if(event==='seatmate'&&k==='Enter')action('errand')
+    if(event==='seatmate'&&k==='KeyX')action('pass')
+    if(k==='KeyE')action(event==='puncture'?'lamp':j.ticket?'down':'board')
     if(k==='KeyZ')action('sleep')
     if(k==='KeyC')action('look')
   }
@@ -265,7 +290,7 @@ addEventListener('blur',()=>j.keys.clear())
 // Fixed steps, drawing once per frame. Sleep still visits each stop.
 let then=performance.now(),owed=0
 const tick=(n:number)=>{
-  for(let i=0;i<n;i++)j.tick(T.minStepS)
+  for(let i=0;i<n&&!quiet;i++)j.tick(T.minStepS)
   const p=j.point
   world.stream(p.x,p.z,p.yaw)
 }

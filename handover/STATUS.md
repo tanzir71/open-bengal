@@ -31,3 +31,9 @@ Build and Chrome ride clear. Next, truck lifts, trust and driving.
 Reused Dhaka driving and traffic clearance ideas, Kolkata regulars, Rangamati comfort, Rivers horn and the event stream from rides. T or Truck opens the stall. The three returning drivers remember calls and completed trips. Trucks wait for night near Dhaka. Steering follows road curvature, with player-controlled throttle, brake and lateral movement in the left lanes. Step down requests use the next safe stop. The helper can save a shifting or wet load. Built and boarded a truck in Chrome without errors.
 
 Next, deliveries, encounters, journey history and tea breaks.
+
+## Milestone 4 · Connect road jobs, encounters, receipts and past journeys
+
+Ported hauls and goods from reference/journey and the encounter timings and screens 07, 08, 14 and 15. Looked at Kuakata voyage and Rivers run for the stages. A delivery stays on the life until its destination, with settlement on arrival, cargo, receipts, five best journeys, distance and visited stops. The lap load is a HUD sprite and larger loads ride on the vehicle. Tea breaks, hawkers, errands, level crossings, punctures and fog run on the trip clock. Built and accepted work in Chrome without console errors.
+
+Next, walking entrances, the river, Padma and the border.

@@ -1,7 +1,8 @@
 // From reference/journey/goods.js, TypeScript port with the same rules.
 // What travels, where it comes from, who wants it. size: hand (on your lap), roof (bus roof or truck), load (a truck of it).
 // freshH: hours before it is worth less. season: only then.
-export const GOODS = {
+export type Good={en:string;size:'hand'|'roof'|'load';kg:number;from:string[];to:string[];freshH?:number;season?:string[]}
+export const GOODS:Record<string,Good> = {
   hilsa: { en: 'Hilsa on ice', size: 'roof', kg: 40, freshH: 16, from: ['kuakata', 'barishal', 'daulatdia', 'mongla'], to: ['gabtoli', 'sayedabad', 'kolkata', 'bogura', 'cumilla'] },
   shutki: { en: 'Dried fish', size: 'roof', kg: 35, from: ['coxsbazar', 'teknaf', 'kuakata'], to: ['chattogram', 'sylhet', 'sayedabad', 'mymensingh'] },
   tea: { en: 'Tea chests', size: 'roof', kg: 50, from: ['sreemangal', 'sylhet', 'moulvibazar', 'panchagarh'], to: ['chattogram', 'mohakhali', 'kolkata', 'khulna', 'rajshahi'] },

@@ -46,6 +46,11 @@ export function travelView(j:Journey,scene:Scene){
     if(!j.moving)stop()
     else{
       b.put(r.model,p.x,p.y,p.z,p.yaw,1.12,1.12,p.pitch)
+      if(j.s.cargo?.job.size==='roof')b.put('cargo_crate',p.x,p.y+3.55,p.z,p.yaw,1.3)
+      if(j.s.event?.kind==='crossing'){
+        const side=(j.s.elapsed-j.s.event.secs*.5)*12
+        b.put('train_loco',p.x+Math.sin(p.yaw)*16+Math.cos(p.yaw)*side,p.y,p.z+Math.cos(p.yaw)*16-Math.sin(p.yaw)*side,p.yaw+Math.PI/2,1.2)
+      }
       const truck=j.s.truck
       if(truck){
         const off=truck.mode==='helper'?1.4:0,z=truck.mode==='sacks'?-1.5:1.65

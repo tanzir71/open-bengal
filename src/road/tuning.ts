@@ -40,3 +40,5 @@ export const TRAVEL = {
 
 export const DRIVE={waitMin:40,brakeMps2:54,accelMps2:21,coastMps2:4,gripPerS:6,lateralMps:4.2,shoulderM:1.1,
 turnMps:95,gapShare:.68,brakeLoss:.1,shiftLoss:.28,damageShare:.12,delayMin:3,loosenPerS:.001,clearanceM:24}
+
+export const WORK={bestCount:5,errandExtraMin:90,errandTk:80,eggTk:15,lampMin:3,trainMps:12}
