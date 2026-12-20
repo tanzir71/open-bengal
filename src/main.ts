@@ -9,6 +9,11 @@ import { makeLost } from './life/lost'
 import { ROAD, arriving, paused, reminding } from './life/notes'
 import { autosave, makeSaves } from './life/save'
 import { makeStage } from './life/stage'
+import { controls } from './ui/input'
+import { watchOffline } from './ui/offline'
+import { settings } from './ui/settings'
+import { credits,share } from './ui/finish'
+import './ui/mobile.css'
 import { album,capture } from './ui/album'
 import { bring } from './ui/bring'
 import { dayAndTime } from './life/roles'
@@ -44,7 +49,7 @@ const sound=new Sound()
 addEventListener('pointerdown',()=>sound.init(),{once:true})
 addEventListener('keydown',()=>sound.init(),{once:true})
 j.horn=ok=>sound.horn(ok)
-const imports=bring(life)
+const imports=bring(life),options=settings(saves),offline=watchOffline(life.seen)
 const hud=document.getElementById('hud')!,ui=travelUI(j,hud),trucks=truckUI(j)
 await world.prepare(j.point.x,j.point.z)
 const scene=new Scene(world,box),{focus,draw,refresh}=travelView(j,scene)
@@ -54,6 +59,7 @@ scene.stream(focus(),true)
 const note = makeLowerThird(document.body),
   lost = makeLost(),
   sec = () => performance.now() / 1000
+const touchControls=controls(j,box,hud,()=>lost.touch(sec()))
 let here: RoleId | 'road' = 'road',
   quiet = false // a map, a card or a pause screen is up
 const onRoad = () => {
@@ -62,7 +68,7 @@ const onRoad = () => {
   ui.update(performance.now(),true)
 }
 const watch = setInterval(() => {
-  if(quiet||document.hidden)return lost.quiet(sec())
+  if(!options.values.reminders||quiet||document.hidden)return lost.quiet(sec())
   if(here==='road'){
     if(j.moving)return
     const n=lost.look(sec(),j.s.stop,[j.point.x,j.point.z])
@@ -79,6 +85,7 @@ const watch = setInterval(() => {
 const log: string[] = []
 const stage = makeStage(life, box, {
   ready: (id) => {
+    offline.request(id)
     log.push('ready ' + id)
     here = id
     started = true
@@ -120,17 +127,19 @@ function render(next:string){
   screen=next
   j.keys.clear()
   hud.hidden=!!screen||stage.open
+  touchControls()
   quiet=!!screen
   bar.dataset.screen=screen
   note.hide()
   mapKey.hidden=!!screen
   const at=resumeId==='road'?where():role(resumeId).place
-  bar.innerHTML=screen==='title'?home(canResume?at:'',saves.persistent,btn('bring','Bring old saves','ink','upload')):
+  bar.innerHTML=screen==='title'?home(canResume?at:'',saves.persistent,btn('bring','Bring old saves','ink','upload')+btn('settings','Settings','ink','gear')+btn('credits','Credits')):
+    screen==='settings'?options.page(offline.status):screen==='credits'?credits():
     screen==='bring'?imports.page():screen==='album'?album(saves):
     screen==='about'?about:screen==='new'?setup(who,canResume):
     screen==='work'||screen==='history'?work(j,screen==='history'):
     screen==='board'?ui.terminal(ui.dest):
-    screen==='pause'?pause(life,where(),btn('album','Album')+btn('bring','Bring old saves')):
+    screen==='pause'?pause(life,where(),btn('album','Album')+btn('settings','Settings')+btn('share','Share card')+btn('backup','Save a copy')):
     screen==='map'||screen==='trades'?atlas(screen,selected,life,position(),where(),stage.peek,screen==='map'&&started?ui.map(ROLES[selected-1]?.stops[0]):''):
     screen==='lift'?lift(role(target),origin):
     screen==='failed'?panel('ink',title('Could not open '+role(target).place+'. Your journey is saved.')+btn('back','Go back','mustard')):''
@@ -161,7 +170,17 @@ function be(id:string){
 }
 function action(a:string){
   const [cmd,id]=a.split(':')
-  if(cmd==='photo'){
+  if(cmd==='settings'||cmd==='credits'){render(cmd)}
+  else if(cmd==='set'){options.change(id);render('settings')}
+  else if(cmd==='share')void share(j)
+  else if(cmd==='backup'){
+    saved.now()
+    const a=document.createElement('a')
+    a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(saves.exportAll())
+    a.download='open-bengal.txt'
+    a.click()
+  }
+  else if(cmd==='photo'){
     draw(performance.now())
     const ok=capture(saves,scene.renderer.domElement,j.where+' · '+dayAndTime(j.s.t))
     note.show({kind:'remind',goal:ok?'Photo added to your album.':'Could not save this photo.',keys:[],stayS:3})
@@ -242,7 +261,7 @@ function action(a:string){
   else if(cmd==='cancel'||cmd==='road')be('road')
   else if(cmd==='title'){saved.now();started=false;resumeId='road';render('title')}
   else if(cmd==='back'){
-    if(screen==='album'||screen==='bring')render(started?'pause':'title')
+    if(['settings','credits','album','bring'].includes(screen))render(started?'pause':'title')
     else if(screen==='work'||screen==='history'){
       j.s.receipt=null;render('');onRoad();saved.now()
     }else if(screen==='map'||screen==='trades'||screen==='failed'){
@@ -302,7 +321,8 @@ mapKey.onclick=()=>action('map')
 addEventListener('keydown',e=>{
   if(e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLInputElement)return
   if(e.repeat||e.altKey||e.metaKey||e.ctrlKey)return
-  const k=e.code,menu=screen==='map'||screen==='trades'
+  if(screen==='settings'&&options.pending){e.preventDefault();options.bind(e.code);render('settings');return}
+  const k=screen?e.code:options.keyFor(e.code),menu=screen==='map'||screen==='trades'
   if(k==='KeyK'){e.preventDefault();action(screen==='lift'?'cancel':menu?'back':'map');return}
   if(stage.open)return
   if(!screen){
@@ -343,7 +363,7 @@ addEventListener('keydown',e=>{
   }
 })
 
-addEventListener('keyup',e=>j.keys.delete(e.code))
+addEventListener('keyup',e=>j.keys.delete(options.keyFor(e.code)))
 addEventListener('blur',()=>j.keys.clear())
 // Fixed steps, drawing once per frame. Sleep still visits each stop.
 let then=performance.now(),owed=0
@@ -356,8 +376,10 @@ const frame = (now: number) => {
   requestAnimationFrame(frame)
   const dt = Math.min(0.1, (now - then) / 1000)
   then = now
+  sound.update(j,started&&!screen&&!stage.open&&!document.hidden,options.values)
   if (stage.open || document.hidden) return
   if(quiet){ if(screen==='pause')draw(now); return }
+  touchControls()
   ui.update(now)
   owed += dt*(j.s.sleep?T.sleepRate:1)
   const n = Math.floor(owed * 60)

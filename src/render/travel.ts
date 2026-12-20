@@ -17,7 +17,7 @@ export function travelView(j:Journey,scene:Scene){
   const ground=(x:number,z:number)=>world.ground(x,z)
   function focus(){
     const p=j.point,r=j.ride, v=j.moving?r.v:0,look=j.look?TRAVEL.lookM:0
-    return {x:p.x+look*Math.cos(p.yaw),z:p.z-look*Math.sin(p.yaw),y:j.moving?r.pose.y:ground(p.x,p.z),vx:Math.sin(p.yaw)*v,vz:Math.cos(p.yaw)*v,view:j.s.crossing==='ferry'||j.moving&&r.pose.y>6?CROSS.viewM:j.moving?TRAVEL.busViewM:TRAVEL.stopViewM}
+    return {x:p.x+look*(j.panX+j.panY||(j.panY||j.panX?0:Math.cos(p.yaw))),z:p.z+look*(j.panY-j.panX||(j.panX||j.panY?0:-Math.sin(p.yaw))),y:j.moving?r.pose.y:ground(p.x,p.z),vx:Math.sin(p.yaw)*v,vz:Math.cos(p.yaw)*v,view:j.s.crossing==='ferry'||j.moving&&r.pose.y>6?CROSS.viewM:j.moving?TRAVEL.busViewM:TRAVEL.stopViewM}
   }
   const prop=(name:string,a:number,off:number,turn=0,scale=1.12)=>{
     const p=j.site.spot(a,j.site.half+off)

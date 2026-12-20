@@ -1,4 +1,5 @@
 // From places/rivers/src/audio/sound.ts. Reuse the same decoded clips and crossfade on the road.
+import type { Journey } from '../road/journey'
 type Channel = { gain: GainNode; source: AudioBufferSourceNode; level: number }
 export class Sound {
   context?: AudioContext
@@ -11,7 +12,7 @@ export class Sound {
   load(name: string) {
     let p = this.buffers.get(name)
     if (!p) {
-      p = fetch('./places/rivers/audio/' + name + '.mp3')
+      p = fetch((name==='morning'?'./places/sky/audio/':'./places/rivers/audio/') + name + '.mp3')
         .then((r) => r.arrayBuffer())
         .then((bytes) => this.context!.decodeAudioData(bytes))
       this.buffers.set(name, p)
@@ -56,7 +57,34 @@ export class Sound {
       })
       .catch(() => {})
   }
+  enabled=true
+  private next=0
+  private lastCall=-1
+  private lastStop=''
+  private arrived=0
+  update(j:Journey,active:boolean,v:Record<string,boolean>){
+    this.enabled=active&&v.sound
+    const c=this.context
+    if(!c||c.state!=='running'||c.currentTime<this.next)return
+    this.next=c.currentTime+.25
+    const gain=this.enabled?1:0
+    const day=Math.floor(j.s.t/1440)
+    if(this.lastStop!==j.s.stop){
+      this.lastStop=j.s.stop
+      this.arrived=c.currentTime+12
+    }
+    const music=active&&v.music?.12:0
+    const theme=c.currentTime<this.arrived?'morning':j.mood==='night'?'night':'calm'
+    for(const key of ['calm','night','morning'])this.loop(key,key===theme?music:0,1,active?1:.12)
+    this.loop('diesel',j.moving?gain*.065:0,.72+j.ride.v/180)
+    this.loop('rain',j.s.event?.kind==='rain'?gain*.24:0)
+    this.loop('market',!j.ticket||j.s.event?.kind==='hawker'?gain*.12:0)
+    if(gain&&j.hour>=5&&j.hour<5.2&&day!==this.lastCall){
+      this.lastCall=day
+      this.loop('azan',.036)
+    }else if(!gain||j.hour>=5.2)this.loop('azan',0)
+  }
   horn(ok:boolean){
-    if(this.context?.state==='running')this.once('horn',ok?.14:.3)
+    if(this.enabled&&this.context?.state==='running')this.once('horn',ok?.14:.3)
   }
 }

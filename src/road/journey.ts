@@ -22,6 +22,8 @@ export class Journey {
   site!:ReturnType<typeof station>
   keys=new Set<string>()
   look=false
+  panX=0
+  panY=0
   slow=false
   announce=(_key:string)=>{}
   horn=(_ok:boolean)=>{}

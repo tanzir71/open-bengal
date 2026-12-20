@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node offline.mjs",
     "preview": "vite preview",
     "places": "node handover/tools/import-places.mjs && node handover/tools/index-models.mjs && node handover/tools/dress.mjs",
     "check:cousin": "node handover/tools/check-cousin.mjs",

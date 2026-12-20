@@ -49,3 +49,9 @@ Build and Chrome opening clear. Next, saved trades in view, seasons, old saves a
 Wired Sky's existing seasonal fields to one season per game day. Cached parked models from the adapters' at() positions on return to the road, using a representative model by icon where the saved model is unknown. Reused Rangamati's captured palette, Sylhet's album, Kolkata's file entry and the one save decoder. P captures a postcard. The last 24 live in settings. Import copies an unused trade after an explicit scan or file or paste, never writing to the source. Built and rode in Chrome without console errors.
 
 Next, sound, mobile controls, settings, credits and offline.
+
+## Milestone 7 · Add sound, phone controls, settings, credits and offline caching
+
+Adapted Rivers audio and its recordings, Pokkhiraj morning music, Sylhet touch controls, Dhaka settings, share, worker and offline watcher. The single worker saves the shared country, then each opened trade in the background. Settings reports readiness. Phone layouts respect safe insets, and K stays reserved. Share card downloads locally. English metadata, credits and project About are in the playable build. Used recorded market voices for hawkers. Built and boarded in Chrome without console errors.
+
+Next, run the final checks, add and remove a ninth fixture and fix issues found by playing.

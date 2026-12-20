@@ -19,4 +19,4 @@
 
 ## Sound
 
-Write each new sound here with its licence as it is added. Sounds borrowed from a game keep that game's line. Kuakata and Sylhet have more sources of their own: geoBoundaries (Bangladesh Bureau of Statistics and OCHA, CC BY 3.0 IGO) and Overture Maps. They are in their blocks.
+The road uses the diesel, horn, market, rain and azan recordings from Thirteen Rivers, along with its calm and night themes. The arrival theme is the morning mix from Pokkhiraj. Their credit blocks include recording sources, authors and licences. The game map simplifies roads and national borders.
