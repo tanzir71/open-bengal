@@ -6,9 +6,10 @@ import { leave, newLife, type Life } from './life/life'
 import './cousins'
 import { ROLES, country, role, type RoleId } from './life/roles'
 import { makeLost } from './life/lost'
-import { arriving, paused, reminding } from './life/notes'
+import { ROAD, arriving, paused, reminding } from './life/notes'
 import { autosave, makeSaves } from './life/save'
 import { makeStage } from './life/stage'
+import { boardFerry,cross,exchange,gate,stamp } from './road/crossings'
 import { jobs, take, errand } from './road/work'
 import { work } from './ui/work'
 import { WORK } from './road/tuning'
@@ -89,6 +90,7 @@ const stage = makeStage(life, box, {
     stage.close()
     render('failed')
   },
+  title: () => be('road'),
   map: () => action('map'),
   paused: (id, up) => {
     quiet = up
@@ -108,6 +110,7 @@ let screen='',started=false,canResume=!!previous,who=life.who,selected=1,target=
 const position=()=>[j.point.x,j.point.z]
 let returnTo='title', origin=position()
 const where=()=>j.where
+j.announce=key=>note.show({kind:'arrive',stayS:T.noticeS,place:j.here.en,...ROAD[key]})
 j.onChange=()=>{onRoad();saved.now();if(j.s.receipt)render('work')}
 function render(next:string){
   screen=next
@@ -152,7 +155,19 @@ function be(id:string){
 }
 function action(a:string){
   const [cmd,id]=a.split(':')
-  if(cmd==='job'){
+  if(cmd==='enter'){
+    if(j.ticket)j.leave()
+    origin=position()
+    be(id)
+  }else if(cmd==='gate')gate(j)
+  else if(cmd==='ashore')j.leave()
+  else if(cmd==='stamp')stamp(j)
+  else if(cmd==='cross')cross(j)
+  else if(cmd==='exchange'||cmd==='ferry'){
+    if(!(cmd==='exchange'?exchange(j):boardFerry(j)))note.show({kind:'remind',goal:'Not enough taka.',keys:[],stayS:4})
+    saved.now()
+  }
+  else if(cmd==='job'){
     if(j.ticket)j.leave()
     take(j,jobs(j)[Number(id)])
     saved.now()
@@ -177,6 +192,7 @@ function action(a:string){
     if(j.s.dwell)j.leave()
     else {j.s.down=!j.s.down;onRoad()}
   }else if(cmd==='sleep'){
+    if(j.s.crossing){if(j.s.crossing==='ferry')j.s.sleep=!j.s.sleep;return}
     if(j.s.truck?.mode==='driver')return
     if(j.s.dwell)j.depart()
     else if(j.moving){j.s.sleep=!j.s.sleep;onRoad()}
@@ -257,6 +273,12 @@ addEventListener('keydown',e=>{
   if(!screen){
     lost.touch(sec())
     j.keys.add(k)
+    if(j.s.crossing&&k!=='Escape'){
+      if(k==='KeyE')action(j.s.crossing==='ghat'?'ferry':'exchange')
+      if(k==='Enter')action(j.s.stamp?'cross':'stamp')
+      if(k==='KeyZ')action('sleep')
+      return
+    }
     if(j.s.truck){
       if(k==='KeyR')action('ropes')
       if(k==='KeyH')action('horn')
@@ -268,7 +290,7 @@ addEventListener('keydown',e=>{
     if(event==='hawker'&&e.key==='2')action('water')
     if(event==='seatmate'&&k==='Enter')action('errand')
     if(event==='seatmate'&&k==='KeyX')action('pass')
-    if(k==='KeyE')action(event==='puncture'?'lamp':j.ticket?'down':'board')
+    if(k==='KeyE')action(!j.moving&&j.near?'enter:'+j.near.c.id:event==='puncture'?'lamp':j.ticket?'down':'board')
     if(k==='KeyZ')action('sleep')
     if(k==='KeyC')action('look')
   }

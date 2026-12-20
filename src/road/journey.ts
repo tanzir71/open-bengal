@@ -1,18 +1,19 @@
 // From reference/journey/rides.js and src/sim/ride.ts. Keep tickets and stopovers on the one life.
 import type { Life } from '../life/life'
 import { makeNet } from './net'
+import { entrances,crossingState,center,crossingTick } from './crossings'
 import { workState, deliver } from './work'
 import { tripState,drive,nightWait,spill } from './truck'
 import { events,departures, plan, schedule, fare, type Plan, type Call, type Ticket } from './rides'
-import { RIDES, TRUST, DRIVE, TRAVEL as T } from './tuning'
-import { board,step,type Ride } from '../sim/ride'
+import { CROSS, RIDES, TRUST, DRIVE, TRAVEL as T } from './tuning'
+import { board,whereOn,step,type Ride } from '../sim/ride'
 import { station, feet, walk } from '../sim/walk'
 import type { Roads } from '../world/roads'
 import { clamp } from '../world/world'
 import { ROAD,type Note } from '../life/notes'
 
 export function roadState(){
-  return {...workState(),...tripState(),t:400,stop:'mohakhali',ride:null as Pick<Ride,'from'|'to'|'model'|'d'|'flow'>|null,
+  return {...crossingState(),...workState(),...tripState(),t:400,stop:'mohakhali',ride:null as Pick<Ride,'from'|'to'|'model'|'d'|'flow'>|null,
     feet:feet(),needs:[1,1,1],tickets:[] as Ticket[],dwell:0,sleep:false,down:false}
 }
 export class Journey {
@@ -22,21 +23,25 @@ export class Journey {
   keys=new Set<string>()
   look=false
   slow=false
+  announce=(_key:string)=>{}
   horn=(_ok:boolean)=>{}
   onChange=()=>{}
+  doors:ReturnType<typeof entrances>=[]
+  get near(){return this.doors.find(d=>Math.abs(d.a-this.s.feet.a)<CROSS.reachM)}
   get s(){return this.life.road}
   get here(){return this.net.by[this.s.stop]}
   get ticket():Ticket|undefined{return this.s.tickets[0]}
   get leg(){return this.ticket?.legs[0]}
-  get moving(){return !!this.ticket&&!this.s.dwell}
+  get moving(){return !!this.ticket&&!this.s.dwell&&!this.s.crossing}
   get dest(){return this.s.tickets.at(-1)?.to||this.s.stop}
   get where(){return this.ticket?'To '+this.net.by[this.dest].en:this.here.en}
   get goal(){
-    const key=this.s.receipt?'delivered':this.s.tea?'tea':this.s.event?.kind|| (this.s.cargo&&!this.ticket?'cargo':this.s.dwell?'call':this.s.sleep?'sleep':this.s.truck?(this.s.event?.kind||this.s.truck.mode):this.s.down?'down':this.ticket?'coach':'stop')
+    const key=this.s.crossing|| (this.s.receipt?'delivered':this.s.tea?'tea':this.s.event?.kind|| (this.s.cargo&&!this.ticket?'cargo':this.s.dwell?'call':this.s.sleep?'sleep':this.s.truck?(this.s.event?.kind||this.s.truck.mode):this.s.down?'down':this.ticket?'coach':'stop'))
     const at=this.moving?this.net.by[this.ride.to]:this.here
     return {kind:'arrive',stayS:T.noticeS,bn:at.bn,place:(this.moving?'To ':'')+at.en,...ROAD[key]} satisfies Note
   }
   get point(){
+    if(this.s.crossing==='walk'||this.s.crossing==='ferry')return center(this)
     if(this.moving)return this.ride.pose
     const f=this.s.feet
     return this.site.spot(f.a,this.site.half+4+f.b)
@@ -57,6 +62,7 @@ export class Journey {
     this.life.road={...roadState(),...this.life.road}
     const s=this.s,r=s.ride
     this.site=station(this.roads,this.here)
+    this.doors=entrances(this.s.stop)
     if(r){
       this.ride=board(this.roads,r.from,r.to,r.model)
       Object.assign(this.ride,r)
@@ -120,8 +126,12 @@ export class Journey {
     s.event=null
     s.events=events(this.life.seed,t.ride,l,this.season).filter(e=>s.truck?.mode!=='sacks'&&!(s.cargo&&e.kind==='seatmate')&&!(s.truck?.mode==='driver'&&e.kind==='gap'))
     if(l.note==='ferry'||l.note==='border'){
-      this.advance(Math.max(0,l.arrive-s.t))
-      this.arrive()
+      s.crossing=l.note==='ferry'?'ghat':'border'
+      s.sleep=false
+      s.crossedMin=0
+      s.stamp=false
+      this.idle()
+      this.onChange()
       return
     }
     this.ride=board(this.roads,l.from,l.to,t.ride.model)
@@ -130,6 +140,7 @@ export class Journey {
   leave(){
     const s=this.s
     s.event=null
+    s.crossing=''
     s.truck=null
     s.tea=false
     s.tickets=[]
@@ -144,6 +155,7 @@ export class Journey {
     s.km+=l.km
     deliver(this)
     this.site=station(this.roads,this.here)
+    this.doors=entrances(this.s.stop)
     if(!t.legs.length){
       s.tickets.shift()
       if(s.truck&&s.truck.mode!=='sacks')s.trust[s.truck.id]+=TRUST.perTrip
@@ -160,6 +172,7 @@ export class Journey {
   }
   tick(dt:number){
     const s=this.s
+    if(s.crossing)return crossingTick(this,dt)
     if(!this.moving){
       walk(s.feet,this.site.yaw,this.keys,dt,s.needs.includes(0))
       this.advance(dt)
@@ -192,6 +205,13 @@ export class Journey {
     const cruise=truck?.mode==='driver'?drive(truck,r,this.keys,dt):RIDES[this.ticket!.ride.kind].kmh/.6
     const more=step(this.roads,r,dt,this.slow||this.look||!!s.event,cruise,truck?.offset||0,truck?.turn||0)
     this.advance((r.d-d)*this.leg!.km/Math.max(.1,r.km*100-24)*60/RIDES[this.ticket!.ride.kind].kmh)
+    if(!s.padma){
+      const q=whereOn(r)
+      if(q.r.ref==='N8'&&q.r.bridges.some(([a,b])=>b-a>CROSS.bridgeM&&q.s>=a&&q.s<=b)){
+        s.padma=true
+        this.announce('padma')
+      }
+    }
     if(!more)this.arrive()
   }
 }

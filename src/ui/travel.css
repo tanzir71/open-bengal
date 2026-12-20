@@ -37,3 +37,6 @@ select{background:var(--paper);color:var(--ink);padding:6px;width:100%;border:4p
 #bar:is([data-screen=work],[data-screen=history]){background:#0e2a2e88}
 @media(min-width:901px){.actions{max-width:calc(100vw - 560px);bottom:42px}}
 @media(max-width:680px){#event{top:180px}}
+
+#doors{position:absolute;right:24px;top:18px;max-width:50vw;justify-content:flex-end}
+@media(max-width:900px),(pointer:coarse){#doors{right:10px;top:58px}}

@@ -37,3 +37,9 @@ Next, deliveries, encounters, journey history and tea breaks.
 Ported hauls and goods from reference/journey and the encounter timings and screens 07, 08, 14 and 15. Looked at Kuakata voyage and Rivers run for the stages. A delivery stays on the life until its destination, with settlement on arrival, cargo, receipts, five best journeys, distance and visited stops. The lap load is a HUD sprite and larger loads ride on the vehicle. Tea breaks, hawkers, errands, level crossings, punctures and fog run on the trip clock. Built and accepted work in Chrome without console errors.
 
 Next, walking entrances, the river, Padma and the border.
+
+## Milestone 5 · Join walk-in trades, river crossings and the border
+
+Used cousin stop lists and wardrobe meshes for signs and hanging clothes, the lookdev bank search and Rivers ferry sockets and traffic. E by a sign or a tap on the job enters it. Quit returns to the waiting road through stage.close(). Paturia and Daulatdia have a ferry with a walkable deck. The border has waiting hours, a passport, exchange and an automatic walk to the next stop. Padma Bridge has a first-crossing callout and a passing launch. Crossing scenery follows the simplified country map.
+
+Build and Chrome opening clear. Next, saved trades in view, seasons, old saves and photos.

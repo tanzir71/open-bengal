@@ -42,3 +42,5 @@ export const DRIVE={waitMin:40,brakeMps2:54,accelMps2:21,coastMps2:4,gripPerS:6,
 turnMps:95,gapShare:.68,brakeLoss:.1,shiftLoss:.28,damageShare:.12,delayMin:3,loosenPerS:.001,clearanceM:24}
 
 export const WORK={bestCount:5,errandExtraMin:90,errandTk:80,eggTk:15,lampMin:3,trainMps:12}
+
+export const CROSS={changeTk:1000,laneM:9,spacingM:20,spanM:50,reachM:4,deckM:14,deckWidthM:3.8,walkMin:5,viewM:78,bridgeM:400,deckScale:1.45}

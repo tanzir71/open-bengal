@@ -2,6 +2,7 @@
 import type { Journey } from '../road/journey'
 import { dayAndTime } from '../life/roles'
 import { bangla, bar } from './pixel'
+import { crossingCard,signs } from './crossings'
 import { cargo,encounter } from './work'
 import { truckHud } from './trucks'
 import { GAME } from './game'
@@ -38,6 +39,7 @@ export function travelUI(j:Journey,hud:HTMLElement){
   }
   function buy(i:number){return options[i]&&j.buy(options[i])}
   function controls(){
+    if(j.s.crossing)return wrap((j.s.crossing==='ferry'?btn('sleep','Rest','ink','moon'):'')+btn('pause','Pause'),'actions')
     const a=j.ticket?btn('down',j.s.down?'Stay aboard':'Get down','ink','pin'):btn('board','Departures','mustard','ticket')
     const truck=j.s.truck
     return wrap(a+btn('work','Work','ink','bag')+(!truck&&!j.ticket?btn('truck','Truck','ink','truck'):'')+(truck?.mode==='driver'?'':btn('sleep',j.s.sleep?'Wake up':j.s.dwell?'Leave now':j.ticket?'Sleep':'Rest','ink','moon'))+
@@ -47,18 +49,19 @@ export function travelUI(j:Journey,hud:HTMLElement){
     if(!force&&t<next)return
     next=t+250
     const s=j.s,r=j.ride,c=j.life.purse
-    const key=[s.stop,j.ticket?.ride.key,s.down,s.sleep,!!s.dwell].join()
+    const key=[s.stop,s.crossing,j.ticket?.ride.key,s.down,s.sleep,!!s.dwell].join()
     if(force||last!==key){
       last=key
       hud.innerHTML=panel('ink',wrap(bangla(j.here.bn,14)+title(j.here.en,'must'))+'<span id="time" class="t-body"></span>','col g6 sign')+
-        '<div id="event"></div><div id="truck" class="p-ink col g6"></div><div id="trip"></div><div id="needs" class="p-ink col g4"></div>'+controls()
+        '<div id="doors" class="row g6 wrap"></div><div id="event"></div><div id="truck" class="p-ink col g6"></div><div id="trip"></div><div id="needs" class="p-ink col g4"></div>'+controls()
     }
     const set=(id:string,html:string)=>{const el=hud.querySelector('#'+id)!;if(el.innerHTML!==html)el.innerHTML=html}
-    set('event',encounter(j))
+    set('doors',signs(j))
+    set('event',j.s.crossing?crossingCard(j):encounter(j))
     set('truck',truckHud(j))
     set('time',dayAndTime(s.t)+' · Tk '+c.Tk)
     set('needs',s.needs.map((v,i)=>`<span class="row g8" aria-label="${GAME.meters[i][0]}">${glyph(GAME.meters[i][0])}${bar(v,GAME.meters[i][1],8)}</span>`).join(''))
-    if(j.ticket){
+    if(j.ticket&&!s.crossing){
       const left=Math.max(0,r.km-r.d/100)
       set('trip',panel('paper',title((s.dwell?'At '+j.here.en:'To '+name(r.to))+' · '+(s.dwell?Math.ceil(s.dwell)+' min':Math.ceil(left)+' km'))+
         body(j.where+' · '+clock(s.t+Math.max(0,j.s.tickets.at(-1)!.arrive-s.t))+' · '+Math.round(r.v*.6)+' km/h','mutp')+

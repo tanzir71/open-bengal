@@ -13,6 +13,7 @@ export interface StageEvents {
   failed(id: RoleId): void
   /** The player asked for the regional map, or the game went back to its title */
   map(): void
+  title(): void
   /** The game's own pause card went up or down */
   paused(id: RoleId, on: boolean): void
   /** A key, a tap or a stick moved in there */
@@ -37,12 +38,13 @@ export function makeStage(life: Life, box: HTMLElement, on: StageEvents) {
     },
     born: (id: RoleId) => !!readRun(shelf(life, id)),
     ready: (id: RoleId) => {
-      frame!.style.visibility = 'visible'
+      if(!frame||frame.dataset.role!==id)return
+      frame.style.visibility = 'visible'
       page()?.focus()
       on.ready(id)
     },
-    failed: (id: RoleId) => on.failed(id),
-    title: () => on.map(),
+    failed: (id: RoleId) => {if(frame?.dataset.role===id)on.failed(id)},
+    title: () => on.title(),
     paused: (id: RoleId, up: boolean) => on.paused(id, up),
     touched: () => on.touched(),
     map: () => on.map(),

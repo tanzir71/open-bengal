@@ -62,6 +62,9 @@ export const ROAD: Record<string, Pick<Note, 'icon' | 'job' | 'goal' | 'keys'>> 
   shift:{icon:'bag',job:'Loose load',goal:'Tighten the ropes before the load spills',keys:[['R','Tighten']]},
   helper: { icon: 'truck', job: 'Truck helper', goal: 'Call the gaps and keep the load tied', keys: [['A', 'Hold him'], ['D', 'Wave him past'], ['R', 'Ropes']] },
   driver: { icon: 'truck', job: 'Truck driver', goal: 'Bring the load in whole. Your helper calls the gaps', keys: [['W A S D', 'Drive'], ['Space', 'Brake'], ['H', 'Horn']] },
-  ferry: { icon: 'ship', job: 'On the ferry', goal: 'Stretch your legs. The bus leaves when the ramp drops', keys: [['W A S D', 'Walk'], ['E', 'Eat, talk'], ['C', 'Look round']] },
+  ghat:{icon:'ship',job:'River crossing',goal:'Take the ferry with your ride or go ashore',keys:[['E','Board']]},
+  walk:{icon:'passport',job:'Border',goal:'Follow the lane to the coach on the other side',keys:[]},
+  padma:{icon:'ship',job:'Padma Bridge',goal:'Look down at the launches below the bridge',keys:[['C','Look round']]},
+  ferry: { icon: 'ship', job: 'On the ferry', goal: 'Stretch your legs. The bus leaves when the ramp drops', keys: [['W A S D', 'Walk'], ['Z', 'Rest'], ['C', 'Look round']] },
   border: { icon: 'passport', job: 'On foot', goal: 'Show the passport, change money, walk across', keys: [['E', 'Change money'], ['Enter', 'Cross'], ['K', 'Map and trades']] },
 }
