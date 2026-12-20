@@ -1,0 +1,686 @@
+@import './pixel.css';
+body,
+html,
+#game {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  user-select: none;
+  touch-action: none;
+}
+#game,
+body > canvas,
+#hud,
+#menu {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+#game {
+  pointer-events: none;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+.mark,
+#menu {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.btn:active {
+  transform: translateY(2px);
+}
+button:focus-visible {
+  outline: 2px solid var(--mustard);
+}
+#menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mark {
+  z-index: 50;
+}
+#sign {
+  left: 24px;
+  top: 20px;
+  padding: 6px 8px 2px;
+}
+#score {
+  right: 24px;
+  top: 20px;
+  padding: 1px 6px;
+}
+#helm {
+  left: 24px;
+  bottom: 20px;
+  padding: 2px 8px;
+}
+#mini {
+  right: 24px;
+  bottom: 40px;
+  padding: 4px;
+}
+#map {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  background: url('/places/rivers/img/chart_1x.png') no-repeat var(--teal);
+  background-size: 1856px 2432px;
+  image-rendering: pixelated;
+}
+#arrow {
+  position: absolute;
+  left: calc(50% - 10px);
+  top: calc(50% - 12px);
+}
+.center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+#keys {
+  bottom: 20px;
+  padding: 2px 4px;
+}
+#stick,
+#throttle {
+  display: none;
+  position: absolute;
+  width: 102px;
+  height: 102px;
+  padding: 0;
+  bottom: 36px;
+  touch-action: none;
+  align-items: center;
+  justify-content: center;
+}
+#stick {
+  left: 20px;
+}
+#throttle {
+  right: 20px;
+}
+#knob {
+  width: 44px;
+  height: 44px;
+}
+@media (pointer: coarse), (max-width: 899px) {
+  #stick,
+  #throttle {
+    display: flex;
+  }
+  #keys {
+    display: none;
+  }
+  #sign {
+    left: 10px;
+    top: 8px;
+  }
+  #score {
+    top: 8px;
+    right: 10px;
+  }
+  #helm {
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 8px;
+  }
+  #needs {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 2px 8px;
+  }
+  #stairs {
+    display: none;
+  }
+  #mini {
+    right: 10px;
+    top: 64px;
+    bottom: auto;
+  }
+  #map {
+    width: 72px;
+    height: 72px;
+  }
+  .mark {
+    right: 14px;
+    bottom: 6px;
+  }
+}
+@media (max-width: 650px) {
+  #sign .bn,
+  #sign .mut,
+  #streak,
+  #helm .mut {
+    display: none;
+  }
+  #helm {
+    bottom: 148px;
+  }
+  #sign {
+    padding: 4px;
+  }
+}
+#pause {
+  right: 24px;
+  top: 76px;
+  padding: 0 2px;
+}
+#tag {
+  top: 38%;
+  padding: 1px 6px;
+}
+#warning {
+  top: 45%;
+  padding: 0 6px 4px;
+}
+#action {
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#menu {
+  background: rgba(14, 42, 46, 0.48);
+  padding: 14px 12px 38px;
+}
+#menu.title {
+  background: var(--ink) url('/places/rivers/img/bg_title.jpg') center/cover;
+  justify-content: flex-start;
+  padding: 0;
+}
+.title:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/places/rivers/img/dither.png') left/72% 100% no-repeat;
+  image-rendering: pixelated;
+}
+#front {
+  position: relative;
+  margin-left: 5%;
+  max-width: 85%;
+  max-height: calc(100% - 72px);
+  align-items: start;
+}
+#front .logo {
+  width: min(62vw, 640px);
+  height: auto;
+  margin: 16px 0 32px;
+}
+#front .btn {
+  justify-content: start;
+  min-width: 238px;
+}
+#front .plain {
+  padding-left: 44px;
+}
+.plain {
+  border: 0;
+  color: var(--paper);
+}
+.plain:hover {
+  color: var(--mustard);
+}
+#credit {
+  left: 5%;
+  bottom: 14px;
+  max-width: calc(95% - 150px);
+  text-shadow: 2px 2px var(--ink);
+}
+.sheet {
+  position: relative;
+  padding: 12px 16px 16px;
+  max-height: 100%;
+  max-width: 100%;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+.sheet > * {
+  flex: none;
+}
+.sheet .row {
+  flex-wrap: wrap;
+}
+.btn {
+  justify-content: center;
+  flex-shrink: 0;
+}
+.btn:hover {
+  color: var(--mustard);
+}
+.btn.p-mustard:hover,
+.btn.p-paper:hover {
+  color: var(--teal);
+}
+#card {
+  position: relative;
+  padding: 16px 20px 28px;
+  max-width: 100%;
+  background: var(--ink);
+}
+#card .mark {
+  bottom: 6px;
+  right: 12px;
+}
+#trace {
+  position: relative;
+  width: min(400px, 76vw);
+  height: 132px;
+  overflow: hidden;
+  background: var(--teal);
+}
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 6px;
+  max-width: 100%;
+}
+@media (pointer: coarse), (max-width: 899px) {
+  #pause {
+    right: 112px;
+    top: 68px;
+  }
+  #action {
+    bottom: 100px;
+  }
+}
+@media (max-height: 540px) {
+  #front .logo {
+    width: min(50vw, 390px);
+    margin: 2px 0 8px;
+  }
+  #front {
+    gap: 2px;
+    overflow: auto;
+    touch-action: pan-y;
+  }
+  #credit {
+    bottom: 6px;
+  }
+  #trace {
+    height: 68px;
+  }
+}
+#mini {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#job {
+  top: 20px;
+  padding: 0 8px 4px;
+  max-width: 42%;
+  text-align: center;
+}
+#bearing {
+  padding: 0;
+  transform: translate(-50%, -50%);
+  color: var(--mustard);
+}
+.thirsty #hud {
+  box-shadow: inset 0 0 0 12px rgba(14, 42, 46, 0.42);
+}
+.offers {
+  background: var(--ink) url('/places/rivers/img/chart_1x.png') center/cover !important;
+  justify-content: flex-end !important;
+}
+.offer {
+  width: min(494px, 84vw);
+  text-align: left;
+  flex-wrap: nowrap !important;
+  padding: 4px 8px;
+}
+.offer img {
+  max-width: none;
+}
+.offer:hover {
+  color: var(--teal);
+}
+.refill {
+  padding: 2px 8px;
+  touch-action: none;
+}
+.refill:active {
+  color: var(--teal);
+}
+#atlas {
+  inset: 0;
+  overflow: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.pin {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  transform: translate(-50%, -50%);
+}
+.pin:hover {
+  background: var(--mustard);
+}
+#route {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  max-height: calc(100% - 54px);
+  max-width: min(340px, 90vw);
+}
+@media (max-width: 1000px) {
+  #job {
+    top: 76px;
+    max-width: 48%;
+  }
+  #action {
+    bottom: 96px;
+  }
+}
+#fire {
+  bottom: 136px;
+  right: 200px;
+  height: 58px;
+  min-width: 88px;
+  touch-action: none;
+}
+#crew {
+  left: 24px;
+  bottom: 164px;
+  padding: 0 6px;
+}
+#danger {
+  bottom: 96px;
+  padding: 0 6px 4px;
+}
+@media (max-width: 899px), (pointer: coarse) {
+  #crew {
+    bottom: 6px;
+    left: 8px;
+  }
+  #crew img {
+    display: none;
+  }
+  #fire {
+    right: 134px;
+    bottom: 38px;
+  }
+  #danger {
+    bottom: 142px;
+  }
+}
+#bail {
+  bottom: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  touch-action: none;
+}
+@media (max-height: 540px) {
+  #bail {
+    bottom: 20px;
+    left: 25%;
+  }
+}
+#menu.setup {
+  background: var(--ink);
+}
+#menu.setup:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/places/rivers/img/chart_2x.png') center/cover;
+  opacity: 0.22;
+  image-rendering: pixelated;
+}
+.person,
+.season {
+  padding: 8px;
+  align-items: center;
+}
+.season {
+  min-width: 124px;
+}
+#launch {
+  width: auto;
+  max-height: 100%;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+#launch > .row {
+  align-items: flex-start;
+}
+#launch input {
+  width: 156px;
+}
+#launch select {
+  max-width: 232px;
+}
+#launch .person {
+  min-width: 158px;
+}
+#launch .person img {
+  margin: auto;
+}
+#launch button:hover {
+  color: var(--teal);
+}
+@media (max-width: 1030px), (max-height: 550px) {
+  #launch > .row {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  #launch > .row > .row {
+    flex-direction: column;
+  }
+  #launch .person img,
+  #launch .season svg {
+    display: none;
+  }
+  #launch .season {
+    min-width: 0;
+    padding: 0 4px;
+  }
+  #launch .col {
+    gap: 6px;
+  }
+  #launch .t-big {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  #launch > .row {
+    flex-wrap: wrap;
+  }
+  #launch > .row > .row {
+    flex-direction: row;
+  }
+}
+#game {
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  width: auto;
+  height: auto;
+}
+#menu p a {
+  color: var(--teal);
+}
+.clear :is(.t-hero, .t-big, .t-title, .t-body, .t-head, .btn, .cap, .mark),
+.clear #game {
+  font-family: 'Anek Bangla', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.clear :is(.t-title, .btn) {
+  font-size: 20px;
+}
+.clear :is(.t-body, .cap, .mark),
+.clear #game {
+  font-size: 16px;
+}
+.clear .t-head {
+  font-size: 28px;
+}
+.clear .t-big,
+.clear .t-hero {
+  font-size: 40px;
+}
+.reduce * {
+  animation: none !important;
+  transition: none !important;
+}
+.safe :is(#danger, #warning, .blink) {
+  outline: 3px dashed var(--paper);
+}
+.safe .blink:before {
+  content: '!';
+  color: var(--paper);
+}
+#rotate {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 720px) {
+  #rotate {
+    display: flex;
+    z-index: 8;
+    bottom: 36px;
+    white-space: nowrap;
+    padding: 2px 6px;
+    pointer-events: none;
+  }
+  #hud #stick,
+  #hud #throttle {
+    bottom: 94px;
+  }
+  #hud #helm {
+    bottom: 208px;
+  }
+  #hud #action {
+    bottom: 296px;
+  }
+  #hud #fire {
+    bottom: 106px;
+    right: 136px;
+  }
+  #hud #job {
+    top: 174px;
+    max-width: 88%;
+  }
+}
+@media (min-width: 2201px) {
+  #game {
+    zoom: 1.5;
+  }
+}
+@media (min-width: 3100px) {
+  #game {
+    zoom: 2;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .offers .sheet {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 4px;
+  }
+  .offers .offer {
+    width: auto;
+    flex-direction: column;
+    gap: 2px;
+    align-items: start;
+  }
+  .offers .offer img {
+    display: none;
+  }
+  .offers .sheet > :is(.row:not(.offer), .mut) {
+    grid-column: span 2;
+  }
+  .offers .t-big {
+    font: 37.333px/32px 'Jersey 10';
+  }
+  #front .logo {
+    width: min(45vw, 360px);
+  }
+  #front .btn {
+    height: 38px;
+  }
+  #hud #job {
+    top: 10px;
+    max-width: 38%;
+  }
+  #hud.on-job #sign {
+    max-width: 27%;
+  }
+  #hud.on-job #sign > .row {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+  #hud.on-job #sign .bn {
+    max-width: 100%;
+    height: auto;
+  }
+  #hud.on-job #sign .t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  #hud #crew {
+    left: 10px;
+    bottom: 116px;
+  }
+  #hud #danger {
+    max-width: 38%;
+    text-align: center;
+    line-height: 20px;
+  }
+  #hud #job .t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  #hud #mini {
+    top: 60px;
+  }
+  #hud #helm {
+    bottom: 8px;
+  }
+  #hud #stick,
+  #hud #throttle {
+    height: 78px;
+    width: 78px;
+    bottom: 30px;
+  }
+  #hud #action {
+    left: auto;
+    right: 106px;
+    transform: none;
+    bottom: 80px;
+  }
+  #hud #fire,
+  #hud #bail {
+    left: auto;
+    right: 106px;
+    bottom: 30px;
+    transform: none;
+    height: 44px;
+  }
+  #hud #danger {
+    bottom: 88px;
+  }
+  #hud #action {
+    font: 18.667px/20px 'Jersey 10';
+    height: 38px;
+  }
+  #menu:not(.title) {
+    padding: 6px 10px 30px;
+  }
+}

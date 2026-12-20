@@ -1,0 +1,586 @@
+@import './pixel.css';
+html,
+body,
+#ui,
+#sea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+body {
+  background: var(--ink);
+  color: var(--paper);
+}
+#loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.mark {
+  z-index: 100;
+}
+#hud {
+  white-space: nowrap;
+}
+#controls {
+  display: none;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  touch-action: none;
+}
+#stick {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: 104px;
+  height: 104px;
+  opacity: 0.9;
+}
+#thumb {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  left: 22px;
+  top: 22px;
+}
+#pad {
+  position: absolute;
+  bottom: 42px;
+  right: 18px;
+}
+@media (pointer: coarse), (max-width: 950px) {
+  #controls {
+    display: block;
+  }
+  [data-name='Keys'],
+  [data-name='Purse'],
+  [data-name='Place sign'] .bn,
+  [data-name='Place sign'] .mut,
+  [data-name='Tide strip'] span:last-child.col {
+    display: none;
+  }
+  [data-name='Chart window'] {
+    top: 8px !important;
+    right: 10px !important;
+    bottom: auto !important;
+    transform: scale(0.65);
+    transform-origin: top right;
+  }
+  [data-name='Boat panel'] {
+    bottom: 8px !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+  }
+  [data-name='Boat panel'] [data-name='Meters'] {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 8px;
+  }
+  [data-name='Boat panel'] .col.g8 {
+    gap: 0;
+  }
+  [data-name='Place sign'] {
+    left: 10px !important;
+    top: 8px !important;
+  }
+  [data-name='Tide strip'] {
+    top: 8px !important;
+  }
+}
+@media (max-width: 700px) {
+  [data-name='Tide strip'] svg {
+    width: 150px;
+  }
+  [data-name='Place sign'] {
+    top: 80px !important;
+  }
+  [data-name='Boat panel'] [data-name='Meters'] {
+    display: flex;
+  }
+  [data-name='Boat panel'] {
+    bottom: 144px !important;
+  }
+}
+.modal #hud,
+.modal #controls,
+#menu:empty {
+  display: none;
+}
+#menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(20 34 58 / 0.38);
+  padding: 12px 12px 42px;
+}
+#menu.title {
+  justify-content: start;
+  background: rgb(20 34 58 / 0.14);
+  padding-left: 5vw;
+}
+.start,
+article {
+  padding: 10px 14px;
+}
+article {
+  max-width: min(96vw, 600px);
+  max-height: 100%;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.credit {
+  left: 5vw;
+  bottom: 14px;
+  max-width: 72%;
+  text-shadow: 2px 2px var(--ink);
+}
+.intro {
+  align-items: start;
+  max-height: 100%;
+  overflow: auto;
+  touch-action: pan-y;
+}
+.start {
+  min-width: 280px;
+}
+.btn {
+  justify-content: center;
+  flex: none;
+}
+.btn:active {
+  transform: translateY(2px);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.btn:focus-visible,
+.btn:hover {
+  outline: 2px solid var(--sky);
+}
+input,
+select {
+  color: var(--ink);
+  background: var(--paper);
+  border: none;
+  padding: 4px;
+}
+#location,
+#boat,
+[data-name='Chart window'] {
+  cursor: pointer;
+}
+#chart {
+  width: min(78vw, 560px);
+  max-height: 54vh;
+  object-fit: contain;
+}
+#action,
+#hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#action {
+  bottom: 72px;
+}
+#hint {
+  top: 92px;
+}
+#hint > div {
+  padding: 0 7px;
+}
+@media (max-width: 950px), (pointer: coarse) {
+  #action {
+    bottom: 94px;
+    right: 20px;
+    left: auto;
+    transform: none;
+  }
+  #hint {
+    top: 72px;
+  }
+  #pad {
+    bottom: 40px;
+  }
+  .intro {
+    gap: 7px;
+  }
+  .intro .must {
+    display: none;
+  }
+  .start {
+    gap: 3px;
+    padding: 4px;
+  }
+}
+#weather {
+  position: absolute;
+  top: 142px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#route {
+  width: min(70vw, 504px);
+}
+@media (max-height: 530px) {
+  #weather {
+    top: 116px;
+  }
+  .intro .start {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .intro {
+    padding-bottom: 10px;
+  }
+}
+#gear {
+  position: absolute;
+  right: 24px;
+  bottom: 196px;
+  display: flex;
+  gap: 4px;
+}
+@media (max-width: 950px), (pointer: coarse) {
+  #gear {
+    bottom: 144px;
+    right: 14px;
+  }
+}
+.offer {
+  padding: 4px 8px;
+}
+#chart {
+  height: auto;
+  max-height: none;
+  cursor: crosshair;
+}
+.jobs article,
+.yard article {
+  width: min(95vw, 560px);
+}
+#rotate {
+  display: none;
+}
+#ui {
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  width: auto;
+  height: auto;
+}
+.safe .red,
+.safe #weather .t-body {
+  color: var(--paper);
+  text-decoration: underline;
+}
+.safe #weather .t-body::before {
+  content: 'Warning · ';
+}
+.clear :is(.btn, .t-body, .t-title, .cap) {
+  font:
+    700 16px/1.25 'Anek Bangla',
+    sans-serif;
+  letter-spacing: 0;
+}
+input[type='checkbox'] {
+  accent-color: var(--mustard);
+}
+@media (min-width: 2200px) {
+  #ui {
+    zoom: 1.5;
+  }
+}
+@media (min-width: 3300px) {
+  #ui {
+    zoom: 2;
+  }
+}
+@media (pointer: coarse), (max-width: 950px) {
+  #pad .btn,
+  #action button {
+    min-height: 48px;
+  }
+  #pad .btn.p-mustard {
+    border-image-source: inherit;
+    color: var(--paper);
+  }
+  #pad .btn {
+    min-width: 70px;
+  }
+  #stick {
+    left: 14px;
+    bottom: 18px;
+  }
+  #gear {
+    right: 10px;
+    bottom: 153px;
+    flex-wrap: wrap;
+    justify-content: end;
+    max-width: 180px;
+  }
+  #gear .btn {
+    height: 40px;
+  }
+  #weather {
+    max-width: calc(100% - 300px);
+    white-space: normal;
+  }
+  #weather .btn {
+    height: 40px;
+  }
+  #weather > div {
+    max-width: 100%;
+    width: max-content;
+  }
+  #action {
+    bottom: 98px;
+    right: 12px;
+  }
+  #pad {
+    right: 10px;
+    bottom: 42px;
+  }
+  #hint .t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  #hint {
+    max-width: 62vw;
+    white-space: normal;
+  }
+  [data-name='Tide strip'] svg {
+    width: min(34vw, 360px);
+  }
+  [data-name='Boat panel'] {
+    gap: 8px;
+  }
+  [data-name='Boat panel'] .bar i {
+    width: 4px !important;
+  }
+  [data-name='Boat panel'] [data-name='Meters'] {
+    column-gap: 4px;
+  }
+  [data-name='Boat panel'] .t-head {
+    font: 27px/24px 'Jersey 15';
+  }
+  [data-name='Hold'] {
+    left: 12px !important;
+    bottom: 146px !important;
+  }
+  .mark {
+    right: 14px;
+    bottom: 6px;
+  }
+  article {
+    touch-action: pan-y;
+    max-height: calc(100dvh - 46px);
+  }
+  article > * {
+    flex-shrink: 0;
+  }
+  #menu.spot,
+  #menu.sort {
+    justify-content: end;
+  }
+  #menu.spot article,
+  #menu.sort article {
+    max-width: min(80vw, 395px);
+  }
+  .intro {
+    max-height: 100%;
+    overflow: auto;
+  }
+  .credit {
+    bottom: 6px;
+    font: 18.667px/18px 'Jersey 10';
+  }
+  #menu.title {
+    padding-left: 4vw;
+  }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  #menu.title .intro {
+    gap: 3px;
+  }
+  .intro .start {
+    grid-template-columns: repeat(2, auto);
+  }
+  .intro .start .mut {
+    display: none;
+  }
+  .intro svg[data-name='Logo'] {
+    max-height: 76px;
+  }
+  [data-name='Boat panel'] {
+    bottom: 5px !important;
+    padding: 0 4px !important;
+  }
+  #gear {
+    bottom: 155px;
+  }
+}
+@media (orientation: portrait) and (max-width: 720px) {
+  #rotate {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 42%;
+    padding: 12px;
+    z-index: 50;
+  }
+  #controls,
+  #hud {
+    visibility: hidden;
+  }
+  .modal #rotate {
+    top: auto;
+    bottom: 38px;
+    padding: 2px;
+  }
+  .modal #menu {
+    padding-bottom: 94px;
+  }
+  .intro .start {
+    min-width: min(270px, 80vw);
+  }
+  .intro svg {
+    max-width: 85vw;
+  }
+  .credit {
+    display: block;
+    left: 10px;
+    bottom: 8px;
+    max-width: calc(100% - 112px);
+  }
+  .modal.home #rotate {
+    top: 0;
+    bottom: auto;
+  }
+  .modal.home #menu {
+    padding-top: 64px;
+  }
+}
+#menu.title,
+body.home #menu {
+  background: var(--ink) url('./title.jpg') center/cover no-repeat;
+}
+#menu.title {
+  align-items: start;
+  padding-top: min(9vh, 72px);
+}
+.intro .start .btn.p-paper {
+  color: var(--ink);
+  height: 36px;
+}
+#tideReadout {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 72px;
+  z-index: 3;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+#tideReadout:empty {
+  display: none;
+}
+.start {
+  min-width: 326px;
+  gap: 2px;
+}
+@media (min-width: 951px) and (min-height: 600px) {
+  .intro {
+    gap: 32px;
+  }
+  .intro .start {
+    margin-top: 22px;
+  }
+  .intro {
+    overflow: visible;
+  }
+}
+@media (max-height: 620px) {
+  #menu.title {
+    padding-top: 2vh;
+    align-items: center;
+  }
+}
+@media (pointer: coarse), (max-width: 950px) {
+  .start {
+    min-width: 255px;
+  }
+  .intro .start .btn.p-paper {
+    padding: 0 4px;
+    justify-content: center;
+  }
+  #pad {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2px;
+  }
+  #pad .btn[data-key='ShiftLeft'] {
+    grid-column: span 2;
+    min-height: 38px;
+    height: 38px;
+  }
+  #gear {
+    bottom: 138px;
+    max-width: 215px;
+  }
+  #action {
+    bottom: 138px;
+  }
+  body.canAct #gear {
+    bottom: 192px;
+  }
+  body.hauling #stick,
+  body.hauling #pad,
+  body.hauling #gear {
+    display: none;
+  }
+  body.hauling #action {
+    bottom: 42px;
+  }
+  body.hauling #action button {
+    height: 68px;
+    min-width: 110px;
+  }
+  .jobs article {
+    width: 96vw;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .jobs article h2,
+  .jobs article > .btn {
+    grid-column: span 3;
+  }
+  .jobs article .offer {
+    min-width: 0;
+  }
+  .jobs .offer > .row {
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+  }
+  .jobs .offer > .btn {
+    margin-top: auto;
+  }
+}

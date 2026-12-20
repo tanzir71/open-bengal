@@ -1,0 +1,27 @@
+{
+  "id": "sky",
+  "order": 8,
+  "job": "Pilot",
+  "place": "Border hills",
+  "bn": "পক্ষীরাজ",
+  "goal": "Posts are calling. Bring teams and fuel before they fall",
+  "keys": [["1-5", "Promise a call"], ["Shift", "High or low"], ["Space", "Hold: brake and land"]],
+  "icon": "heli",
+  "pin": [92.03, 23.27],
+  "stops": ["dighinala", "khagrachhari"],
+  "first": ["new", "start"],
+  "pause": "play",
+  "source": {
+    "folder": "../pilot",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\pilot",
+    "repo": "https://github.com/tanzir71/pokkhiraj",
+    "commit": "5ae6beb92a9d63231e154adb664246d8bfcece7a",
+    "live": "https://tanzir71.github.io/pokkhiraj/"
+  },
+  "saveKey": "pokkhiraj",
+  "person": {
+    "m": "pilot",
+    "f": "pilot_woman"
+  },
+  "country": "shares"
+}

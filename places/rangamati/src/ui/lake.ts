@@ -1,0 +1,2 @@
+export const historyText =
+  '<p>Kaptai Lake is not old. A dam across the Karnaphuli, finished around 1961, filled these valleys to make electricity.</p><p>About 100,000 people lost their homes, most of them Chakma. Some 40% of the farmland here went under, and so did the old town of Rangamati and the palace of the Chakma king. When the water fell very low in 2006, the palace could be seen again.</p><p>Around 40,000 people left for India. Many were never paid for what they lost. The lake you ride on is their land.</p>'

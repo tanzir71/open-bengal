@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>UI reference</title><link rel="icon" href="data:,"><link rel="stylesheet" href="pixel.css"><style>body{background:#081a1d;color:#A3BDB5;padding:24px;font:18.667px/24px 'Jersey 10'}h2{font:27px/40px 'Jersey 15';color:#F1EDDD;margin-top:28px}</style><body><script type="module">
+// ?s=01,02 shows only those screens
+import { SCREENS, PHONE, KIT } from './screens.js'; import { panelCss } from './pixel.js';
+const only = new URLSearchParams(location.search).get('s'); const st = document.createElement('style'); st.textContent = panelCss(); document.head.append(st);
+await Promise.all([document.fonts.load("20px 'Jersey 10'"), document.fonts.load("20px 'Jersey 15'"), document.fonts.load("700 20px 'Anek Bangla'", 'তেরো')]);
+const data = await fetch('data.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+for (const [group, cls] of [[SCREENS, ''], [PHONE, 'phone'], [KIT, 'kit']]) for (const [name, draw] of Object.entries(group)) {
+  if (only && !only.split(',').some((k) => (name + ' ').startsWith(k + ' '))) continue;
+  if (!only) document.body.insertAdjacentHTML('beforeend', `<h2>${name}</h2>`);
+  const d = document.createElement('div'); d.className = 'screen ' + cls; d.dataset.name = name; d.innerHTML = draw(data); document.body.append(d);
+}
+await Promise.all([...document.images].map((i) => i.decode().catch(() => console.log('bad image', i.src))));
+window.READY = 1;
+</script></body></html>

@@ -1,0 +1,26 @@
+{
+  "id": "dhaka",
+  "order": 1,
+  "job": "Ambulance driver",
+  "place": "Dhaka",
+  "bn": "ঢাকা",
+  "goal": "Answer a call. Find a hospital that can treat them",
+  "keys": [["Tab", "Calls"], ["R", "Other roads"], ["H", "Siren"]],
+  "icon": "siren",
+  "pin": [90.34, 23.95],
+  "stops": ["gabtoli", "sayedabad", "mohakhali", "abdullahpur"],
+  "first": ["new", "begin"],
+  "pause": "back",
+  "source": {
+    "folder": "../ambulance",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\ambulance",
+    "repo": "https://github.com/tanzir71/make-way-dhaka",
+    "commit": "a811cb0f49a42197130b0975b815ba9eff20edb2",
+    "live": "https://tanzir71.github.io/make-way-dhaka/"
+  },
+  "saveKey": "make-way-dhaka",
+  "person": {
+    "m": "driver_m",
+    "f": "driver_f"
+  }
+}

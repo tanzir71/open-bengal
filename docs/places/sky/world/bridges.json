@@ -1,0 +1,274 @@
+[
+ {
+  "key": "padma_bridge",
+  "en": "Padma Bridge",
+  "bn": "পদ্মা সেতু",
+  "style": "truss",
+  "a": [
+   27306.7,
+   34789.3
+  ],
+  "b": [
+   27063.0,
+   35424.1
+  ],
+  "lengthM": 680,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "jamuna_bridge",
+  "en": "Jamuna Bridge",
+  "bn": "যমুনা সেতু",
+  "style": "girder",
+  "a": [
+   22603.6,
+   24407.7
+  ],
+  "b": [
+   21892.4,
+   24520.3
+  ],
+  "lengthM": 720,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "hardinge_bridge",
+  "en": "Hardinge Bridge",
+  "bn": "হার্ডিঞ্জ ব্রিজ",
+  "style": "truss_red",
+  "a": [
+   14782.2,
+   28098.2
+  ],
+  "b": [
+   14424.6,
+   28214.4
+  ],
+  "lengthM": 376,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "bhairab_bridge",
+  "en": "Syed Nazrul Islam Bridge",
+  "bn": "সৈয়দ নজরুল ইসলাম সেতু",
+  "style": "girder",
+  "a": [
+   34616.9,
+   28281.8
+  ],
+  "b": [
+   34791.1,
+   28550.2
+  ],
+  "lengthM": 320,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "rupsha_bridge",
+  "en": "Khan Jahan Ali Bridge",
+  "bn": "খান জাহান আলী সেতু",
+  "style": "girder",
+  "a": [
+   20160.0,
+   42504.0
+  ],
+  "b": [
+   20384.0,
+   42504.0
+  ],
+  "lengthM": 224,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "shah_amanat_bridge",
+  "en": "Shah Amanat Bridge",
+  "bn": "শাহ আমানত সেতু",
+  "style": "cable",
+  "a": [
+   43420.4,
+   47393.6
+  ],
+  "b": [
+   43523.6,
+   47662.4
+  ],
+  "lengthM": 288,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "postogola_bridge",
+  "en": "Postogola Bridge",
+  "bn": "পোস্তগোলা সেতু",
+  "style": "girder",
+  "a": [
+   28964.4,
+   32336.8
+  ],
+  "b": [
+   28803.4,
+   32441.4
+  ],
+  "lengthM": 192,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "meghna_bridge",
+  "en": "Meghna Bridge",
+  "bn": "মেঘনা সেতু",
+  "style": "girder",
+  "a": [
+   30692.6,
+   33054.8
+  ],
+  "b": [
+   30871.6,
+   33456.8
+  ],
+  "lengthM": 440,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "payra_bridge",
+  "en": "Payra Bridge",
+  "bn": "পায়রা সেতু",
+  "style": "cable",
+  "a": [
+   27970.1,
+   45848.5
+  ],
+  "b": [
+   28061.9,
+   46087.5
+  ],
+  "lengthM": 256,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "dapdapia_bridge",
+  "en": "Dapdapia Bridge",
+  "bn": "দপদপিয়া সেতু",
+  "style": "girder",
+  "a": [
+   28021.4,
+   43752.2
+  ],
+  "b": [
+   27860.8,
+   43930.6
+  ],
+  "lengthM": 240,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "keane_bridge",
+  "en": "Keane Bridge",
+  "bn": "কীন ব্রিজ",
+  "style": "arch_red",
+  "a": [
+   43624.0,
+   18984.0
+  ],
+  "b": [
+   43624.0,
+   19096.0
+  ],
+  "lengthM": 112,
+  "mainSpanM": 32,
+  "clearanceM": 10
+ },
+ {
+  "key": "howrah_bridge",
+  "en": "Howrah Bridge",
+  "bn": "হাওড়া সেতু",
+  "style": "cantilever",
+  "a": [
+   7520.0,
+   44640.0
+  ],
+  "b": [
+   7728.0,
+   44640.0
+  ],
+  "lengthM": 208,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "vidyasagar_setu",
+  "en": "Vidyasagar Setu",
+  "bn": "বিদ্যাসাগর সেতু",
+  "style": "cable",
+  "a": [
+   7329.1,
+   44896.0
+  ],
+  "b": [
+   7543.9,
+   45020.0
+  ],
+  "lengthM": 248,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "saraighat_bridge",
+  "en": "Saraighat Bridge",
+  "bn": "শরাইঘাট সেতু",
+  "style": "truss",
+  "a": [
+   41624.0,
+   4536.0
+  ],
+  "b": [
+   41624.0,
+   4888.0
+  ],
+  "lengthM": 352,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "naranarayan_setu",
+  "en": "Naranarayan Setu",
+  "bn": "নরনারায়ণ সেতু",
+  "style": "truss",
+  "a": [
+   30256.0,
+   4160.0
+  ],
+  "b": [
+   30256.0,
+   4528.0
+  ],
+  "lengthM": 368,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ },
+ {
+  "key": "farakka_barrage",
+  "en": "Farakka Barrage",
+  "bn": "ফারাক্কা বাঁধ",
+  "style": "barrage",
+  "a": [
+   3557.2,
+   19839.2
+  ],
+  "b": [
+   3240.1,
+   20095.9
+  ],
+  "lengthM": 408,
+  "mainSpanM": 32,
+  "clearanceM": 17
+ }
+]

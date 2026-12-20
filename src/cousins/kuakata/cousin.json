@@ -1,0 +1,30 @@
+{
+  "id": "kuakata",
+  "order": 3,
+  "job": "Shampan fisher",
+  "place": "Kuakata",
+  "bn": "কুয়াকাটা",
+  "goal": "Find the fish. Sell them before the ice melts",
+  "keys": [["E", "Work the net"], ["Space", "Hold: anchor and wait"], ["M", "Chart"]],
+  "icon": "anchor",
+  "pin": [90.12, 21.79],
+  "stops": ["kuakata"],
+  "first": ["new", "start"],
+  "pause": "resume",
+  "source": {
+    "folder": "../kuakata",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\kuakata",
+    "repo": "https://github.com/tanzir71/kuakata",
+    "commit": "5c584246bbb9ea9a3d5d1a121c9c4d708af7e7d0",
+    "live": "https://tanzir71.github.io/kuakata/"
+  },
+  "saveKey": "kuakata",
+  "person": {
+    "m": "majhi",
+    "f": "majhi_woman",
+    "dye": {
+      "shirt": "#8fb0a3",
+      "cloth": "#74404a"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Open Bengal | A Bangladesh Travel and Life Simulation Game</title>
+  <meta name="description" content="Ride a bus through Bangladesh, fish off Kuakata, pick tea in Sylhet or run a food cart in Kolkata. Play Open Bengal in your browser with one shared save.">
+  <meta name="author" content="Tanzir Rahman">
+  <link rel="canonical" href="https://tanzir71.github.io/open-bengal/">
+  <link rel="icon" href="./img/v_bus_red.png">
+  <meta property="og:title" content="Open Bengal | A Bangladesh Travel and Life Simulation Game">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tanzir71.github.io/open-bengal/">
+  <meta property="og:image" content="https://tanzir71.github.io/open-bengal/img/bg_highway.jpg">
+  <meta property="og:description" content="Travel through Bangladesh and on to Kolkata. Try a trade at each stop and take your earnings back on the road.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Open Bengal","alternateName":"মুক্ত বাংলা","url":"https://tanzir71.github.io/open-bengal/","gamePlatform":"Web browser","genre":"Life simulation","inLanguage":"en","author":{"@type":"Person","name":"Tanzir Rahman","url":"https://tanziro.com/"},"isAccessibleForFree":true}</script>
+  <style>body{margin:0;background:#0e2a2e;color:#f1eddd;overflow:hidden}#stage{position:fixed;inset:0}#stage canvas{display:block}</style>
+</head>
+<body>
+  <main id="stage" aria-label="Open Bengal"></main>
+  <div id="hud"></div>
+  <nav id="bar" aria-label="Game menu"><section class="loading"><h1>Open Bengal</h1><p>Ride a bus across Bangladesh and work along the way.</p><noscript>This game needs JavaScript and WebGL.</noscript></section></nav>
+  <button id="switch" class="btn p-ink" hidden><span class="cap">K</span> Map and trades</button>
+  <a class="mark" href="https://tanziro.com/" target="_blank" rel="noopener">tanziro.com</a>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,856 @@
+{
+ "stops": [
+  {
+   "id": "gabtoli",
+   "en": "Gabtoli",
+   "bn": "গাবতলী",
+   "kind": "terminal",
+   "x": 28051,
+   "z": 31320
+  },
+  {
+   "id": "sayedabad",
+   "en": "Sayedabad",
+   "bn": "সায়েদাবাদ",
+   "kind": "terminal",
+   "x": 28880,
+   "z": 32085.2
+  },
+  {
+   "id": "mohakhali",
+   "en": "Mohakhali",
+   "bn": "মহাখালী",
+   "kind": "terminal",
+   "x": 28601.8,
+   "z": 31391.4
+  },
+  {
+   "id": "abdullahpur",
+   "en": "Abdullahpur",
+   "bn": "আব্দুল্লাহপুর",
+   "kind": "stand",
+   "x": 28627.6,
+   "z": 30245.7
+  },
+  {
+   "id": "kanchpur",
+   "en": "Kanchpur",
+   "bn": "কাঁচপুর",
+   "kind": "stand",
+   "x": 29881.4,
+   "z": 32188.5
+  },
+  {
+   "id": "mograpara",
+   "en": "Mograpara",
+   "bn": "মোগরাপাড়া",
+   "kind": "stand",
+   "x": 30785.6,
+   "z": 32854.6
+  },
+  {
+   "id": "daudkandi",
+   "en": "Daudkandi",
+   "bn": "দাউদকান্দি",
+   "kind": "stand",
+   "x": 31842.6,
+   "z": 34123.5
+  },
+  {
+   "id": "cumilla",
+   "en": "Cumilla",
+   "bn": "কুমিল্লা",
+   "kind": "stand",
+   "x": 36385.9,
+   "z": 35037.6
+  },
+  {
+   "id": "chauddagram",
+   "en": "Chauddagram",
+   "bn": "চৌদ্দগ্রাম",
+   "kind": "food",
+   "x": 37963.3,
+   "z": 37599.7
+  },
+  {
+   "id": "feni",
+   "en": "Feni",
+   "bn": "ফেনী",
+   "kind": "stand",
+   "x": 38631.7,
+   "z": 39909.6
+  },
+  {
+   "id": "baraiyarhat",
+   "en": "Baraiyarhat",
+   "bn": "বারইয়ারহাট",
+   "kind": "stand",
+   "x": 40198.7,
+   "z": 41138.7
+  },
+  {
+   "id": "sitakunda",
+   "en": "Sitakunda",
+   "bn": "সীতাকুণ্ড",
+   "kind": "stand",
+   "x": 41472.3,
+   "z": 44279.7
+  },
+  {
+   "id": "chattogram",
+   "en": "Chattogram",
+   "bn": "চট্টগ্রাম",
+   "kind": "terminal",
+   "x": 43012.6,
+   "z": 47124
+  },
+  {
+   "id": "patiya",
+   "en": "Patiya",
+   "bn": "পটিয়া",
+   "kind": "stand",
+   "x": 44754.8,
+   "z": 47862.1
+  },
+  {
+   "id": "keranihat",
+   "en": "Keranihat",
+   "bn": "কেরানীহাট",
+   "kind": "stand",
+   "x": 45683.4,
+   "z": 49608.1
+  },
+  {
+   "id": "chakaria",
+   "en": "Chakaria",
+   "bn": "চকরিয়া",
+   "kind": "stand",
+   "x": 45745.9,
+   "z": 53788.5
+  },
+  {
+   "id": "coxsbazar",
+   "en": "Cox's Bazar",
+   "bn": "কক্সবাজার",
+   "kind": "terminal",
+   "x": 44896.3,
+   "z": 57384.7
+  },
+  {
+   "id": "teknaf",
+   "en": "Teknaf",
+   "bn": "টেকনাফ",
+   "kind": "ghat",
+   "x": 48017.7,
+   "z": 63736.8
+  },
+  {
+   "id": "hathazari",
+   "en": "Hathazari",
+   "bn": "হাটহাজারী",
+   "kind": "stand",
+   "x": 42998.1,
+   "z": 45559.2
+  },
+  {
+   "id": "ghagra",
+   "en": "Ghagra",
+   "bn": "ঘাগড়া",
+   "kind": "stand",
+   "x": 46123.8,
+   "z": 44173.3
+  },
+  {
+   "id": "rangamati",
+   "en": "Rangamati",
+   "bn": "রাঙ্গামাটি",
+   "kind": "terminal",
+   "x": 46756.8,
+   "z": 43859.2
+  },
+  {
+   "id": "khagrachhari",
+   "en": "Khagrachhari",
+   "bn": "খাগড়াছড়ি",
+   "kind": "stand",
+   "x": 44787.8,
+   "z": 38847.5
+  },
+  {
+   "id": "dighinala",
+   "en": "Dighinala",
+   "bn": "দীঘিনালা",
+   "kind": "stand",
+   "x": 45640.9,
+   "z": 37130.6
+  },
+  {
+   "id": "narsingdi",
+   "en": "Narsingdi",
+   "bn": "নরসিংদী",
+   "kind": "stand",
+   "x": 31638.1,
+   "z": 29954.1
+  },
+  {
+   "id": "bhairab",
+   "en": "Bhairab",
+   "bn": "ভৈরব",
+   "kind": "stand",
+   "x": 34637.7,
+   "z": 28328
+  },
+  {
+   "id": "ashuganj",
+   "en": "Ashuganj",
+   "bn": "আশুগঞ্জ",
+   "kind": "food",
+   "x": 34834.8,
+   "z": 28499.8
+  },
+  {
+   "id": "shaistaganj",
+   "en": "Shaistaganj",
+   "bn": "শায়েস্তাগঞ্জ",
+   "kind": "stand",
+   "x": 39424,
+   "z": 25838.8
+  },
+  {
+   "id": "sreemangal",
+   "en": "Sreemangal",
+   "bn": "শ্রীমঙ্গল",
+   "kind": "stand",
+   "x": 42198.4,
+   "z": 25476
+  },
+  {
+   "id": "moulvibazar",
+   "en": "Moulvibazar",
+   "bn": "মৌলভীবাজার",
+   "kind": "stand",
+   "x": 42573.8,
+   "z": 23519.3
+  },
+  {
+   "id": "sherpur_s",
+   "en": "Sherpur",
+   "bn": "শেরপুর",
+   "kind": "stand",
+   "x": 41726,
+   "z": 21892.4
+  },
+  {
+   "id": "sylhet",
+   "en": "Sylhet",
+   "bn": "সিলেট",
+   "kind": "terminal",
+   "x": 43636.6,
+   "z": 19097.8
+  },
+  {
+   "id": "sunamganj",
+   "en": "Sunamganj",
+   "bn": "সুনামগঞ্জ",
+   "kind": "ghat",
+   "x": 38817,
+   "z": 17013.3
+  },
+  {
+   "id": "jaflong",
+   "en": "Jaflong",
+   "bn": "জাফলং",
+   "kind": "stand",
+   "x": 45145.3,
+   "z": 15974.3
+  },
+  {
+   "id": "gazipur",
+   "en": "Gazipur",
+   "bn": "গাজীপুর",
+   "kind": "stand",
+   "x": 28432.3,
+   "z": 29033.8
+  },
+  {
+   "id": "bhaluka",
+   "en": "Bhaluka",
+   "bn": "ভালুকা",
+   "kind": "stand",
+   "x": 28475.9,
+   "z": 24389.2
+  },
+  {
+   "id": "mymensingh",
+   "en": "Mymensingh",
+   "bn": "ময়মনসিংহ",
+   "kind": "terminal",
+   "x": 28734.9,
+   "z": 20697.4
+  },
+  {
+   "id": "chandra",
+   "en": "Chandra",
+   "bn": "চন্দ্রা",
+   "kind": "food",
+   "x": 26977.3,
+   "z": 28425
+  },
+  {
+   "id": "tangail",
+   "en": "Tangail",
+   "bn": "টাঙ্গাইল",
+   "kind": "stand",
+   "x": 23752.8,
+   "z": 25974.4
+  },
+  {
+   "id": "elenga",
+   "en": "Elenga",
+   "bn": "এলেঙ্গা",
+   "kind": "food",
+   "x": 23715.6,
+   "z": 25163.4
+  },
+  {
+   "id": "sirajganj",
+   "en": "Sirajganj Road",
+   "bn": "সিরাজগঞ্জ রোড",
+   "kind": "food",
+   "x": 19963.3,
+   "z": 24279.1
+  },
+  {
+   "id": "chandaikona",
+   "en": "Chandaikona",
+   "bn": "চান্দাইকোনা",
+   "kind": "food",
+   "x": 19376.3,
+   "z": 22678.9
+  },
+  {
+   "id": "bogura",
+   "en": "Bogura",
+   "bn": "বগুড়া",
+   "kind": "terminal",
+   "x": 18137.2,
+   "z": 19615.3
+  },
+  {
+   "id": "gobindaganj",
+   "en": "Gobindaganj",
+   "bn": "গোবিন্দগঞ্জ",
+   "kind": "stand",
+   "x": 18273.2,
+   "z": 16347.2
+  },
+  {
+   "id": "rangpur",
+   "en": "Rangpur",
+   "bn": "রংপুর",
+   "kind": "terminal",
+   "x": 16911.8,
+   "z": 9668.7
+  },
+  {
+   "id": "saidpur",
+   "en": "Saidpur",
+   "bn": "সৈয়দপুর",
+   "kind": "stand",
+   "x": 13298.9,
+   "z": 9138.3
+  },
+  {
+   "id": "thakurgaon",
+   "en": "Thakurgaon",
+   "bn": "ঠাকুরগাঁও",
+   "kind": "stand",
+   "x": 8790.1,
+   "z": 6311.3
+  },
+  {
+   "id": "panchagarh",
+   "en": "Panchagarh",
+   "bn": "পঞ্চগড়",
+   "kind": "stand",
+   "x": 9757.5,
+   "z": 2947.3
+  },
+  {
+   "id": "tetulia",
+   "en": "Tetulia",
+   "bn": "তেঁতুলিয়া",
+   "kind": "stand",
+   "x": 7587,
+   "z": 1243.2
+  },
+  {
+   "id": "natore",
+   "en": "Natore",
+   "bn": "নাটোর",
+   "kind": "stand",
+   "x": 14273,
+   "z": 24329
+  },
+  {
+   "id": "rajshahi",
+   "en": "Rajshahi",
+   "bn": "রাজশাহী",
+   "kind": "terminal",
+   "x": 10301.7,
+   "z": 24746.7
+  },
+  {
+   "id": "chapai",
+   "en": "Chapainawabganj",
+   "bn": "চাঁপাইনবাবগঞ্জ",
+   "kind": "stand",
+   "x": 6867.8,
+   "z": 22351.5
+  },
+  {
+   "id": "ishwardi",
+   "en": "Ishwardi",
+   "bn": "ঈশ্বরদী",
+   "kind": "stand",
+   "x": 15067.4,
+   "z": 27487.2
+  },
+  {
+   "id": "kushtia",
+   "en": "Kushtia",
+   "bn": "কুষ্টিয়া",
+   "kind": "stand",
+   "x": 15516.2,
+   "z": 30005.8
+  },
+  {
+   "id": "jhenaidah",
+   "en": "Jhenaidah",
+   "bn": "ঝিনাইদহ",
+   "kind": "stand",
+   "x": 16100.3,
+   "z": 33971.3
+  },
+  {
+   "id": "savar",
+   "en": "Savar",
+   "bn": "সাভার",
+   "kind": "stand",
+   "x": 27154.8,
+   "z": 30624.3
+  },
+  {
+   "id": "manikganj",
+   "en": "Manikganj",
+   "bn": "মানিকগঞ্জ",
+   "kind": "stand",
+   "x": 24541.4,
+   "z": 30519.2
+  },
+  {
+   "id": "paturia",
+   "en": "Paturia",
+   "bn": "পাটুরিয়া",
+   "kind": "ghat",
+   "x": 22605.3,
+   "z": 31272.6
+  },
+  {
+   "id": "daulatdia",
+   "en": "Daulatdia",
+   "bn": "দৌলতদিয়া",
+   "kind": "ghat",
+   "x": 22351.5,
+   "z": 31480.2
+  },
+  {
+   "id": "faridpur",
+   "en": "Faridpur",
+   "bn": "ফরিদপুর",
+   "kind": "stand",
+   "x": 22835.8,
+   "z": 33330.2
+  },
+  {
+   "id": "magura",
+   "en": "Magura",
+   "bn": "মাগুরা",
+   "kind": "stand",
+   "x": 18591.2,
+   "z": 34630.5
+  },
+  {
+   "id": "jashore",
+   "en": "Jashore",
+   "bn": "যশোর",
+   "kind": "terminal",
+   "x": 16464.8,
+   "z": 38303.5
+  },
+  {
+   "id": "benapole",
+   "en": "Benapole",
+   "bn": "বেনাপোল",
+   "kind": "border",
+   "x": 13274.1,
+   "z": 39569.9
+  },
+  {
+   "id": "petrapole",
+   "en": "Petrapole",
+   "bn": "পেট্রাপোল",
+   "kind": "border",
+   "x": 13119.9,
+   "z": 39613.6
+  },
+  {
+   "id": "bongaon",
+   "en": "Bongaon",
+   "bn": "বনগাঁ",
+   "kind": "stand",
+   "x": 12558.4,
+   "z": 39531.5
+  },
+  {
+   "id": "barasat",
+   "en": "Barasat",
+   "bn": "বারাসাত",
+   "kind": "stand",
+   "x": 9005.5,
+   "z": 43127.7
+  },
+  {
+   "id": "kolkata",
+   "en": "Kolkata",
+   "bn": "কলকাতা",
+   "kind": "terminal",
+   "x": 7932.2,
+   "z": 44372.1
+  },
+  {
+   "id": "khulna",
+   "en": "Khulna",
+   "bn": "খুলনা",
+   "kind": "terminal",
+   "x": 19855.6,
+   "z": 42065.8
+  },
+  {
+   "id": "mongla",
+   "en": "Mongla",
+   "bn": "মোংলা",
+   "kind": "ghat",
+   "x": 20366.9,
+   "z": 45610.6
+  },
+  {
+   "id": "mawa",
+   "en": "Mawa",
+   "bn": "মাওয়া",
+   "kind": "ghat",
+   "x": 27266.4,
+   "z": 34699.7
+  },
+  {
+   "id": "bhanga",
+   "en": "Bhanga",
+   "bn": "ভাঙ্গা",
+   "kind": "food",
+   "x": 24346.7,
+   "z": 35771.8
+  },
+  {
+   "id": "kalna",
+   "en": "Kalna",
+   "bn": "কালনা",
+   "kind": "stand",
+   "x": 21617.9,
+   "z": 37691.8
+  },
+  {
+   "id": "madaripur",
+   "en": "Tekerhat",
+   "bn": "টেকেরহাট",
+   "kind": "stand",
+   "x": 24695.4,
+   "z": 37089.9
+  },
+  {
+   "id": "barishal",
+   "en": "Barishal",
+   "bn": "বরিশাল",
+   "kind": "terminal",
+   "x": 28091.7,
+   "z": 43196.7
+  },
+  {
+   "id": "patuakhali",
+   "en": "Patuakhali",
+   "bn": "পটুয়াখালী",
+   "kind": "stand",
+   "x": 27900,
+   "z": 47160.2
+  },
+  {
+   "id": "kalapara",
+   "en": "Kalapara",
+   "bn": "কলাপাড়া",
+   "kind": "stand",
+   "x": 26764.3,
+   "z": 51291.3
+  },
+  {
+   "id": "kuakata",
+   "en": "Kuakata",
+   "bn": "কুয়াকাটা",
+   "kind": "beach",
+   "x": 25764,
+   "z": 53166.5
+  }
+ ],
+ "toKuakata": [
+  {
+   "tk": 860,
+   "min": 383,
+   "arrive": 2223,
+   "legs": [
+    {
+     "kind": "coach",
+     "from": "mohakhali",
+     "to": "sayedabad",
+     "km": 8,
+     "leave": 1846,
+     "arrive": 1855,
+     "tk": 60
+    },
+    {
+     "kind": "coach",
+     "from": "sayedabad",
+     "to": "kuakata",
+     "km": 275,
+     "leave": 1889,
+     "arrive": 2223,
+     "tk": 800
+    }
+   ]
+  },
+  {
+   "tk": 460,
+   "min": 1025,
+   "arrive": 2865,
+   "legs": [
+    {
+     "kind": "coach",
+     "from": "mohakhali",
+     "to": "paturia",
+     "km": 75,
+     "leave": 1933,
+     "arrive": 2021,
+     "tk": 220
+    },
+    {
+     "kind": "truck",
+     "from": "paturia",
+     "to": "kuakata",
+     "km": 266,
+     "leave": 2414,
+     "arrive": 2865,
+     "tk": 240
+    }
+   ]
+  }
+ ],
+ "kolkata": [
+  {
+   "tk": 880,
+   "min": 696,
+   "arrive": 3386,
+   "legs": [
+    {
+     "kind": "local",
+     "from": "sayedabad",
+     "to": "gabtoli",
+     "km": 12,
+     "leave": 2722,
+     "arrive": 2740,
+     "tk": 30
+    },
+    {
+     "kind": "coach",
+     "from": "gabtoli",
+     "to": "kolkata",
+     "km": 294,
+     "leave": 2811,
+     "arrive": 3386,
+     "tk": 850
+    }
+   ]
+  },
+  {
+   "tk": 595,
+   "min": 933,
+   "arrive": 3623,
+   "legs": [
+    {
+     "kind": "truck",
+     "from": "sayedabad",
+     "to": "kalna",
+     "km": 112,
+     "leave": 2792,
+     "arrive": 2952,
+     "tk": 100
+    },
+    {
+     "kind": "coach",
+     "from": "kalna",
+     "to": "kolkata",
+     "km": 171,
+     "leave": 3352,
+     "arrive": 3623,
+     "tk": 495
+    }
+   ]
+  }
+ ],
+ "board": [
+  {
+   "kind": "coach",
+   "to": "kushtia",
+   "leave": 1846,
+   "km": 232,
+   "via": [
+    "sayedabad",
+    "magura",
+    "jhenaidah"
+   ],
+   "tk": 675
+  },
+  {
+   "kind": "local",
+   "to": "kanchpur",
+   "leave": 1854,
+   "km": 19,
+   "via": [
+    "sayedabad"
+   ],
+   "tk": 45
+  },
+  {
+   "kind": "coach",
+   "to": "tangail",
+   "leave": 1855,
+   "km": 86,
+   "via": [
+    "abdullahpur",
+    "gazipur"
+   ],
+   "tk": 250
+  },
+  {
+   "kind": "coach",
+   "to": "patiya",
+   "leave": 1868,
+   "km": 269,
+   "via": [
+    "sayedabad",
+    "kanchpur",
+    "daudkandi",
+    "feni",
+    "baraiyarhat",
+    "sitakunda",
+    "chattogram"
+   ],
+   "tk": 780
+  },
+  {
+   "kind": "local",
+   "to": "cumilla",
+   "leave": 1869,
+   "km": 97,
+   "via": [
+    "sayedabad",
+    "kanchpur",
+    "daudkandi"
+   ],
+   "tk": 235
+  },
+  {
+   "kind": "local",
+   "to": "sayedabad",
+   "leave": 1876,
+   "km": 8,
+   "via": [],
+   "tk": 20
+  },
+  {
+   "kind": "coach",
+   "to": "benapole",
+   "leave": 1882,
+   "km": 212,
+   "via": [
+    "sayedabad"
+   ],
+   "tk": 615
+  }
+ ],
+ "jobs": [
+  {
+   "id": "khola-1971:12:sreemangal:calm",
+   "slot": "calm",
+   "good": "errand",
+   "en": "Spectacles",
+   "size": "hand",
+   "kg": 6,
+   "from": "sreemangal",
+   "to": "shaistaganj",
+   "km": 29,
+   "within": 240,
+   "fresh": false,
+   "tk": 130,
+   "by": [
+    "local",
+    "coach",
+    "truck"
+   ]
+  },
+  {
+   "id": "khola-1971:12:sreemangal:fair",
+   "slot": "fair",
+   "good": "tea",
+   "en": "Tea chests",
+   "size": "roof",
+   "kg": 50,
+   "from": "sreemangal",
+   "to": "mohakhali",
+   "km": 188,
+   "within": 480,
+   "fresh": false,
+   "tk": 910,
+   "by": [
+    "local",
+    "coach",
+    "truck"
+   ]
+  },
+  {
+   "id": "khola-1971:12:sreemangal:bold",
+   "slot": "bold",
+   "good": "tea",
+   "en": "Tea chests",
+   "size": "roof",
+   "kg": 50,
+   "from": "sreemangal",
+   "to": "chattogram",
+   "km": 390,
+   "within": 795,
+   "fresh": false,
+   "tk": 1740,
+   "by": [
+    "local",
+    "coach",
+    "truck"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+.cover {
+  position: absolute;
+  inset: 0;
+  background: var(--ink) url('/places/sonargaon/img/bg_title.jpg') center/cover;
+}
+.titleSide {
+  position: relative;
+  width: min(430px, 100%);
+  height: 100%;
+  padding: clamp(16px, 7vh, 70px) clamp(24px, 4vw, 56px) 46px;
+  overflow: auto;
+  background: var(--ink);
+  justify-content: space-between;
+}
+.titleSide h1 svg {
+  max-width: 100%;
+  height: auto;
+}
+.yearsSide {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.menuList {
+  margin-block: auto;
+}
+a {
+  color: inherit;
+}
+#menu article {
+  width: min(520px, 96%);
+  padding: 14px 18px 20px;
+  max-height: calc(100% - 58px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+article input {
+  border: 2px solid var(--ink);
+  padding: 6px;
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+}
+article .row {
+  flex-wrap: wrap;
+}
+article button:disabled {
+  opacity: 0.65;
+}
+#hud [data-name='Place sign'],
+#hud [data-name='Purse'] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#hud [data-name='Place sign'] {
+  padding-right: 12px !important;
+}
+#hud [data-name='Place sign']::after {
+  content: 'Ⅱ';
+  font: bold 14px system-ui;
+  color: var(--muted);
+}
+#prompt {
+  padding: 4px 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#warning {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18%;
+  padding: 4px 8px;
+}
+@media (max-height: 600px) {
+  .titleSide {
+    gap: 6px;
+    padding: 12px 32px 18px;
+    width: min(340px, 100%);
+  }
+  .titleSide h1 svg {
+    max-height: 88px;
+  }
+  .titleSide > .must {
+    display: none;
+  }
+  .menuList {
+    gap: 2px;
+  }
+  #menu article {
+    padding: 6px 12px 10px;
+    gap: 6px;
+  }
+}
+
+.offer {
+  width: 100%;
+  padding: 2px 8px;
+}
+.offer .row {
+  width: 100%;
+}
+#strip {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 40%;
+  padding: 0 8px 4px;
+}
+#menu.chart article {
+  width: min(94%, 880px);
+}
+#bigmap {
+  max-width: 100%;
+  max-height: 52vh;
+  width: auto;
+  object-fit: contain;
+  align-self: center;
+}
+@media (max-width: 980px) {
+  #strip {
+    top: auto;
+    bottom: 12px;
+    max-width: 44%;
+  }
+  #strip .t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+}
+@media (max-width: 610px) {
+  #strip {
+    bottom: 166px;
+    max-width: 94%;
+    width: max-content;
+  }
+}
+
+.buildgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 6px;
+}
+.buildgrid button {
+  flex-wrap: nowrap;
+}
+.buildgrid button:disabled {
+  color: var(--muted-paper);
+  opacity: 0.6;
+}
+#menu.preview,
+#menu.plot {
+  align-items: flex-start;
+  justify-content: center;
+  background: none;
+  padding-left: 16px;
+}
+#menu.preview {
+  justify-content: end;
+  align-items: center;
+  padding: 0 0 40px;
+}
+#menu.preview article {
+  width: auto;
+}
+#menu.compare,
+#menu.ride {
+  background: none;
+  justify-content: flex-end;
+  padding-bottom: 40px;
+}
+.seam {
+  position: absolute;
+  top: 0;
+  translate: -50%;
+  pointer-events: none;
+}
+.compare .seam {
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+}
+.caption {
+  padding: 6px 12px;
+  z-index: 2;
+}
+#where {
+  position: absolute;
+  left: 50%;
+  bottom: 23%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+}
+.witness {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.witness img {
+  max-height: 42px;
+}
+progress {
+  accent-color: var(--teal);
+}
+.sr {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+.clear .t-body,
+.clear .t-title,
+.clear .btn,
+.clear body {
+  font-family: system-ui, sans-serif;
+  font-size: 18.667px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.still * {
+  animation: none !important;
+  transition: none !important;
+}
+.mark {
+  right: max(24px, env(safe-area-inset-right)) !important;
+  bottom: max(12px, env(safe-area-inset-bottom)) !important;
+}
+.titleSide {
+  padding-left: max(36px, env(safe-area-inset-left));
+  scrollbar-width: thin;
+}
+.titleSide .menuList {
+  flex-shrink: 0;
+}
+#stick {
+  left: max(20px, env(safe-area-inset-left)) !important;
+  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+}
+.buttons {
+  right: max(18px, env(safe-area-inset-right)) !important;
+}
+@media (max-height: 620px) {
+  .titleSide {
+    padding-top: 10px;
+    gap: 4px;
+  }
+  .titleSide .menuList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .menuList .btn {
+    white-space: normal;
+    height: auto;
+    min-height: 40px;
+  }
+  .menuList .btn:first-child {
+    grid-column: 1/-1;
+  }
+  .titleSide h1 svg {
+    max-height: 70px;
+  }
+  .titleSide p:first-of-type {
+    display: none;
+  }
+  .years img {
+    max-height: 54px;
+  }
+  .years {
+    padding: 4px 0;
+  }
+  .actions {
+    gap: 2px;
+  }
+  .actions .btn {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  .loom footer {
+    padding-bottom: 34px;
+  }
+}
+@media (max-width: 660px) and (orientation: portrait) {
+  .play:before {
+    content: 'Turn sideways for a wider view';
+    position: absolute;
+    top: 114px;
+    left: 12px;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 4px 8px;
+    z-index: 4;
+    animation: hint 5s step-end forwards;
+  }
+  @keyframes hint {
+    to {
+      visibility: hidden;
+    }
+  }
+  .titleSide {
+    width: 100%;
+  }
+  .yearsSide {
+    overflow: hidden;
+  }
+  .years img {
+    height: 68px;
+  }
+}
+@media (min-width: 2200px) {
+  #hud,
+  .titleSide,
+  article,
+  .mark,
+  #notice {
+    zoom: 1.5;
+  }
+}
+@media (min-width: 3400px) {
+  #hud,
+  .titleSide,
+  article,
+  .mark,
+  #notice {
+    zoom: 2;
+  }
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  #notice {
+    bottom: auto;
+    top: 8px;
+    max-width: 38%;
+    width: max-content;
+  }
+  #notice img {
+    display: none;
+  }
+  #notice button {
+    height: 32px;
+  }
+  .buttons {
+    max-width: 232px;
+  }
+  #map {
+    top: 98px;
+    width: 84px;
+    height: 84px;
+  }
+  #strip {
+    max-width: 36%;
+    bottom: 20px;
+  }
+}
+@media (max-width: 660px) {
+  #notice {
+    top: 140px;
+    max-width: 66%;
+  }
+  #strip {
+    max-width: 88%;
+    bottom: 172px;
+  }
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  #notice {
+    max-width: 30%;
+    top: 74px;
+    bottom: auto;
+    max-height: 90px;
+  }
+  #menu.board article {
+    width: min(740px, 96%);
+    gap: 4px;
+  }
+  #menu.board .offer {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    column-gap: 16px;
+    align-items: center;
+  }
+  #menu.board .offer > .mutp {
+    grid-column: 2;
+  }
+  #menu.board .offer > .row {
+    grid-row: 1/3;
+  }
+  #menu.board .offer > .t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  .buttons button {
+    height: 44px;
+  }
+}
+@media (max-width: 620px) {
+  #notice {
+    max-width: 76%;
+    top: 140px;
+  }
+  #menu.board .offer {
+    display: flex;
+  }
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  .witness button {
+    display: none;
+  }
+  .witness {
+    top: 70px;
+  }
+  .witness img {
+    max-height: 32px;
+  }
+  #warning {
+    bottom: 31%;
+    max-width: 34%;
+  }
+}

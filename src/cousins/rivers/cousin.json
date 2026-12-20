@@ -1,0 +1,27 @@
+{
+  "id": "rivers",
+  "order": 2,
+  "job": "Majhi",
+  "place": "The rivers",
+  "bn": "তেরো নদী",
+  "goal": "Take a job at the ghat. Dodge what is in the water",
+  "keys": [["W A S D", "Steer"], ["E", "Moor, take, buy"], ["M", "Chart"]],
+  "icon": "ship",
+  "pin": [89.79, 23.77],
+  "stops": ["sayedabad", "paturia", "daulatdia", "mawa", "barishal", "mongla", "sunamganj", "teknaf"],
+  "first": ["new", "launch"],
+  "pause": "play",
+  "source": {
+    "folder": "../../rivers",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\rivers",
+    "repo": "https://github.com/tanzir71/thirteen-rivers",
+    "commit": "fd1b63c74d6bd1b8362ad4b3994fe0b945edc91b",
+    "live": "https://tanzir71.github.io/thirteen-rivers/"
+  },
+  "saveKey": "thirteen-rivers",
+  "person": {
+    "m": "majhi",
+    "f": "majhi_woman"
+  },
+  "country": "gives"
+}

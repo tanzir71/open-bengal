@@ -1,0 +1,26 @@
+{
+  "id": "sylhet",
+  "order": 4,
+  "job": "Tea picker",
+  "place": "Sylhet",
+  "bn": "সিলেট",
+  "goal": "Take a job: pick tea, guard the stones, guide a boat",
+  "keys": [["J", "Jobs"], ["E", "Get on, do, finish"], ["M", "Map"]],
+  "icon": "tea",
+  "pin": [91.87, 24.92],
+  "stops": ["sylhet", "sreemangal", "jaflong", "sunamganj"],
+  "first": ["new", "start"],
+  "pause": "play",
+  "source": {
+    "folder": "../sylhet",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\sylhet",
+    "repo": "https://github.com/tanzir71/two-leaves",
+    "commit": "5bf8a11d466b86d95a143f91b0efdba21e218561",
+    "live": "https://tanzir71.github.io/two-leaves/"
+  },
+  "saveKey": "two-leaves",
+  "person": {
+    "m": "picker_man",
+    "f": "picker_woman"
+  }
+}

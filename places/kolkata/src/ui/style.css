@@ -1,0 +1,523 @@
+@import './pixel.css';
+body {
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  background: var(--ink);
+  color: var(--paper);
+}
+canvas {
+  display: block;
+}
+#ui,
+#hud,
+#menu,
+#tags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#menu:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1b222680;
+  pointer-events: auto;
+  text-align: center;
+}
+button,
+a,
+[data-act] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mark {
+  z-index: 100;
+}
+.center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  justify-content: center;
+  white-space: nowrap;
+}
+.tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+}
+.touch {
+  display: none;
+}
+.btn:hover,
+.btn:focus-visible {
+  outline: 2px solid var(--paper);
+}
+.btn:active {
+  transform: translateY(2px);
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .touch {
+    display: flex;
+  }
+  .desktop,
+  [data-name='Keys'] {
+    display: none;
+  }
+  [data-name='Place sign'] {
+    left: 8px !important;
+    top: 8px !important;
+  }
+  [data-name='Chart window'] {
+    right: 8px !important;
+    bottom: 32px !important;
+    transform: scale(0.7);
+    transform-origin: bottom right;
+  }
+  [data-name='Cash tin'] {
+    right: 8px !important;
+    top: 8px !important;
+  }
+  .mark {
+    right: 12px;
+    bottom: 6px;
+  }
+}
+#menu[data-page='title'] {
+  justify-content: flex-start;
+  background: transparent;
+  text-align: left;
+}
+.titleSide {
+  height: 100%;
+  padding: clamp(24px, 5vw, 72px);
+  background: var(--ink);
+  justify-content: center;
+  align-items: start;
+  overflow: auto;
+}
+.titleSide .btn {
+  width: 260px;
+  justify-content: flex-start;
+}
+.card {
+  min-width: min(360px, 90vw);
+  max-width: min(96vw, 560px);
+  max-height: calc(100dvh - 64px);
+  overflow: auto;
+  text-align: left;
+}
+.card > .btn {
+  align-self: flex-start;
+}
+.card > * {
+  flex-shrink: 0;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+[data-id],
+[data-dish] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+@media (max-width: 1260px) {
+  [data-name='Stock'] {
+    bottom: 148px !important;
+  }
+  [data-name='Stove'] {
+    bottom: 148px !important;
+  }
+}
+@media (max-width: 960px) {
+  .actions {
+    top: 83px !important;
+    left: 12px;
+    transform: none;
+  }
+  [data-name='Stock'] {
+    display: none;
+  }
+  [data-name='Stove'] {
+    bottom: 138px !important;
+  }
+  .titleSide {
+    padding: 16px;
+    gap: 8px;
+  }
+  [data-name='Tawa'] {
+    bottom: 28px !important;
+  }
+}
+
+.choice {
+  font: inherit;
+  align-items: flex-start;
+  padding: 4px 8px 6px;
+}
+.choice span {
+  flex-wrap: wrap;
+}
+.card > .row.sp > .t-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.city {
+  background: url('/places/kolkata/img/chart_4m.png') center / 100% 100%;
+  position: relative;
+  height: min(85vh, 720px, 60vw);
+  aspect-ratio: 890/1870;
+  image-rendering: pixelated;
+}
+.pin {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  background: var(--teal);
+  border: 2px solid var(--ink);
+  transform: translate(-50%, -50%);
+}
+.pin.selected {
+  background: var(--mustard);
+  width: 16px;
+  height: 16px;
+  z-index: 2;
+}
+@media (max-width: 1000px) {
+  .chart .card {
+    max-width: 62vw;
+  }
+}
+@media (max-width: 660px) {
+  .city {
+    display: none;
+  }
+  .chart .card {
+    max-width: 94vw;
+  }
+}
+.helper {
+  top: 128px;
+  left: 24px;
+}
+#menu,
+.card,
+.titleSide {
+  touch-action: pan-y;
+}
+body {
+  touch-action: auto;
+}
+canvas,
+#hud {
+  touch-action: none;
+}
+.card,
+.titleSide {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.titleSide > * {
+  flex-shrink: 0;
+}
+.titleSide {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  justify-content: safe center;
+}
+.titleSide > .col {
+  gap: 4px;
+}
+.titleSide .btn {
+  padding-left: 16px;
+}
+#ui {
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+.clear *:not(svg) {
+  font-family: Arial, sans-serif !important;
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.clear .t-head,
+.clear .t-big {
+  font-size: 24px;
+}
+.clear .t-title,
+.clear .btn {
+  font-size: 18px;
+}
+.reduced * {
+  animation: none !important;
+}
+[data-id] .p-mint:before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 12px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 33%,
+    75% 33%,
+    75% 66%,
+    60% 66%,
+    60% 100%,
+    40% 100%,
+    40% 66%,
+    25% 66%,
+    25% 33%,
+    0 33%
+  );
+  background: var(--mint);
+}
+#rotate {
+  display: none;
+}
+.phone-flame {
+  right: 16px;
+  bottom: 34px;
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 960px) {
+  #rotate {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    justify-content: center;
+    align-items: center;
+    z-index: 99;
+    pointer-events: auto;
+  }
+}
+@media (max-height: 540px), (max-width: 960px) {
+  .titleSide {
+    gap: 6px;
+    padding: 12px 24px;
+  }
+  .titleSide > .col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .titleSide .btn {
+    width: auto;
+    padding: 0 5px 4px;
+  }
+  [data-name='Stove'],
+  [data-name='Stock'],
+  [data-name='Keys'] {
+    display: none;
+  }
+  [data-name='Cash tin'] {
+    width: auto !important;
+    right: 12px !important;
+    top: 8px !important;
+  }
+  [data-name='Cash tin'] > .row:not(:first-child),
+  [data-name='Place sign'] .bn {
+    display: none;
+  }
+  [data-name='Cash tin'] > .row {
+    gap: 10px;
+  }
+  [data-name='Place sign'] {
+    max-width: 220px;
+    left: 12px !important;
+    top: 8px !important;
+  }
+  .actions {
+    top: 10px !important;
+    left: 52%;
+    transform: translateX(-50%);
+  }
+  .helper {
+    top: 72px;
+    left: 12px;
+  }
+  [data-name='Street news'] {
+    top: 116px !important;
+  }
+  [data-name='Place sign'] .t-title {
+    line-height: 24px !important;
+  }
+  [data-name='Tawa'] {
+    max-width: calc(100% - 296px);
+    overflow-x: auto;
+    pointer-events: auto;
+    touch-action: pan-x;
+  }
+  [data-name='Tawa'] > * {
+    flex-shrink: 0;
+  }
+  .card {
+    max-height: calc(100dvh - 46px);
+    gap: 4px;
+  }
+  #menu:not(:empty) {
+    padding-bottom: 20px;
+  }
+  #menu[data-page='title'] {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 760px) {
+  .actions {
+    top: 70px !important;
+    left: 10px;
+    transform: none;
+  }
+  .helper {
+    top: 112px;
+  }
+  .phone-flame {
+    right: 8px;
+  }
+  .card {
+    padding: 4px !important;
+  }
+  .titleSide h1 svg {
+    max-height: 94px;
+  }
+}
+@media (min-width: 2201px) {
+  #menu,
+  #hud,
+  .mark {
+    zoom: 1.5;
+  }
+}
+
+#menu[data-page='title'] {
+  background: var(--ink) url('/places/kolkata/img/bg_title.jpg') center/cover no-repeat;
+}
+.titleSide {
+  width: min(520px, 42vw);
+}
+[data-id] .p-mint:before {
+  top: -6px;
+  left: 5px;
+  transform: none;
+  background: var(--ink);
+  height: 10px;
+  width: 14px;
+}
+.phone-flame {
+  flex-direction: column;
+}
+@media (max-width: 1020px) and (min-width: 690px), (max-height: 560px) and (min-width: 690px) {
+  #menu:is([data-page='market'], [data-page='board'], [data-page='setup']) .card {
+    max-width: min(800px, 94vw);
+    width: 94vw;
+  }
+  .basket,
+  .plans {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+  }
+  .plans {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .plans .choice {
+    padding: 0 4px 4px;
+    gap: 2px;
+  }
+  .plans .choice > .row {
+    gap: 2px 5px;
+  }
+  #menu[data-page='board'] .card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+  }
+  #menu[data-page='board'] .card > * {
+    grid-column: 1/-1;
+  }
+  #menu[data-page='board'] .card > .row.sp:nth-child(3) {
+    grid-column: 1;
+  }
+  #menu[data-page='board'] .card > .row.sp:nth-child(4) {
+    grid-column: 2;
+  }
+  #menu[data-page='board'] .card > .row.wrap:not(:last-child) {
+    grid-column: 1;
+  }
+  #menu[data-page='board'] .card > .row.sp:nth-last-child(2) {
+    grid-column: 2;
+  }
+  #menu[data-page='market'] .card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+  }
+  #menu[data-page='market'] .card > .basket,
+  #menu[data-page='market'] .card > :last-child {
+    grid-column: 1/-1;
+  }
+  #menu[data-page='market'] .card > [data-name='Perforation'] {
+    display: none;
+  }
+  #menu[data-page='market'] .basket .row {
+    gap: 5px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1180px) {
+  .actions {
+    top: 118px !important;
+  }
+}
+
+[data-name='Street news'] > .wrap {
+  flex-wrap: nowrap;
+}
+[data-name='Street news'] {
+  width: max-content;
+}
+@media (max-height: 540px), (max-width: 960px) {
+  [data-name='Street news'] {
+    left: auto !important;
+    right: 12px;
+    top: 62px !important;
+    transform: none !important;
+  }
+  [data-name='Street news'] .btn {
+    font: 18.667px/20px 'Jersey 10';
+    height: 34px;
+  }
+  [data-name='Street news'] .t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  [data-name='Pop'] {
+    top: 60px !important;
+  }
+  [data-name='Order'] {
+    max-height: 38px;
+  }
+  [data-name='Regular'] {
+    top: 110px !important;
+    max-width: 220px !important;
+  }
+}
+@media (max-width: 760px) {
+  .titleSide {
+    width: 50vw;
+  }
+  .actions {
+    top: 72px !important;
+  }
+  .phone-flame {
+    right: 14px;
+  }
+}
+.phone-flame {
+  align-items: center;
+  gap: 2px;
+}

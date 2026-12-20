@@ -1,0 +1,1919 @@
+[
+ {
+  "name": "homestead",
+  "group": "town",
+  "file": "town/homestead.glb",
+  "tris": 478,
+  "bytes": 33408,
+  "size": {
+   "length_z": 14.0,
+   "width_x": 15.0,
+   "height_y": 4.01
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "homestead_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "weaver_shed",
+  "group": "town",
+  "file": "town/weaver_shed.glb",
+  "tris": 370,
+  "bytes": 26120,
+  "size": {
+   "length_z": 14.0,
+   "width_x": 16.0,
+   "height_y": 4.21
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "weaver_shed_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "sultan_house",
+  "group": "town",
+  "file": "town/sultan_house.glb",
+  "tris": 612,
+  "bytes": 40704,
+  "size": {
+   "length_z": 14.0,
+   "width_x": 15.0,
+   "height_y": 5.11
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "sultan_house_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "haat_old",
+  "group": "town",
+  "file": "town/haat_old.glb",
+  "tris": 1708,
+  "bytes": 129380,
+  "size": {
+   "length_z": 16.0,
+   "width_x": 17.0,
+   "height_y": 2.56
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "haat_old_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "pathshala",
+  "group": "town",
+  "file": "town/pathshala.glb",
+  "tris": 220,
+  "bytes": 16060,
+  "size": {
+   "length_z": 12.0,
+   "width_x": 14.0,
+   "height_y": 5.11
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "pathshala_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "panam_one",
+  "group": "town",
+  "file": "town/panam_one.glb",
+  "tris": 835,
+  "bytes": 55620,
+  "size": {
+   "length_z": 13.0,
+   "width_x": 12.0,
+   "height_y": 5.51
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "panam_one_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "panam_two",
+  "group": "town",
+  "file": "town/panam_two.glb",
+  "tris": 1411,
+  "bytes": 92652,
+  "size": {
+   "length_z": 9.97,
+   "width_x": 9.9,
+   "height_y": 9.0
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "panam_two_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "panam_blue",
+  "group": "town",
+  "file": "town/panam_blue.glb",
+  "tris": 1291,
+  "bytes": 85252,
+  "size": {
+   "length_z": 10.37,
+   "width_x": 8.5,
+   "height_y": 9.0
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "panam_blue_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "panam_three",
+  "group": "town",
+  "file": "town/panam_three.glb",
+  "tris": 2138,
+  "bytes": 139796,
+  "size": {
+   "length_z": 10.37,
+   "width_x": 11.5,
+   "height_y": 12.7
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "panam_three_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "panam_arcade",
+  "group": "town",
+  "file": "town/panam_arcade.glb",
+  "tris": 1483,
+  "bytes": 94080,
+  "size": {
+   "length_z": 14.0,
+   "width_x": 17.0,
+   "height_y": 9.01
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "panam_arcade_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "panam_ruin_two",
+  "group": "town",
+  "file": "town/panam_ruin_two.glb",
+  "tris": 1364,
+  "bytes": 93460,
+  "size": {
+   "length_z": 10.24,
+   "width_x": 10.74,
+   "height_y": 9.13
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "panam_ruin_two_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "panam_ruin_one",
+  "group": "town",
+  "file": "town/panam_ruin_one.glb",
+  "tris": 812,
+  "bytes": 58936,
+  "size": {
+   "length_z": 10.95,
+   "width_x": 10.37,
+   "height_y": 5.65
+  },
+  "below_origin": 0.02,
+  "meshNodes": [
+   "panam_ruin_one_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "jute_godown",
+  "group": "town",
+  "file": "town/jute_godown.glb",
+  "tris": 262,
+  "bytes": 16520,
+  "size": {
+   "length_z": 13.0,
+   "width_x": 17.0,
+   "height_y": 6.71
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "jute_godown_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "school_brick",
+  "group": "town",
+  "file": "town/school_brick.glb",
+  "tris": 418,
+  "bytes": 24948,
+  "size": {
+   "length_z": 13.0,
+   "width_x": 17.0,
+   "height_y": 6.11
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "school_brick_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "goaldi_mosque",
+  "group": "landmarks",
+  "file": "landmarks/goaldi_mosque.glb",
+  "tris": 1064,
+  "bytes": 69512,
+  "size": {
+   "length_z": 11.4,
+   "width_x": 11.4,
+   "height_y": 10.1
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "goaldi_mosque_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "sardar_bari",
+  "group": "landmarks",
+  "file": "landmarks/sardar_bari.glb",
+  "tris": 1885,
+  "bytes": 117824,
+  "size": {
+   "length_z": 15.0,
+   "width_x": 25.0,
+   "height_y": 11.25
+  },
+  "below_origin": 0.05,
+  "meshNodes": [
+   "sardar_bari_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "panam_bridge",
+  "group": "landmarks",
+  "file": "landmarks/panam_bridge.glb",
+  "tris": 196,
+  "bytes": 14084,
+  "size": {
+   "length_z": 20.0,
+   "width_x": 5.4,
+   "height_y": 4.45
+  },
+  "below_origin": 1,
+  "meshNodes": [
+   "panam_bridge_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "kachari",
+  "group": "landmarks",
+  "file": "landmarks/kachari.glb",
+  "tris": 414,
+  "bytes": 25360,
+  "size": {
+   "length_z": 13.2,
+   "width_x": 16.0,
+   "height_y": 6.71
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "kachari_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "loom_hut",
+  "group": "landmarks",
+  "file": "landmarks/loom_hut.glb",
+  "tris": 346,
+  "bytes": 24668,
+  "size": {
+   "length_z": 12.0,
+   "width_x": 12.0,
+   "height_y": 4.01
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "loom_hut_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "loom_house",
+  "group": "landmarks",
+  "file": "landmarks/loom_house.glb",
+  "tris": 1099,
+  "bytes": 72056,
+  "size": {
+   "length_z": 13.0,
+   "width_x": 12.0,
+   "height_y": 9.01
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "loom_house_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "tin_home",
+  "group": "town",
+  "file": "town/tin_home.glb",
+  "tris": 332,
+  "bytes": 23580,
+  "size": {
+   "length_z": 14.0,
+   "width_x": 15.0,
+   "height_y": 4.11
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "tin_home_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "shop_row",
+  "group": "town",
+  "file": "town/shop_row.glb",
+  "tris": 262,
+  "bytes": 19516,
+  "size": {
+   "length_z": 13.0,
+   "width_x": 17.0,
+   "height_y": 3.59
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "shop_row_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "mill_shed",
+  "group": "town",
+  "file": "town/mill_shed.glb",
+  "tris": 192,
+  "bytes": 14216,
+  "size": {
+   "length_z": 15.0,
+   "width_x": 18.0,
+   "height_y": 13.01
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "mill_shed_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "loom_shed_tin",
+  "group": "town",
+  "file": "town/loom_shed_tin.glb",
+  "tris": 174,
+  "bytes": 13176,
+  "size": {
+   "length_z": 13.0,
+   "width_x": 16.0,
+   "height_y": 4.91
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "loom_shed_tin_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "flats_small",
+  "group": "town",
+  "file": "town/flats_small.glb",
+  "tris": 256,
+  "bytes": 18872,
+  "size": {
+   "length_z": 10.35,
+   "width_x": 9.9,
+   "height_y": 12.0
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "flats_small_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "flats_tall",
+  "group": "town",
+  "file": "town/flats_tall.glb",
+  "tris": 496,
+  "bytes": 35688,
+  "size": {
+   "length_z": 11.85,
+   "width_x": 11.8,
+   "height_y": 21.3
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "flats_tall_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "market_new",
+  "group": "town",
+  "file": "town/market_new.glb",
+  "tris": 314,
+  "bytes": 22928,
+  "size": {
+   "length_z": 12.6,
+   "width_x": 15.3,
+   "height_y": 12.0
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "market_new_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "factory_new",
+  "group": "town",
+  "file": "town/factory_new.glb",
+  "tris": 144,
+  "bytes": 11284,
+  "size": {
+   "length_z": 12.9,
+   "width_x": 17.4,
+   "height_y": 13.75
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "factory_new_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "school_new",
+  "group": "town",
+  "file": "town/school_new.glb",
+  "tris": 304,
+  "bytes": 22780,
+  "size": {
+   "length_z": 15.0,
+   "width_x": 18.0,
+   "height_y": 10.38
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "school_new_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "craft_hall",
+  "group": "town",
+  "file": "town/craft_hall.glb",
+  "tris": 568,
+  "bytes": 40944,
+  "size": {
+   "length_z": 14.0,
+   "width_x": 17.0,
+   "height_y": 5.21
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "craft_hall_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "grove",
+  "group": "town",
+  "file": "town/grove.glb",
+  "tris": 456,
+  "bytes": 36156,
+  "size": {
+   "length_z": 16.0,
+   "width_x": 17.0,
+   "height_y": 5.96
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "grove_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "banyan",
+  "group": "town",
+  "file": "town/banyan.glb",
+  "tris": 704,
+  "bytes": 54224,
+  "size": {
+   "length_z": 12.47,
+   "width_x": 12.64,
+   "height_y": 9.03
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "banyan_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "cotton_field",
+  "group": "town",
+  "file": "town/cotton_field.glb",
+  "tris": 5196,
+  "bytes": 437504,
+  "size": {
+   "length_z": 15.0,
+   "width_x": 16.0,
+   "height_y": 1.79
+  },
+  "below_origin": 0.21,
+  "meshNodes": [
+   "cotton_field_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "embankment",
+  "group": "town",
+  "file": "town/embankment.glb",
+  "tris": 405,
+  "bytes": 30636,
+  "size": {
+   "length_z": 5.37,
+   "width_x": 17.04,
+   "height_y": 2.74
+  },
+  "below_origin": 0.15,
+  "meshNodes": [
+   "embankment_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "green_tower",
+  "group": "town",
+  "file": "town/green_tower.glb",
+  "tris": 2928,
+  "bytes": 233812,
+  "size": {
+   "length_z": 13.38,
+   "width_x": 15.41,
+   "height_y": 20.96
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "green_tower_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "petal_market",
+  "group": "town",
+  "file": "town/petal_market.glb",
+  "tris": 204,
+  "bytes": 14888,
+  "size": {
+   "length_z": 17.0,
+   "width_x": 18.0,
+   "height_y": 7.16
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "petal_market_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "sky_works",
+  "group": "town",
+  "file": "town/sky_works.glb",
+  "tris": 248,
+  "bytes": 17236,
+  "size": {
+   "length_z": 12.1,
+   "width_x": 17.0,
+   "height_y": 11.0
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "sky_works_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "weave_tower",
+  "group": "town",
+  "file": "town/weave_tower.glb",
+  "tris": 1028,
+  "bytes": 74668,
+  "size": {
+   "length_z": 13.0,
+   "width_x": 14.0,
+   "height_y": 23.77
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "weave_tower_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "water_home",
+  "group": "town",
+  "file": "town/water_home.glb",
+  "tris": 220,
+  "bytes": 18100,
+  "size": {
+   "length_z": 13.0,
+   "width_x": 15.0,
+   "height_y": 6.1
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "water_home_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "sign_sale",
+  "group": "props",
+  "file": "props/sign_sale.glb",
+  "tris": 68,
+  "bytes": 5848,
+  "size": {
+   "length_z": 0.19,
+   "width_x": 2.8,
+   "height_y": 2.55
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "sign_sale_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "flag_yours",
+  "group": "props",
+  "file": "props/flag_yours.glb",
+  "tris": 49,
+  "bytes": 4296,
+  "size": {
+   "length_z": 0.97,
+   "width_x": 2.17,
+   "height_y": 4.6
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "flag_yours_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "sign_dispute",
+  "group": "props",
+  "file": "props/sign_dispute.glb",
+  "tris": 68,
+  "bytes": 5860,
+  "size": {
+   "length_z": 0.2,
+   "width_x": 2.8,
+   "height_y": 2.55
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "sign_dispute_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "street_lamp",
+  "group": "props",
+  "file": "props/street_lamp.glb",
+  "tris": 52,
+  "bytes": 4608,
+  "size": {
+   "length_z": 0.66,
+   "width_x": 0.66,
+   "height_y": 3.95
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "street_lamp_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "power_pole",
+  "group": "props",
+  "file": "props/power_pole.glb",
+  "tris": 92,
+  "bytes": 7324,
+  "size": {
+   "length_z": 0.6,
+   "width_x": 2.2,
+   "height_y": 8.0
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "power_pole_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "solar_lamp",
+  "group": "props",
+  "file": "props/solar_lamp.glb",
+  "tris": 68,
+  "bytes": 6236,
+  "size": {
+   "length_z": 1.06,
+   "width_x": 1.3,
+   "height_y": 4.76
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "solar_lamp_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "muslin_bolt",
+  "group": "goods",
+  "file": "goods/muslin_bolt.glb",
+  "tris": 80,
+  "bytes": 6332,
+  "size": {
+   "length_z": 0.9,
+   "width_x": 1.2,
+   "height_y": 0.52
+  },
+  "below_origin": -0.04,
+  "meshNodes": [
+   "muslin_bolt_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "porcelain_bowl",
+  "group": "goods",
+  "file": "goods/porcelain_bowl.glb",
+  "tris": 96,
+  "bytes": 7576,
+  "size": {
+   "length_z": 0.8,
+   "width_x": 0.84,
+   "height_y": 0.36
+  },
+  "below_origin": 0,
+  "meshNodes": [
+   "porcelain_bowl_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "brass_lamp",
+  "group": "goods",
+  "file": "goods/brass_lamp.glb",
+  "tris": 164,
+  "bytes": 13212,
+  "size": {
+   "length_z": 0.74,
+   "width_x": 0.74,
+   "height_y": 1.05
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "brass_lamp_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "clay_horse",
+  "group": "goods",
+  "file": "goods/clay_horse.glb",
+  "tris": 120,
+  "bytes": 9236,
+  "size": {
+   "length_z": 1.23,
+   "width_x": 0.35,
+   "height_y": 1.21
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "clay_horse_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "chest",
+  "group": "goods",
+  "file": "goods/chest.glb",
+  "tris": 60,
+  "bytes": 5416,
+  "size": {
+   "length_z": 0.78,
+   "width_x": 1.14,
+   "height_y": 0.74
+  },
+  "below_origin": -0.02,
+  "meshNodes": [
+   "chest_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "needles",
+  "group": "goods",
+  "file": "goods/needles.glb",
+  "tris": 96,
+  "bytes": 7916,
+  "size": {
+   "length_z": 0.15,
+   "width_x": 0.7,
+   "height_y": 0.5
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "needles_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "spectacles",
+  "group": "goods",
+  "file": "goods/spectacles.glb",
+  "tris": 272,
+  "bytes": 19516,
+  "size": {
+   "length_z": 0.61,
+   "width_x": 0.8,
+   "height_y": 0.38
+  },
+  "below_origin": -0.11,
+  "meshNodes": [
+   "spectacles_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "chilli_seed",
+  "group": "goods",
+  "file": "goods/chilli_seed.glb",
+  "tris": 192,
+  "bytes": 16540,
+  "size": {
+   "length_z": 0.79,
+   "width_x": 0.99,
+   "height_y": 0.64
+  },
+  "below_origin": 0.02,
+  "meshNodes": [
+   "chilli_seed_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "solar_lantern",
+  "group": "goods",
+  "file": "goods/solar_lantern.glb",
+  "tris": 120,
+  "bytes": 8868,
+  "size": {
+   "length_z": 0.48,
+   "width_x": 0.48,
+   "height_y": 0.83
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "solar_lantern_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "thread_spool",
+  "group": "goods",
+  "file": "goods/thread_spool.glb",
+  "tris": 124,
+  "bytes": 8696,
+  "size": {
+   "length_z": 0.64,
+   "width_x": 0.64,
+   "height_y": 0.9
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "thread_spool_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "bullock_cart",
+  "group": "vehicles",
+  "file": "vehicles/bullock_cart.glb",
+  "tris": 1026,
+  "bytes": 73100,
+  "size": {
+   "length_z": 5.45,
+   "width_x": 2.24,
+   "height_y": 2.66
+  },
+  "below_origin": 0.06,
+  "meshNodes": [
+   "bullock_cart_mesh"
+  ],
+  "sockets": [
+   "seat",
+   "cargo_0"
+  ]
+ },
+ {
+  "name": "hand_cart",
+  "group": "vehicles",
+  "file": "vehicles/hand_cart.glb",
+  "tris": 498,
+  "bytes": 35872,
+  "size": {
+   "length_z": 3.19,
+   "width_x": 1.68,
+   "height_y": 1.19
+  },
+  "below_origin": 0.06,
+  "meshNodes": [
+   "hand_cart_mesh"
+  ],
+  "sockets": [
+   "cargo_0",
+   "grip"
+  ]
+ },
+ {
+  "name": "horse_cart",
+  "group": "vehicles",
+  "file": "vehicles/horse_cart.glb",
+  "tris": 744,
+  "bytes": 52776,
+  "size": {
+   "length_z": 5.14,
+   "width_x": 2.0,
+   "height_y": 2.74
+  },
+  "below_origin": 0.06,
+  "meshNodes": [
+   "horse_cart_mesh"
+  ],
+  "sockets": [
+   "seat",
+   "cargo_0"
+  ]
+ },
+ {
+  "name": "rickshaw",
+  "group": "vehicles",
+  "file": "vehicles/rickshaw.glb",
+  "tris": 928,
+  "bytes": 65732,
+  "size": {
+   "length_z": 3.06,
+   "width_x": 1.38,
+   "height_y": 2.38
+  },
+  "below_origin": 0.06,
+  "meshNodes": [
+   "rickshaw_mesh"
+  ],
+  "sockets": [
+   "seat",
+   "cargo_0"
+  ]
+ },
+ {
+  "name": "easy_bike",
+  "group": "vehicles",
+  "file": "vehicles/easy_bike.glb",
+  "tris": 516,
+  "bytes": 37472,
+  "size": {
+   "length_z": 3.33,
+   "width_x": 1.5,
+   "height_y": 2.13
+  },
+  "below_origin": 0.07,
+  "meshNodes": [
+   "easy_bike_mesh"
+  ],
+  "sockets": [
+   "seat",
+   "cargo_0"
+  ]
+ },
+ {
+  "name": "glide_pod",
+  "group": "vehicles",
+  "file": "vehicles/glide_pod.glb",
+  "tris": 108,
+  "bytes": 8912,
+  "size": {
+   "length_z": 3.3,
+   "width_x": 1.7,
+   "height_y": 1.69
+  },
+  "below_origin": -0.13,
+  "meshNodes": [
+   "glide_pod_mesh"
+  ],
+  "sockets": [
+   "seat",
+   "cargo_0"
+  ]
+ },
+ {
+  "name": "bus",
+  "group": "vehicles",
+  "file": "vehicles/bus.glb",
+  "tris": 576,
+  "bytes": 41540,
+  "size": {
+   "length_z": 9.08,
+   "width_x": 2.54,
+   "height_y": 3.51
+  },
+  "below_origin": 0.06,
+  "meshNodes": [
+   "bus_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "truck",
+  "group": "vehicles",
+  "file": "vehicles/truck.glb",
+  "tris": 780,
+  "bytes": 55800,
+  "size": {
+   "length_z": 7.3,
+   "width_x": 2.4,
+   "height_y": 2.81
+  },
+  "below_origin": 0.06,
+  "meshNodes": [
+   "truck_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "trade_junk",
+  "group": "vehicles",
+  "file": "vehicles/trade_junk.glb",
+  "tris": 724,
+  "bytes": 50600,
+  "size": {
+   "length_z": 30.0,
+   "width_x": 9.54,
+   "height_y": 18.2
+  },
+  "below_origin": 1.2,
+  "meshNodes": [
+   "trade_junk_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "hero_m",
+  "group": "people",
+  "file": "people/hero_m.glb",
+  "tris": 582,
+  "bytes": 46060,
+  "size": {
+   "length_z": 0.5,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "hero_f",
+  "group": "people",
+  "file": "people/hero_f.glb",
+  "tris": 734,
+  "bytes": 57788,
+  "size": {
+   "length_z": 0.52,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "munshi",
+  "group": "people",
+  "file": "people/munshi.glb",
+  "tris": 686,
+  "bytes": 53660,
+  "size": {
+   "length_z": 0.65,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "weaver_woman",
+  "group": "people",
+  "file": "people/weaver_woman.glb",
+  "tris": 684,
+  "bytes": 54456,
+  "size": {
+   "length_z": 0.5,
+   "width_x": 0.78,
+   "height_y": 1.91
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "boatman",
+  "group": "people",
+  "file": "people/boatman.glb",
+  "tris": 538,
+  "bytes": 43240,
+  "size": {
+   "length_z": 0.5,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "merchant",
+  "group": "people",
+  "file": "people/merchant.glb",
+  "tris": 664,
+  "bytes": 53412,
+  "size": {
+   "length_z": 0.5,
+   "width_x": 0.78,
+   "height_y": 1.95
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "porter",
+  "group": "people",
+  "file": "people/porter.glb",
+  "tris": 660,
+  "bytes": 52412,
+  "size": {
+   "length_z": 0.71,
+   "width_x": 0.78,
+   "height_y": 2.32
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "farmer",
+  "group": "people",
+  "file": "people/farmer.glb",
+  "tris": 558,
+  "bytes": 44248,
+  "size": {
+   "length_z": 0.82,
+   "width_x": 0.82,
+   "height_y": 2.0
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "surveyor",
+  "group": "people",
+  "file": "people/surveyor.glb",
+  "tris": 642,
+  "bytes": 50528,
+  "size": {
+   "length_z": 0.6,
+   "width_x": 0.78,
+   "height_y": 1.92
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "cloth_agent",
+  "group": "people",
+  "file": "people/cloth_agent.glb",
+  "tris": 590,
+  "bytes": 46976,
+  "size": {
+   "length_z": 0.5,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "student",
+  "group": "people",
+  "file": "people/student.glb",
+  "tris": 504,
+  "bytes": 40848,
+  "size": {
+   "length_z": 0.43,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "shop_woman",
+  "group": "people",
+  "file": "people/shop_woman.glb",
+  "tris": 538,
+  "bytes": 43260,
+  "size": {
+   "length_z": 0.5,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "engineer",
+  "group": "people",
+  "file": "people/engineer.glb",
+  "tris": 594,
+  "bytes": 47348,
+  "size": {
+   "length_z": 0.6,
+   "width_x": 0.78,
+   "height_y": 1.92
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "future_man",
+  "group": "people",
+  "file": "people/future_man.glb",
+  "tris": 520,
+  "bytes": 42004,
+  "size": {
+   "length_z": 0.43,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "future_woman",
+  "group": "people",
+  "file": "people/future_woman.glb",
+  "tris": 538,
+  "bytes": 43276,
+  "size": {
+   "length_z": 0.5,
+   "width_x": 0.78,
+   "height_y": 1.87
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "sockets": [
+   "hand_r",
+   "back"
+  ]
+ },
+ {
+  "name": "dingi",
+  "group": "boats",
+  "file": "boats/dingi.glb",
+  "tris": 608,
+  "bytes": 44500,
+  "size": {
+   "length_z": 6.8,
+   "width_x": 1.78,
+   "height_y": 2.27
+  },
+  "below_origin": 1.1,
+  "meshNodes": [
+   "hull",
+   "oar"
+  ],
+  "sockets": [
+   "seat",
+   "cargo_0",
+   "cargo_1",
+   "wake_l",
+   "wake_r",
+   "lamp"
+  ]
+ },
+ {
+  "name": "sampan",
+  "group": "boats",
+  "file": "boats/sampan.glb",
+  "tris": 1156,
+  "bytes": 85028,
+  "size": {
+   "length_z": 9.97,
+   "width_x": 2.18,
+   "height_y": 3.11
+  },
+  "below_origin": 0.75,
+  "meshNodes": [
+   "hull",
+   "engine",
+   "shaft",
+   "prop",
+   "scull_l",
+   "scull_r"
+  ],
+  "sockets": [
+   "smoke",
+   "seat",
+   "cargo_0",
+   "cargo_1",
+   "wake_l",
+   "wake_r",
+   "lamp"
+  ]
+ },
+ {
+  "name": "hyacinth_mat",
+  "group": "hazards",
+  "file": "hazards/hyacinth_mat.glb",
+  "tris": 708,
+  "bytes": 54636,
+  "size": {
+   "length_z": 4.71,
+   "width_x": 5.56,
+   "height_y": 0.69
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "hyacinth_mat_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "pickup_food",
+  "group": "pickups",
+  "file": "pickups/pickup_food.glb",
+  "tris": 246,
+  "bytes": 16164,
+  "size": {
+   "length_z": 0.54,
+   "width_x": 0.62,
+   "height_y": 0.85
+  },
+  "below_origin": -0.02,
+  "meshNodes": [
+   "pickup_food_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "pickup_water",
+  "group": "pickups",
+  "file": "pickups/pickup_water.glb",
+  "tris": 116,
+  "bytes": 8964,
+  "size": {
+   "length_z": 0.64,
+   "width_x": 0.68,
+   "height_y": 0.66
+  },
+  "below_origin": 0,
+  "meshNodes": [
+   "pickup_water_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "cargo_crate",
+  "group": "pickups",
+  "file": "pickups/cargo_crate.glb",
+  "tris": 36,
+  "bytes": 3756,
+  "size": {
+   "length_z": 0.62,
+   "width_x": 0.82,
+   "height_y": 0.62
+  },
+  "below_origin": -0.05,
+  "meshNodes": [
+   "cargo_crate_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "cargo_jute",
+  "group": "pickups",
+  "file": "pickups/cargo_jute.glb",
+  "tris": 108,
+  "bytes": 8796,
+  "size": {
+   "length_z": 1.3,
+   "width_x": 1.94,
+   "height_y": 1.06
+  },
+  "below_origin": -0.03,
+  "meshNodes": [
+   "cargo_jute_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "coconut_palm",
+  "group": "shore",
+  "file": "shore/coconut_palm.glb",
+  "tris": 426,
+  "bytes": 32032,
+  "size": {
+   "length_z": 5.96,
+   "width_x": 6.31,
+   "height_y": 8.08
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "coconut_palm_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "banana_clump",
+  "group": "shore",
+  "file": "shore/banana_clump.glb",
+  "tris": 468,
+  "bytes": 33996,
+  "size": {
+   "length_z": 3.81,
+   "width_x": 4.36,
+   "height_y": 2.97
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "banana_clump_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "mango_tree",
+  "group": "shore",
+  "file": "shore/mango_tree.glb",
+  "tris": 358,
+  "bytes": 28968,
+  "size": {
+   "length_z": 5.36,
+   "width_x": 4.87,
+   "height_y": 5.24
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "mango_tree_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "kash_reeds",
+  "group": "shore",
+  "file": "shore/kash_reeds.glb",
+  "tris": 34,
+  "bytes": 4684,
+  "size": {
+   "length_z": 2.47,
+   "width_x": 2.54,
+   "height_y": 1.7
+  },
+  "below_origin": 0,
+  "meshNodes": [
+   "kash_reeds_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "paddy_plot",
+  "group": "shore",
+  "file": "shore/paddy_plot.glb",
+  "tris": 348,
+  "bytes": 34772,
+  "size": {
+   "length_z": 8.24,
+   "width_x": 8.24,
+   "height_y": 0.75
+  },
+  "below_origin": 0.05,
+  "meshNodes": [
+   "paddy_plot_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "ghat_steps",
+  "group": "shore",
+  "file": "shore/ghat_steps.glb",
+  "tris": 172,
+  "bytes": 13052,
+  "size": {
+   "length_z": 9.94,
+   "width_x": 9.3,
+   "height_y": 3.07
+  },
+  "below_origin": 0.88,
+  "meshNodes": [
+   "ghat_steps_mesh"
+  ],
+  "sockets": [
+   "mooring"
+  ]
+ },
+ {
+  "name": "speedboat",
+  "group": "boats",
+  "file": "boats/speedboat.glb",
+  "tris": 746,
+  "bytes": 54872,
+  "size": {
+   "length_z": 7.63,
+   "width_x": 2.38,
+   "height_y": 2.71
+  },
+  "below_origin": 0.53,
+  "meshNodes": [
+   "hull",
+   "outboard",
+   "prop"
+  ],
+  "sockets": [
+   "seat",
+   "cargo_0",
+   "wake_l",
+   "wake_r",
+   "lamp"
+  ]
+ },
+ {
+  "name": "paddle_steamer",
+  "group": "boats",
+  "file": "boats/paddle_steamer.glb",
+  "tris": 1986,
+  "bytes": 137772,
+  "size": {
+   "length_z": 32.0,
+   "width_x": 10.3,
+   "height_y": 12.2
+  },
+  "below_origin": 1.95,
+  "meshNodes": [
+   "hull",
+   "paddle_l",
+   "paddle_r"
+  ],
+  "sockets": [
+   "seat",
+   "name_l",
+   "name_r",
+   "searchlight",
+   "wake_l",
+   "wake_r",
+   "lamp",
+   "smoke"
+  ]
+ },
+ {
+  "name": "date_palm",
+  "group": "shore",
+  "file": "shore/date_palm.glb",
+  "tris": 426,
+  "bytes": 32020,
+  "size": {
+   "length_z": 5.95,
+   "width_x": 5.89,
+   "height_y": 6.22
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "date_palm_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "rain_tree",
+  "group": "shore",
+  "file": "shore/rain_tree.glb",
+  "tris": 358,
+  "bytes": 28964,
+  "size": {
+   "length_z": 5.34,
+   "width_x": 4.71,
+   "height_y": 5.44
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "rain_tree_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "house_tin",
+  "group": "shore",
+  "file": "shore/house_tin.glb",
+  "tris": 134,
+  "bytes": 10388,
+  "size": {
+   "length_z": 4.3,
+   "width_x": 5.8,
+   "height_y": 3.75
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "house_tin_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "house_thatch",
+  "group": "shore",
+  "file": "shore/house_thatch.glb",
+  "tris": 134,
+  "bytes": 10400,
+  "size": {
+   "length_z": 4.3,
+   "width_x": 5.8,
+   "height_y": 3.75
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "house_thatch_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "town_block_a",
+  "group": "shore",
+  "file": "shore/town_block_a.glb",
+  "tris": 448,
+  "bytes": 32336,
+  "size": {
+   "length_z": 6.65,
+   "width_x": 6.7,
+   "height_y": 9.3
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "town_block_a_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "town_block_b",
+  "group": "shore",
+  "file": "shore/town_block_b.glb",
+  "tris": 688,
+  "bytes": 49128,
+  "size": {
+   "length_z": 6.65,
+   "width_x": 6.7,
+   "height_y": 14.5
+  },
+  "below_origin": -0.0,
+  "meshNodes": [
+   "town_block_b_mesh"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "mender",
+  "group": "people",
+  "file": "people/mender.glb",
+  "tris": 854,
+  "bytes": 63316,
+  "size": {
+   "length_z": 0.66,
+   "width_x": 1.14,
+   "height_y": 2.15
+  },
+  "below_origin": -0.02,
+  "meshNodes": [
+   "body",
+   "head",
+   "arm_l",
+   "arm_r"
+  ],
+  "sockets": []
+ },
+ {
+  "name": "brick_road",
+  "group": "town",
+  "file": "town/brick_road.glb",
+  "tris": 912,
+  "bytes": 65060,
+  "size": {
+   "length_z": 15.0,
+   "width_x": 6.48,
+   "height_y": 0.19
+  },
+  "below_origin": 0.01,
+  "meshNodes": [
+   "brick_road_mesh"
+  ],
+  "sockets": []
+ }
+]

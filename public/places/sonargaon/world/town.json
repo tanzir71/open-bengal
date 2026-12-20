@@ -1,0 +1,23 @@
+{
+ "cell": 2.0,
+ "realMetresPerGameMetre": 2,
+ "w": 1214,
+ "h": 950,
+ "x0": -922,
+ "z0": -480,
+ "origin": {
+  "lon": 90.60425,
+  "lat": 23.65585
+ },
+ "layers": [
+  "water",
+  "kind",
+  "road",
+  "cls",
+  "dens"
+ ],
+ "bytes": 5766500,
+ "file": "town.dat",
+ "note": "gzip. Read with DecompressionStream, then split into five layers of w x h bytes",
+ "credit": "Map data from OpenStreetMap contributors, ODbL"
+}

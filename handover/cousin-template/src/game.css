@@ -1,0 +1,8 @@
+/* Only what the kit in pixel.css does not have */
+body { margin: 0; overflow: hidden; background: #0e2a2e }
+canvas { position: fixed; inset: 0; display: block }
+#ui { position: fixed; inset: 0; pointer-events: none }
+#ui button { pointer-events: auto }
+.home { position: absolute; left: 48px; top: 96px; display: grid; gap: 12px; justify-items: start }
+.hud { position: absolute; left: 24px; top: 20px }
+.mark { position: fixed }

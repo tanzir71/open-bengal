@@ -1,0 +1,44 @@
+[
+ {
+  "id": "panam",
+  "name": "Panam",
+  "native": "পানাম",
+  "x": -3,
+  "z": -3
+ },
+ {
+  "id": "goaldi",
+  "name": "Goaldi",
+  "native": "গোয়ালদী",
+  "x": -523,
+  "z": -8
+ },
+ {
+  "id": "lake",
+  "name": "Ichapara",
+  "native": "ইছাপাড়া",
+  "x": -242,
+  "z": 368
+ },
+ {
+  "id": "mogra",
+  "name": "Mograpara",
+  "native": "মোগরাপাড়া",
+  "x": -410,
+  "z": 1033
+ },
+ {
+  "id": "ghat",
+  "name": "Baidyer Bazar",
+  "native": "বৈদ্যের বাজার",
+  "x": 1139,
+  "z": 158
+ },
+ {
+  "id": "krishna",
+  "name": "Krishnapura",
+  "native": "কৃষ্ণপুরা",
+  "x": 385,
+  "z": 501
+ }
+]

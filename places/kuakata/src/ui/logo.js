@@ -1,0 +1,6 @@
+// Made by scripts/logo.mjs. One unit per pixel.
+export const LOGO = {
+  w: 51,
+  h: 10,
+  d: 'M0 0h2v1h-2zM4 0h2v1h-2zM23 0h2v1h-2zM40 0h1v1h-1zM0 1h2v1h-2zM4 1h2v1h-2zM23 1h2v1h-2zM39 1h2v1h-2zM0 2h2v1h-2zM4 2h2v1h-2zM7 2h2v1h-2zM12 2h2v1h-2zM16 2h5v1h-5zM23 2h2v1h-2zM27 2h2v1h-2zM31 2h5v1h-5zM39 2h2v1h-2zM45 2h5v1h-5zM0 3h2v1h-2zM3 3h2v1h-2zM7 3h2v1h-2zM12 3h2v1h-2zM15 3h7v1h-7zM23 3h2v1h-2zM27 3h2v1h-2zM30 3h7v1h-7zM38 3h5v1h-5zM44 3h7v1h-7zM0 4h4v1h-4zM7 4h2v1h-2zM12 4h2v1h-2zM20 4h2v1h-2zM23 4h2v1h-2zM26 4h2v1h-2zM35 4h2v1h-2zM38 4h5v1h-5zM49 4h2v1h-2zM0 5h5v1h-5zM7 5h2v1h-2zM12 5h2v1h-2zM16 5h6v1h-6zM23 5h4v1h-4zM31 5h6v1h-6zM39 5h2v1h-2zM45 5h6v1h-6zM0 6h2v1h-2zM3 6h3v1h-3zM7 6h2v1h-2zM12 6h2v1h-2zM15 6h7v1h-7zM23 6h2v1h-2zM26 6h2v1h-2zM30 6h7v1h-7zM39 6h2v1h-2zM44 6h7v1h-7zM0 7h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM12 7h2v1h-2zM15 7h2v1h-2zM20 7h2v1h-2zM23 7h2v1h-2zM27 7h2v1h-2zM30 7h2v1h-2zM35 7h2v1h-2zM39 7h2v1h-2zM44 7h2v1h-2zM49 7h2v1h-2zM0 8h2v1h-2zM4 8h2v1h-2zM7 8h7v1h-7zM15 8h7v1h-7zM23 8h2v1h-2zM27 8h2v1h-2zM30 8h7v1h-7zM39 8h4v1h-4zM44 8h7v1h-7zM0 9h2v1h-2zM4 9h2v1h-2zM8 9h3v1h-3zM12 9h2v1h-2zM16 9h3v1h-3zM20 9h2v1h-2zM23 9h2v1h-2zM27 9h2v1h-2zM31 9h3v1h-3zM35 9h2v1h-2zM40 9h3v1h-3zM45 9h3v1h-3zM49 9h2v1h-2z',
+}

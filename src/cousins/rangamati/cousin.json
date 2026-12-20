@@ -1,0 +1,26 @@
+{
+  "id": "rangamati",
+  "order": 5,
+  "job": "CNG driver",
+  "place": "Rangamati",
+  "bn": "রাঙ্গামাটি",
+  "goal": "Carry people over hills and lake. The hire is due at dawn",
+  "keys": [["E", "Take a job, change vehicle"], ["M", "Chart"], ["Shift", "Cruise"]],
+  "icon": "road",
+  "pin": [92.19, 22.66],
+  "stops": ["rangamati", "ghagra"],
+  "first": ["new", "start"],
+  "pause": "continue",
+  "source": {
+    "folder": "../rangamati",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\rangamati",
+    "repo": "https://github.com/tanzir71/rangamati",
+    "commit": "135ff23c743772020911fad4e761071b870f21ca",
+    "live": "https://tanzir71.github.io/rangamati/"
+  },
+  "saveKey": "rangamati",
+  "person": {
+    "m": "driver",
+    "f": "driver_woman"
+  }
+}

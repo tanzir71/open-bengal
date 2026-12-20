@@ -1,0 +1,800 @@
+body {
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+#ui,
+body > canvas,
+#screen,
+#hud {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+[hidden] {
+  display: none !important;
+}
+#screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #0e2a2e55;
+  padding: 12px 12px 40px;
+}
+#screen:empty {
+  display: none;
+}
+.mark {
+  z-index: 30;
+}
+.box {
+  padding: 8px 12px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  touch-action: pan-y;
+}
+.box.p-paper {
+  padding-bottom: 12px;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.btn {
+  justify-content: center;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  font: inherit;
+}
+button:active {
+  transform: translateY(2px);
+}
+button:hover,
+button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+#place,
+#helm,
+#score {
+  padding: 4px 8px;
+}
+#place {
+  left: 24px;
+  top: 20px;
+  max-width: 34%;
+}
+#score {
+  right: 24px;
+  top: 20px;
+}
+#calls {
+  right: 24px;
+  top: 80px;
+}
+#helm {
+  left: 24px;
+  bottom: 20px;
+}
+.seats i {
+  height: 14px;
+  width: 7px;
+}
+#mini {
+  right: 24px;
+  bottom: 40px;
+  padding: 2px;
+}
+#mini canvas {
+  width: 128px;
+  height: 128px;
+  display: block;
+  image-rendering: pixelated;
+}
+#nav,
+#radio,
+#action,
+#help,
+#alerts {
+  transform: translate(-50%, -50%);
+  left: 50%;
+  width: max-content;
+  max-width: 94%;
+}
+#radio {
+  top: 10%;
+  pointer-events: none;
+}
+#action {
+  top: 82%;
+}
+#alerts {
+  top: 70%;
+}
+#help {
+  bottom: 0;
+  padding: 2px 8px;
+}
+#stick,
+#touch {
+  display: none;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  #stick {
+    display: grid;
+    place-items: center;
+    left: 16px;
+    bottom: 14px;
+    width: 110px;
+    height: 110px;
+    opacity: 0.78;
+  }
+  #stick span {
+    display: block;
+    width: 44px;
+    height: 44px;
+  }
+  #touch {
+    display: flex;
+    right: 16px;
+    bottom: 44px;
+  }
+  #help {
+    display: none;
+  }
+  #place {
+    left: 12px;
+    top: 8px;
+  }
+  #place .bn {
+    display: none;
+  }
+  #score {
+    top: 8px;
+    right: 12px;
+  }
+  #calls {
+    top: 64px;
+    right: 12px;
+  }
+  #helm {
+    bottom: 8px;
+    left: 140px;
+    gap: 0;
+  }
+  #mini {
+    bottom: 44px;
+    right: 118px;
+  }
+  #mini canvas {
+    width: 64px;
+    height: 64px;
+  }
+  #radio {
+    top: 32%;
+    max-width: 55%;
+  }
+  #action {
+    top: 69%;
+  }
+}
+.sr {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#screen.title-screen {
+  align-items: flex-start;
+  padding-left: 5%;
+  background: url(/places/sky/title.jpg) center center/cover;
+}
+.title-screen:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0e2a2e70;
+}
+.title {
+  position: relative;
+  max-width: 94%;
+  max-height: 98%;
+  overflow: auto;
+  touch-action: pan-y;
+}
+.title h1 svg {
+  width: min(500px, 85vw);
+  display: block;
+}
+.options {
+  width: min(300px, 80vw);
+  margin-top: 24px;
+}
+.credit {
+  position: absolute;
+  bottom: 14px;
+  left: 5%;
+  max-width: 72%;
+  text-shadow: 2px 2px var(--ink);
+}
+#screen > .box {
+  max-width: min(500px, 96vw);
+}
+#screen a {
+  color: var(--mint);
+}
+.spacer {
+  flex: 1;
+}
+.board {
+  min-width: 330px;
+  padding: 2px 6px;
+}
+.call {
+  border: 0;
+  width: 100%;
+  padding: 1px 0;
+}
+.call i {
+  width: 4px;
+  height: 20px;
+  background: var(--tone);
+}
+.time {
+  color: var(--tone);
+  min-width: 48px;
+  text-align: right;
+}
+#action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#radio {
+  max-width: 34%;
+}
+#help {
+  font-family: 'Jersey 10';
+}
+#nav button {
+  max-width: 45vw;
+}
+@media (max-height: 600px) {
+  .title {
+    gap: 6px;
+  }
+  .title h1 svg {
+    width: 280px;
+  }
+  .options {
+    margin-top: 2px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 360px;
+  }
+  .credit {
+    bottom: 4px;
+  }
+  #score {
+    top: 6px;
+    padding: 0 4px;
+  }
+  #score .t-head {
+    font: 27px/24px 'Jersey 15';
+  }
+  .board {
+    min-width: 255px;
+    padding: 0;
+  }
+  .call {
+    gap: 4px;
+  }
+  .call .t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  #radio {
+    top: 28%;
+    left: 32%;
+  }
+  #action {
+    top: 70%;
+  }
+}
+#screen.map,
+#screen.morning {
+  flex-direction: row;
+  background: #0e2a2eaa;
+}
+.mapbox {
+  overflow: hidden;
+}
+.mapface {
+  position: relative;
+}
+.mapface img {
+  max-width: 55vw;
+  max-height: 86vh;
+  min-width: 32vw;
+}
+.pin {
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  min-width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+}
+#action:has(.p-paper.box) {
+  top: 50%;
+  left: 32%;
+  max-height: 88%;
+  align-items: stretch;
+}
+#action .box {
+  max-height: 86vh;
+}
+#screen.map .box,
+#screen.morning .box {
+  max-width: 41vw;
+}
+#screen.map .btn,
+#screen.morning .btn {
+  flex: none;
+}
+@media (max-width: 900px) {
+  .mapface img {
+    max-width: 46vw;
+  }
+  #screen.map .box,
+  #screen.morning .box {
+    max-width: 48vw;
+  }
+  .map .btn,
+  .morning .btn {
+    white-space: normal;
+  }
+}
+#hazard {
+  top: 22%;
+  left: 18px;
+  color: var(--red);
+  pointer-events: none;
+}
+#hazard .box {
+  flex-direction: row;
+  padding: 0 6px;
+}
+#gun {
+  bottom: 160px;
+  right: 24px;
+}
+#screen .btn {
+  flex-shrink: 0;
+}
+#action .btn {
+  flex-shrink: 0;
+}
+label {
+  display: grid;
+  gap: 4px;
+}
+input,
+select,
+textarea {
+  font:
+    27px/24px 'Jersey 15',
+    'Anek Bangla';
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--shade);
+  padding: 4px;
+  min-width: 0;
+  user-select: text;
+}
+.cards .btn {
+  height: auto;
+  min-height: 42px;
+  white-space: normal;
+}
+.cards .px {
+  image-rendering: pixelated;
+}
+.settingsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.settingsGrid .btn {
+  height: auto;
+  min-height: 40px;
+  white-space: normal;
+}
+#ui {
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+#rotate {
+  display: none;
+}
+body.safe .call.soon i:first-child {
+  height: 10px;
+}
+body.safe .call.late i:first-child {
+  background: transparent;
+  border-left: 4px dashed var(--red);
+}
+body.clear,
+body.clear .btn,
+body.clear .t-body,
+body.clear .t-title,
+body.clear .t-head {
+  font:
+    700 16px/1.25 'Anek Bangla',
+    sans-serif;
+  letter-spacing: 0;
+}
+body.reduce * {
+  animation: none !important;
+}
+.btn {
+  touch-action: manipulation;
+}
+@media (min-width: 2201px) {
+  #ui {
+    zoom: 1.5;
+  }
+}
+@media (min-width: 3200px) {
+  #ui {
+    zoom: 2;
+  }
+}
+@media (max-width: 1000px), (pointer: coarse) {
+  #action {
+    top: auto;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 2px;
+    max-width: 55vw;
+    justify-content: center;
+  }
+  #action:has(.p-paper.box) {
+    top: 48%;
+    bottom: auto;
+    left: 32%;
+    transform: translate(-50%, -50%);
+  }
+  #helm {
+    left: 12px;
+    bottom: auto;
+    top: 70px;
+    max-width: 245px;
+  }
+  #hazard {
+    top: 44%;
+    left: 12px;
+  }
+  #nav {
+    max-width: 40%;
+    z-index: 1;
+  }
+  #nav button,
+  #action button {
+    white-space: normal;
+    height: auto;
+    min-height: 38px;
+  }
+  #calls,
+  #action,
+  #touch,
+  #gun {
+    z-index: 2;
+  }
+  #gun {
+    bottom: 88px;
+    right: 12px;
+  }
+  #touch {
+    right: 12px;
+    bottom: 36px;
+  }
+  #mini {
+    right: 130px;
+    bottom: 36px;
+  }
+  #radio {
+    top: 11%;
+    left: 48%;
+    max-width: 38vw;
+  }
+  #alerts {
+    top: 65%;
+    max-width: 50vw;
+  }
+  #alerts .box {
+    max-height: 38vh;
+  }
+  #place {
+    max-width: 30%;
+  }
+  .mark {
+    right: 14px;
+    bottom: 6px;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  #rotate {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    background: var(--ink);
+  }
+}
+@media (max-height: 520px) {
+  #screen {
+    padding: 6px 10px 30px;
+  }
+  #screen > .box {
+    gap: 4px;
+  }
+  .title > .must svg {
+    max-height: 36px;
+    width: auto;
+  }
+  #place {
+    top: 4px;
+  }
+  #score {
+    top: 4px;
+  }
+  #calls {
+    top: 58px;
+  }
+  #calls .btn {
+    padding: 0;
+    height: 30px;
+    min-width: 32px;
+  }
+  #helm {
+    top: 62px;
+    gap: 0;
+    padding: 0;
+  }
+  #helm .row {
+    height: 20px;
+  }
+  #hazard {
+    top: 138px;
+  }
+  #nav .btn,
+  #action .btn,
+  #mini,
+  .settingsGrid .btn {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  #action {
+    bottom: 12px;
+    max-width: 48vw;
+  }
+  #mini {
+    bottom: 36px;
+    right: 114px;
+  }
+  #stick {
+    bottom: 16px;
+  }
+  .board .row {
+    gap: 4px;
+  }
+  .board .mut .ic {
+    display: none;
+  }
+  #radio {
+    left: 44%;
+    max-width: 30vw;
+    top: 12%;
+  }
+  #radio .box {
+    padding: 0;
+  }
+  #help {
+    display: none;
+  }
+  .title-screen .options {
+    grid-template-columns: 1fr 1fr 1fr;
+    width: min(90vw, 486px);
+  }
+}
+@media (max-width: 1000px), (pointer: coarse) {
+  #nav {
+    top: auto !important;
+    left: 45% !important;
+    bottom: 18%;
+    transform: translateX(-50%);
+    max-width: 45vw;
+  }
+  #nav button {
+    white-space: nowrap;
+  }
+  #action:has(.box.p-paper) ~ #nav,
+  #hud:has(#action .box.p-paper) #nav {
+    display: none;
+  }
+  #radio {
+    left: 46%;
+  }
+  #hazard {
+    top: 148px;
+  }
+  #helm {
+    top: 62px;
+  }
+  #calls .call .mut {
+    margin-left: 3px;
+  }
+}
+@media (max-width: 775px) and (orientation: landscape) {
+  #radio {
+    left: 44%;
+    top: 48%;
+    max-width: 30vw;
+  }
+  #mini {
+    right: 104px;
+  }
+  #helm {
+    max-width: 210px;
+  }
+  #calls .call .ic {
+    display: none;
+  }
+  #calls .board {
+    min-width: 210px;
+  }
+}
+#gun {
+  bottom: 200px;
+}
+#calls .board > .row.sp > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#calls .board > .row.sp {
+  min-height: 24px;
+}
+#nav .ic {
+  shape-rendering: auto;
+}
+#hud:has(#action .box.p-paper) :is(#stick, #touch, #help, #radio, #hazard, #alerts, #gun) {
+  display: none;
+}
+@media (max-width: 1000px), (pointer: coarse) {
+  #gun {
+    bottom: 130px;
+  }
+  #hud:has(#action .box.p-paper) :is(#place, #helm) {
+    display: none;
+  }
+  #action:has(.p-paper.box) {
+    left: 23%;
+    top: 49%;
+    max-width: 45vw;
+  }
+  #action .box.p-paper {
+    padding: 4px 8px 8px;
+  }
+  #action .box.p-paper .bar {
+    max-width: 100%;
+  }
+  #screen.morning .box {
+    padding: 2px 6px;
+  }
+  #screen.morning .btn {
+    height: 34px;
+  }
+}
+#calls {
+  z-index: 3;
+  max-height: calc(100% - 120px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+#calls .board {
+  flex: none;
+}
+#hazard {
+  max-width: min(260px, 32%);
+}
+#hazard .box {
+  align-items: center;
+}
+#nestbar {
+  height: 8px;
+  width: 48px;
+  background: var(--ink);
+  padding: 2px;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+#nestbar span {
+  display: block;
+  height: 4px;
+  background: var(--mustard);
+  transform-origin: left;
+}
+@media (max-height: 520px) {
+  #calls {
+    max-height: calc(100% - 150px);
+  }
+  #calls:has(.row.g4:nth-child(7)) .call {
+    height: 24px;
+  }
+  #calls:has(.row.g4:nth-child(7)) .btn {
+    height: 24px;
+  }
+}
+/* Confine flight controls to the HUD layer while a menu is open. */
+#hud {
+  isolation: isolate;
+}
+#screen {
+  z-index: 10;
+}
+#ui:has(#screen:not(:empty)) #hud {
+  visibility: hidden;
+  pointer-events: none;
+}
+#ui:has(#screen.pause) #hud #calls {
+  visibility: visible;
+}
+#screen.pause .box {
+  max-width: min(460px, 74vw);
+}
+#screen.morning .box,
+#screen.map .box {
+  touch-action: pan-y;
+}
+.title .options > span {
+  grid-column: 1/-1;
+}
+#screen.map .btn,
+#screen.morning .btn {
+  white-space: normal;
+  height: auto;
+  min-height: 38px;
+}
+#helm .seats > span {
+  white-space: nowrap;
+}
+.seats i {
+  min-width: 2px;
+}
+#hud:has(#calls .call) #nav {
+  z-index: 1;
+}
+#action {
+  z-index: 2;
+}
+@media (max-height: 520px) {
+  #screen.morning .box .btn {
+    min-height: 34px;
+  }
+  #calls:has(.row.g4:nth-child(6)) .btn {
+    height: 28px;
+  }
+  #calls:has(.row.g4:nth-child(6)) .call {
+    height: 26px;
+  }
+}

@@ -1,0 +1,51 @@
+// What the player is told about where they are and what to do. Pure. Three moments, one voice:
+//   arriving   a lower third, every time the goal changes
+//   reminding  one quiet line, only if they look lost (lost.ts decides)
+//   paused     the same goal, for as long as the pause card is up
+// The words for a trade come from its cousin.json and adapter.ts, so a new game brings its own.
+import { role, type RoleId } from './roles'
+import type { Run } from './seam'
+
+export interface Note {
+  kind: 'arrive' | 'remind' | 'pause'
+  /** An icon from icons.ts */
+  icon?: string
+  bn?: string
+  place?: string
+  job?: string
+  goal: string
+  keys: string[][]
+  /** Seconds on screen. 0 stays until it is taken away */
+  stayS: number
+}
+export const NOTE = { firstS: 9, againS: 5, remindS: 6 }
+
+/** visits: how many times they have been here before */
+export function arriving(id: RoleId, run: Run | null, visits: number): Note {
+  const c = role(id),
+    about = { kind: 'arrive' as const, icon: c.icon, bn: c.bn, place: c.place, job: c.job }
+  if (!visits || !run) return { ...about, goal: c.goal, keys: c.keys, stayS: NOTE.firstS }
+  // Somebody who has been here needs to know where they were, not how it works
+  const now = c.now(run)
+  return { ...about, job: c.when(run), goal: now.text, keys: named(id, now.key), stayS: NOTE.againS }
+}
+/** nth: 1 says what, 2 and later also says which key */
+export function reminding(id: RoleId, run: Run, nth: number): Note {
+  const now = role(id).now(run)
+  return { kind: 'remind', goal: now.text, keys: nth > 1 ? named(id, now.key) : [], stayS: NOTE.remindS }
+}
+export function paused(id: RoleId, run: Run | null): Note {
+  const c = role(id)
+  return { kind: 'pause', icon: c.icon, bn: c.bn, place: c.place, job: c.job, goal: run ? c.now(run).text : c.goal, keys: c.keys, stayS: 0 }
+}
+const named = (id: RoleId, key?: string) => (key ? [role(id).keys.find(([k]) => k === key) ?? [key, '']] : [])
+
+/** The road has no cousin.json, so its words are here. Milestones 2 to 5 add to this list */
+export const ROAD: Record<string, Pick<Note, 'icon' | 'job' | 'goal' | 'keys'>> = {
+  coach: { icon: 'bus', job: 'Window seat', goal: 'Sleep to your stop, or see who sits down beside you', keys: [['Z', 'Sleep'], ['E', 'Get down'], ['K', 'Map and trades']] },
+  stop: { icon: 'pin', job: 'On foot', goal: 'Find a ride, find work, or walk into a trade', keys: [['E', 'Board, talk, enter'], ['J', 'Work'], ['K', 'Map and trades']] },
+  helper: { icon: 'truck', job: 'Truck helper', goal: 'Call the gaps and keep the load tied', keys: [['A', 'Hold him'], ['D', 'Wave him past'], ['R', 'Ropes']] },
+  driver: { icon: 'truck', job: 'Truck driver', goal: 'Bring the load in whole. Your helper calls the gaps', keys: [['W A S D', 'Drive'], ['Space', 'Brake'], ['H', 'Horn']] },
+  ferry: { icon: 'ship', job: 'On the ferry', goal: 'Stretch your legs. The bus leaves when the ramp drops', keys: [['W A S D', 'Walk'], ['E', 'Eat, talk'], ['C', 'Look round']] },
+  border: { icon: 'passport', job: 'On foot', goal: 'Show the passport, change money, walk across', keys: [['E', 'Change money'], ['Enter', 'Cross'], ['K', 'Map and trades']] },
+}

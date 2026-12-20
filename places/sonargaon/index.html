@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex" />
+    <script>window.OB_PLACE = "sonargaon"</script>
+    <script src="../bridge.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tana Poren | A Time Travel Game in Sonargaon, Bangladesh</title>
+    <meta name="theme-color" content="#1B2342" />
+    <meta name="author" content="Tanzir Rahman" />
+  </head>
+  <body class="t-body">
+    <canvas id="world" aria-label="Sonargaon"></canvas>
+    <main>
+      <div id="hud"></div>
+      <div id="controls">
+        <div id="stick" class="p-slot"><div class="p-ink"></div></div>
+        <div class="buttons">
+          <button id="work" class="btn p-ink" data-act="j">Work</button
+          ><button class="btn p-ink" data-act=" ">Cart</button
+          ><button class="btn p-ink" data-hold="wind">Wind</button
+          ><button data-hold="run" class="btn p-ink">Run</button
+          ><button class="btn p-mustard" data-hold="do">Loom</button>
+        </div>
+      </div>
+      <section id="menu">
+        <h1 class="t-head">Tana Poren</h1>
+        <p>Opening the loom house on Panam Lane…</p>
+      </section>
+      <div id="notice" role="status"></div>
+      <a class="mark" href="https://tanziro.com" target="_blank" rel="noopener">tanziro.com</a>
+    </main>
+    <noscript
+      >Play Tana Poren, a time travel game set in Sonargaon, Bangladesh. Enable JavaScript and WebGL 2 to
+      play. <a href="https://github.com/tanzir71/sonargaon/">Read the game guide.</a></noscript
+    >
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

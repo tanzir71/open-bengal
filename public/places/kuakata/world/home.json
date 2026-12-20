@@ -1,0 +1,14 @@
+{
+ "x0": -3840,
+ "z0": -3520,
+ "cell": 8,
+ "w": 1280,
+ "h": 832,
+ "unit": 8,
+ "scale": "1 game metre = 10 real metres",
+ "origin": {
+  "lat": 21.8211,
+  "lon": 90.1197
+ },
+ "source": "geoBoundaries gbOpen BGD ADM4, Bangladesh Bureau of Statistics and OCHA ROAP, CC BY 3.0 IGO"
+}

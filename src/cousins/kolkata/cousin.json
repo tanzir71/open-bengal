@@ -1,0 +1,26 @@
+{
+  "id": "kolkata",
+  "order": 7,
+  "job": "Food vendor",
+  "place": "Kolkata",
+  "bn": "কলকাতা",
+  "goal": "Buy stock, open the cart, cook to order",
+  "keys": [["E", "Open or pack up"], ["1 2 3", "Start a dish"], ["Space", "Press what is ready"]],
+  "icon": "food",
+  "pin": [88.36, 22.58],
+  "stops": ["kolkata"],
+  "first": ["new", "begin"],
+  "pause": "continue",
+  "source": {
+    "folder": "../kolkata",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\kolkata",
+    "repo": "https://github.com/tanzir71/garam-tawa",
+    "commit": "60f3f87ec603d9efe5a3cc77feaa4e44fa0cd927",
+    "live": "https://tanzir71.github.io/garam-tawa/"
+  },
+  "saveKey": "garam-tawa",
+  "person": {
+    "m": "vendor",
+    "f": "vendor_woman"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "sonargaon",
+  "order": 6,
+  "job": "Weaver",
+  "place": "Sonargaon",
+  "bn": "সোনারগাঁও",
+  "goal": "Throw the loom to another year. Bring its land home",
+  "keys": [["E", "Do the near thing"], ["M", "Chart"], ["Q", "Hold: wind in thread"]],
+  "icon": "hourglass",
+  "pin": [91.02, 23.44],
+  "stops": ["mograpara"],
+  "first": ["new", "start"],
+  "pause": "play",
+  "source": {
+    "folder": "../sonargaon",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\sonargaon",
+    "repo": "https://github.com/tanzir71/sonargaon",
+    "commit": "3ad295651bc604fa2664b2bd340cfd32b814c77d",
+    "live": "https://tanzir71.github.io/sonargaon/"
+  },
+  "saveKey": "tana-poren",
+  "person": {
+    "m": "hero_m",
+    "f": "hero_f",
+    "grow": 1.055
+  }
+}

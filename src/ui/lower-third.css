@@ -1,0 +1,20 @@
+.lower-third { position: fixed; left: 24px; bottom: 148px; z-index: 3; max-width: min(720px, calc(100vw - 48px)); pointer-events: none; visibility: hidden; opacity: 0; color: var(--paper) }
+.lower-third.in { visibility: visible; opacity: 1 }
+.lower-third > .p-ink { padding: 8px 14px 8px 8px; align-items: center }
+/* Paused, the game's gauges are gone and its card is in the middle: the corner is free */
+.lower-third[data-kind='pause'] { bottom: 24px }
+.lower-third[data-kind='remind'] > .p-ink { padding: 4px 12px }
+.lower-third .badge { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0 0 4px }
+.lower-third .who { align-items: flex-end }
+.lower-third .keys { flex-wrap: wrap; margin-top: 2px }
+/* Steps, not easing: three frames in, two out */
+@media (prefers-reduced-motion: no-preference) {
+  .lower-third { transform: translateX(-12px); transition: opacity 0.16s steps(2), transform 0.16s steps(2), visibility 0s 0.16s }
+  .lower-third.in { transform: none; transition: opacity 0.24s steps(3), transform 0.24s steps(3) }
+}
+/* A phone has thumbs in both corners and no keys: centre, words only */
+@media (max-width: 900px), (pointer: coarse) {
+  .lower-third { left: 50%; bottom: 56px; translate: -50% 0; width: max-content; max-width: min(440px, 56vw) }
+  .lower-third .cap { display: none }
+  .lower-third .badge { display: none }
+}
