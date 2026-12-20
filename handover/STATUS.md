@@ -55,3 +55,17 @@ Next, sound, mobile controls, settings, credits and offline.
 Adapted Rivers audio and its recordings, Pokkhiraj morning music, Sylhet touch controls, Dhaka settings, share, worker and offline watcher. The single worker saves the shared country, then each opened trade in the background. Settings reports readiness. Phone layouts respect safe insets, and K stays reserved. Share card downloads locally. English metadata, credits and project About are in the playable build. Used recorded market voices for hawkers. Built and boarded in Chrome without console errors.
 
 Next, run the final checks, add and remove a ninth fixture and fix issues found by playing.
+
+## Milestone 8 · Verify journeys, trade switches, saves and offline play
+
+Reused the journey bot, the Chrome stitch check, the existing save decoder and the road's fixed step. The road checks now import the shipped TypeScript. Added tests for every bus destination with a mid-trip reload, both characters, all directed switches, blocked storage, reminders, the ferry, the border, payment, driver trust, interrupted journeys, backups and offline play.
+
+Fixed phone controls, the timing of the lift, K while assigning keys, a stale map check and a WebKit race when leaving a game with models still loading. The shared bridge lets the browser discard unfinished downloads as the frame goes away. Trucks can now stop on the shoulder, let you walk and resume from that spot. The pause screen's backup restores a life with an explicit choice on the title screen. Local settings and photos stay on the device.
+
+Ran the ninth-game exercise in an isolated copy using new-cousin, places, portraits, build and stitch. Fixed the shared portrait destination and blank Bangla labels, then verified the ninth pin, tenth card including the road, entrance at Mohakhali and playable trade. Removed the fixture. No standalone game or imported game source was edited. Updated ADDING_A_GAME.md, the generator instructions, README, About and social previews.
+
+The road simulation finished 7,200 jobs over 1,540,993 km, using all 76 stops. The reference planner had no ride inside 12 hours for 1.9% of jobs. The game offers through bookings when the bus search is empty. All eight adapters passed the contract check and all eight games passed both stitch visits.
+
+Chrome completed 60 seconds on a coach, two trade changes and a reload on keyboard at 1366 × 768 and touch at 844 × 390. Switching covered all 56 directed pairs per character and checked the purse on every return. The final concurrent run measured median switches of 606 and 626 ms, with maxima of 3,525 and 2,064 ms. JavaScript heap growth after 20 switches was 11.6 and 12.1 MiB. One Chrome switch exceeded the three-second target. Offline checks covered the road and one visited trade. A separate local run transferred about 3.5 MiB of resource bodies through the first playable stop with the worker blocked. An opening coach sample used 56 draw calls and 165,184 triangles.
+
+Next verification belongs on devices. Edge, Firefox and WebKit passed short desktop journeys. Some cold WebKit switches under concurrent load took more than the three-second laptop target. WebKit on Windows and the touch viewport cannot certify native Safari, Android Chrome or iPhone Safari. Verify sustained 60 fps, total browser memory, and the exact 70% accessible ground or water target on hardware.

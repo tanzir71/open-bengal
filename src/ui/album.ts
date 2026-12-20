@@ -1,10 +1,10 @@
 // From places/rangamati/src/ui/photo.ts and places/sylhet/src/ui/album.ts, using the road's settings shelf.
-import { panel,title,btn,body,wrap,escape } from './parts'
+import { panel, title, btn, body, wrap, escape } from './parts'
 import type { makeSaves } from '../life/save'
-type Photo={name:string;image:string}
-type Store=ReturnType<typeof makeSaves>
-const photos=(s:Store):Photo[]=>s.settings().album??[]
-export function capture(s:Store,scene:HTMLCanvasElement,name:string){
+type Photo = { name: string; image: string }
+type Store = ReturnType<typeof makeSaves>
+const photos = (s: Store): Photo[] => s.settings().album ?? []
+export function capture(s: Store, scene: HTMLCanvasElement, name: string) {
   const c = document.createElement('canvas')
   c.width = 116
   c.height = 76
@@ -41,12 +41,23 @@ export function capture(s:Store,scene:HTMLCanvasElement,name:string){
     }
   ctx.putImageData(frame, 0, 0)
 
-  const photo={name,image:c.toDataURL()}
-  return s.saveSettings({...s.settings(),album:[photo,...photos(s)].slice(0,24)})
+  const photo = { name, image: c.toDataURL() }
+  return s.saveSettings({ ...s.settings(), album: [photo, ...photos(s)].slice(0, 24) })
 }
-export function album(s:Store){
-  const list=photos(s)
-  return panel('ink',wrap(title('From the window · '+list.length+' / 24','must')+btn('back','Back'))+
-    body('The last 24 views you photographed. Choose one to save a copy.')+
-    wrap(list.map((p,i)=>`<a class="p-paper col g6 card" href="${p.image}" download="open-bengal-${i+1}.png"><img class="px" src="${p.image}" alt="">${body(escape(p.name),'inkc')}</a>`).join('')),'col g16 book')
+export function album(s: Store) {
+  const list = photos(s)
+  return panel(
+    'ink',
+    wrap(title('From the window · ' + list.length + ' / 24', 'must') + btn('back', 'Back')) +
+      body('The last 24 views you photographed. Choose one to save a copy.') +
+      wrap(
+        list
+          .map(
+            (p, i) =>
+              `<a class="p-paper col g6 card" href="${p.image}" download="open-bengal-${i + 1}.png"><img class="px" src="${p.image}" alt="">${body(escape(p.name), 'inkc')}</a>`,
+          )
+          .join(''),
+      ),
+    'col g16 book',
+  )
 }

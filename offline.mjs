@@ -2,24 +2,35 @@
 import { readdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { cousins } from './handover/tools/cousins.mjs'
-const paths=readdirSync('docs',{recursive:true,withFileTypes:true}).filter(f=>f.isFile()&&f.name!=='sw.js'&&!f.name.startsWith('.'))
-  .map(f=>'./'+(f.parentPath+'/'+f.name).replaceAll('\\','/').replace(/^docs\//,'')).sort()
-const revision=createHash('sha256').update(readFileSync('offline.mjs'))
-const groups=Object.fromEntries(cousins().map(c=>[c.id,[]]))
-const road=[],shell=[]
-for(const p of paths){
-  revision.update(p).update(readFileSync('docs/'+p))
-  const [,folder,id]=p.split('/')
-  if(folder==='places'&&id in groups)groups[id].push(p)
-  if(folder==='places'&&id in groups&&!p.includes('/models/')&&!p.includes('/world/region/')&&
-     !/^\.\/places\/(rivers\/audio\/(calm|night|diesel|horn|rain|market|azan)|sky\/audio\/morning)\.mp3$/.test(p))continue
-  if(folder==='world'&&!p.includes('/chunks/')&&!/\/(roads|stops)\.json$/.test(p))continue
-  if(p.startsWith('./assets/')||p==='./index.html'||p.endsWith('/bridge.js'))shell.push(p)
+const paths = readdirSync('docs', { recursive: true, withFileTypes: true })
+  .filter((f) => f.isFile() && f.name !== 'sw.js' && !f.name.startsWith('.'))
+  .map((f) => './' + (f.parentPath + '/' + f.name).replaceAll('\\', '/').replace(/^docs\//, ''))
+  .sort()
+const revision = createHash('sha256').update(readFileSync('offline.mjs'))
+const groups = Object.fromEntries(cousins().map((c) => [c.id, []]))
+const road = [],
+  shell = []
+for (const p of paths) {
+  revision.update(p).update(readFileSync('docs/' + p))
+  const [, folder, id] = p.split('/')
+  if (folder === 'places' && id in groups) groups[id].push(p)
+  if (
+    folder === 'places' &&
+    id in groups &&
+    !p.includes('/models/') &&
+    !p.includes('/world/region/') &&
+    !/^\.\/places\/(rivers\/audio\/(calm|night|diesel|horn|rain|market|azan)|sky\/audio\/morning)\.mp3$/.test(p)
+  )
+    continue
+  if (folder === 'world' && !p.includes('/chunks/') && !/\/(roads|stops)\.json$/.test(p)) continue
+  if (p.startsWith('./assets/') || p === './index.html' || p.endsWith('/bridge.js')) shell.push(p)
   else road.push(p)
 }
-groups.road=road
-writeFileSync('docs/sw.js',`// From ../ambulance/offline.mjs. Generated at build time.
-const prefix='open-bengal-',version=prefix+'${revision.digest('hex').slice(0,12)}'
+groups.road = road
+writeFileSync(
+  'docs/sw.js',
+  `// From ../ambulance/offline.mjs. Generated at build time.
+const prefix='open-bengal-',version=prefix+'${revision.digest('hex').slice(0, 12)}'
 const shell=${JSON.stringify(shell)},groups=${JSON.stringify(groups)}
 const scope=self.registration.scope
 const saving=new Map()
@@ -58,4 +69,5 @@ self.addEventListener('fetch',e=>{
    return res
  })())
 })
-`)
+`,
+)

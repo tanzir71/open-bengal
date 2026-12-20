@@ -6,7 +6,7 @@ import { role, type RoleId } from './roles'
 import clothes from '../../public/person/index.json'
 
 interface PlaceWindow extends Window {
-  OBX?: { save(): void; tap(a: string): boolean }
+  OBX?: { save(): void; tap(a: string): boolean; retire?(): void }
 }
 export interface StageEvents {
   ready(id: RoleId): void
@@ -23,7 +23,8 @@ export interface StageEvents {
 export function makeStage(life: Life, box: HTMLElement, on: StageEvents) {
   let frame: HTMLIFrameElement | null = null,
     store: ReturnType<typeof shelfStore> | null = null,
-    entered = false
+    entered = false,
+    deadline = 0
   const page = () => frame?.contentWindow as PlaceWindow | null
   const host = {
     visit(id: RoleId) {
@@ -38,12 +39,15 @@ export function makeStage(life: Life, box: HTMLElement, on: StageEvents) {
     },
     born: (id: RoleId) => !!readRun(shelf(life, id)),
     ready: (id: RoleId) => {
-      if(!frame||frame.dataset.role!==id)return
+      if (!frame || frame.dataset.role !== id) return
+      clearTimeout(deadline)
       frame.style.visibility = 'visible'
       page()?.focus()
       on.ready(id)
     },
-    failed: (id: RoleId) => {if(frame?.dataset.role===id)on.failed(id)},
+    failed: (id: RoleId) => {
+      if (frame?.dataset.role === id) on.failed(id)
+    },
     title: () => on.title(),
     paused: (id: RoleId, up: boolean) => on.paused(id, up),
     touched: () => on.touched(),
@@ -70,13 +74,17 @@ export function makeStage(life: Life, box: HTMLElement, on: StageEvents) {
       frame.allow = 'autoplay; fullscreen; gamepad'
       frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden'
       frame.src = 'places/' + id + '/index.html'
+      deadline = window.setTimeout(() => host.failed(id), 60000)
+      frame.onerror = () => host.failed(id)
       box.append(frame)
     },
     /** Save, shut the shelf, take the page down, then move the money. In that order. */
     close() {
       if (!frame) return
+      clearTimeout(deadline)
       if (entered) page()?.OBX?.save()
       store?.close()
+      page()?.OBX?.retire?.()
       frame.remove()
       frame = store = null
       if (entered) leave(life)

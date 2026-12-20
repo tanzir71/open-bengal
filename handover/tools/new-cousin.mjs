@@ -50,5 +50,6 @@ export default adapter({
 console.log(`${to} and ${here} are ready.
 1. cd ${to} && npm install && npm run dev      build the game there
 2. back here: node handover/tools/check-cousin.mjs ${id}
-3. npm run places, npm run build, npm run check:stitch -- ${id}
+3. npm run places, then node handover/tools/portraits.mjs ${id}
+4. npm run build, then npm run check:stitch -- ${id}
 Fill in "bn" in ${here}/cousin.json, and the commit once it has a repo.`)

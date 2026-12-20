@@ -96,7 +96,7 @@ export async function openRoads(base = './world/') {
     return best
   }
   /** A spot on a road and which way it runs. off: metres to the right of the way it was drawn */
-  const point = (r: Road, s: number, off = 0) => {
+  const point = (r: Road, s: number, off = 0, out = { x: 0, z: 0, yaw: 0 }) => {
     s = Math.max(0, Math.min(r.len, s))
     let k = 0,
       hi = r.s.length - 2
@@ -111,7 +111,10 @@ export async function openRoads(base = './world/') {
       dx = r.p[k * 2 + 2] - ax,
       dz = r.p[k * 2 + 3] - az,
       L = Math.hypot(dx, dz) || 1
-    return { x: ax + dx * t - (dz / L) * off, z: az + dz * t + (dx / L) * off, yaw: Math.atan2(dx, dz) }
+    out.x = ax + dx * t - (dz / L) * off
+    out.z = az + dz * t + (dx / L) * off
+    out.yaw = Math.atan2(dx, dz)
+    return out
   }
   /** Metres the tar is lifted: 0 on the ground, up to the deck of a bridge. Launches pass under the great ones. */
   const deck = (r: Road, s: number) => {
@@ -140,7 +143,7 @@ export async function openRoads(base = './world/') {
       for (const r of net.roads)
         if (r.a === u || r.b === u) {
           const v = r.a === u ? r.b : r.a
-          if (low + r.len < (D.get(v) ?? Infinity)) D.set(v, low + r.len), prev.set(v, r), todo.add(v)
+          if (low + r.len < (D.get(v) ?? Infinity)) (D.set(v, low + r.len), prev.set(v, r), todo.add(v))
         }
     }
     const out: [Road, boolean][] = []

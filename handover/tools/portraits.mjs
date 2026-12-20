@@ -1,6 +1,6 @@
 // Draws you in every trade's clothes as pixel sprites for the trades screen. Run after dress.mjs, when a game is added:
 //   node handover/tools/portraits.mjs [id ...]
-// Writes reference/ui/img/person_<id>_m.png and _f.png, and the same files into public/ui/img once that folder exists.
+// Writes reference/ui/img/person_<id>_m.png and _f.png, and the same files into public/img once that folder exists.
 // 57 sprite pixels to a metre, one sprite pixel is 2 px, 22 colours, one pixel of ink round it. Needs Chrome, like stitch-check.mjs.
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
@@ -42,5 +42,5 @@ const made = await p.evaluate(async (ids) => {
   }
   return out
 }, ids)
-for (const [k, u] of Object.entries(made)) for (const d of ['reference/ui/img', 'public/ui/img']) if (existsSync(d)) writeFileSync(`${d}/person_${k}.png`, Buffer.from(u.split(',')[1], 'base64'))
+for (const [k, u] of Object.entries(made)) for (const d of ['reference/ui/img', 'public/img']) if (existsSync(d)) writeFileSync(`${d}/person_${k}.png`, Buffer.from(u.split(',')[1], 'base64'))
 await b.close(); server.close(); console.log(Object.keys(made).length, 'portraits')

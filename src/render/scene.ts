@@ -35,6 +35,17 @@ export class Scene {
   private last = -1
   private wet = -1
   private dir = MOOD.day.dir
+  private readonly sample = { x: 0, z: 0, yaw: 0 }
+  private readonly visible = (x: number, z: number, y = this.focus.y, pad = 12) => {
+    const f = this.focus,
+      dx = x - f.x,
+      dz = z - f.z
+    return (
+      Math.abs((dx - dz) * 0.707) < this.camera.right + pad &&
+      Math.abs((dx + dz - 2 * (y - f.y)) * 0.408) < this.camera.top + pad
+    )
+  }
+  private focus!: Focus
   phone = matchMedia('(max-width:900px),(pointer:coarse)').matches
   constructor(
     readonly world: World,
@@ -42,7 +53,7 @@ export class Scene {
   ) {
     const { renderer: r, scene: s, sun: l } = this
     box.prepend(r.domElement)
-    r.shadowMap.enabled = true
+    r.shadowMap.enabled = !this.phone
     r.shadowMap.type = T.PCFShadowMap
     l.castShadow = true
     l.shadow.bias = -0.0006
@@ -60,15 +71,15 @@ export class Scene {
     resize()
     addEventListener('resize', resize)
   }
-  season(value:World['season']){
-    if(this.world.season===value)return
-    this.world.season=value
-    for(const t of this.tiles.values()){
+  season(value: World['season']) {
+    if (this.world.season === value) return
+    this.world.season = value
+    for (const t of this.tiles.values()) {
       this.scene.remove(t.terr)
       t.terr.geometry.dispose()
     }
     this.tiles.clear()
-    this.last=this.wet=-1
+    this.last = this.wet = -1
   }
   mood(name: keyof typeof MOOD) {
     const M = MOOD[name],
@@ -133,9 +144,18 @@ export class Scene {
   /** A vehicle on a road */
   drive(name: string, r: Road, s: number, g: number, lane: number) {
     const R = this.world.roads,
-      p = R.point(r, s, laneOff(r, g, lane)),
+      p = R.point(r, s, laneOff(r, g, lane), this.sample),
       rise = R.deck(r, s + 3 * g) - R.deck(r, s - 3 * g)
-    this.batches.put(name, p.x, 1.53 + R.deck(r, s), p.z, p.yaw + (g < 0 ? Math.PI : 0), 1.12, 1.12, -Math.atan2(rise, 6))
+    this.batches.put(
+      name,
+      p.x,
+      1.53 + R.deck(r, s),
+      p.z,
+      p.yaw + (g < 0 ? Math.PI : 0),
+      1.12,
+      1.12,
+      -Math.atan2(rise, 6),
+    )
   }
   draw(f: Focus, t: number, actors: (s: Scene) => void) {
     const h = f.view,
@@ -143,7 +163,10 @@ export class Scene {
       { x: X, y: Y, z: Z } = f,
       { batches: b, camera: c, sun: l } = this
     this.stream(f)
-    Object.assign(c, { left: -w / 2, right: w / 2, top: h / 2, bottom: -h / 2 })
+    c.left = -w / 2
+    c.right = w / 2
+    c.top = h / 2
+    c.bottom = -h / 2
     c.updateProjectionMatrix()
     c.position.set(X + 400, Y + 400, Z + 400)
     c.lookAt(X, Y, Z)
@@ -153,8 +176,8 @@ export class Scene {
     U.uTime.value = t
     U.uFocus.value.set(X, 0, Z)
     U.uFog.value.set(h * 1.7, h * 3.2)
-    const seen = (x: number, z: number, y = Y, pad = 12) =>
-      Math.abs((x - X - z + Z) * 0.707) < w * 0.5 + pad && Math.abs((x - X + z - Z - 2 * (y - Y)) * 0.408) < h * 0.5 + pad
+    this.focus = f
+    const seen = this.visible
     b.begin()
     for (const tile of this.tiles.values())
       for (const p of tile.props) {
@@ -162,7 +185,7 @@ export class Scene {
         if (!seen(p.x, p.z, p.y + 5, 14)) continue
         b.prop(p.name, p.x, p.y, p.z, p.ry, p.s, prefs.light || (p.x - X) ** 2 + (p.z - Z) ** 2 > FAR_M ** 2)
       }
-    this.roads.put(b, (x, z) => seen(x, z))
+    this.roads.put(b, seen)
     actors(this)
     b.end()
     this.renderer.render(this.scene, c)

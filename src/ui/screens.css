@@ -1,70 +1,290 @@
 /* From reference/ui/screens.js and pixel.css, with fluid layouts in place of the design viewport. */
-[hidden]{display:none!important}
-button,select{cursor:pointer;background:none;color:inherit;font:inherit}
-button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--mustard);outline-offset:-3px}
-.btn{height:auto;min-height:40px;white-space:normal;text-align:left}
-.wrap{flex-wrap:wrap}
-#bar{position:fixed;inset:0;z-index:2;display:flex;padding:24px 4vw 42px;overflow:auto;background:var(--ink)}
-#bar>*{margin:auto}
-#bar:empty{display:none}
-#bar[data-screen=title],#bar:not([data-screen]){background:url(/img/dither.png) left/auto 100% no-repeat,url(/img/bg_highway.jpg) center/cover}
-#bar[data-screen=title]>*{margin-left:1vw}
-#bar:is([data-screen=pause],[data-screen=about]){background:#0e2a2eaa}
-.home,.loading{max-width:100%}
-.home h1{padding-bottom:3vh}
-.menu{width:min(344px,90vw)}
-.credit{max-width:36ch;text-shadow:2px 2px var(--ink)}
-.wide{width:min(100%,1344px);min-width:0}
-.textcard{max-width:540px}
-#bar:is([data-screen=trades],[data-screen=new]){background:url(/img/region_2x.png) center/cover,var(--ink);background-blend-mode:soft-light;image-rendering:pixelated}
-.deck{max-width:100%;overflow:auto;align-items:stretch;scrollbar-color:var(--mint) var(--ink)}
-.portrait{flex:0 0 142px;align-items:center;justify-content:flex-end;padding:8px 4px 12px}
-.portrait>*{max-width:100%;overflow-wrap:anywhere}
-.figure{display:flex;align-items:flex-end;height:244px}
-.preview{min-width:0;overflow:hidden;padding:12px;align-self:stretch;justify-content:space-between}
-.preview .row{align-items:flex-end}
-.atlas{display:flex;align-items:center;gap:4vw;max-width:100%}
-.atlas section{width:min(42vw,560px)}
-.region{position:relative;width:min(45vw,67vh,570px);aspect-ratio:570/748;background:url(/img/region_2x.png) center/100% 100%;image-rendering:pixelated}
-.region svg.abs{width:100%;height:100%}
-.pin,.you{position:absolute;transform:translate(-50%,-50%);display:flex;justify-content:center;align-items:center;width:36px;height:38px;padding:0}
-.you{background:var(--red);width:16px;height:16px;border:3px solid var(--ink);pointer-events:none}
-.mark,#switch{position:fixed;z-index:4}
-#switch{right:140px;bottom:6px}
-@media(max-width:900px),(pointer:coarse){
-  .desktop{display:none}
-  #bar{padding:12px 16px 38px}
-  .home{gap:8px}
-  .home h1{padding:0}
-  .home h1 svg{max-width:200px;height:auto}
-  .home .menu{width:min(320px,90vw)}
-  #switch{right:12px;top:10px;bottom:auto}
-  #switch .cap{display:none}
-  .atlas{gap:14px}
-  .atlas section{gap:6px;width:48vw}
-  .atlas .t-big,.wide .t-big{font:37.333px/32px 'Jersey 10'}
-  .preview{display:none}
-  .mark{bottom:6px;right:14px}
-  .lower-third .who{flex-wrap:wrap}
-  .lower-third .keys{display:none}
+[hidden] {
+  display: none !important;
 }
-@media(max-height:550px){
-  .home{display:grid;grid-template-columns:1fr 1fr;align-items:center}
-  .home .credit{grid-column:1/-1;max-width:none}
-  .portrait .figure{height:100px;align-items:flex-start;overflow:hidden}
-  .portrait>.px{height:128px;object-fit:cover;object-position:top}
-  #bar[data-screen=pause]{padding-bottom:118px}
+button,
+select {
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  font: inherit;
 }
-@media(max-width:659px) and (orientation:portrait){
-  .atlas{flex-direction:column}
-  .region{width:min(82vw,34vh)}
-  .atlas section{width:100%}
-  .lower-third{max-width:92vw}
+button:hover,
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mustard);
+  outline-offset: -3px;
+}
+.btn {
+  height: auto;
+  min-height: 40px;
+  white-space: normal;
+  text-align: left;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+#bar {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  padding: 24px 4vw 42px;
+  overflow: auto;
+  background: var(--ink);
+}
+#bar > * {
+  margin: auto;
+}
+#bar:empty {
+  display: none;
+}
+#bar[data-screen='title'],
+#bar:not([data-screen]) {
+  background:
+    url(/img/dither.png) left/auto 100% no-repeat,
+    url(/img/bg_highway.jpg) center/cover;
+}
+#bar[data-screen='title'] > * {
+  margin-left: 1vw;
+}
+#bar:is([data-screen='pause'], [data-screen='about']) {
+  background: #0e2a2eaa;
+}
+.home,
+.loading {
+  max-width: 100%;
+}
+.home h1 {
+  padding-bottom: 3vh;
+}
+.menu {
+  width: min(344px, 90vw);
+}
+.credit {
+  max-width: 36ch;
+  text-shadow: 2px 2px var(--ink);
+}
+.wide {
+  width: min(100%, 1344px);
+  min-width: 0;
+}
+.textcard {
+  max-width: 540px;
+}
+#bar:is([data-screen='trades'], [data-screen='new']) {
+  background:
+    url(/img/region_2x.png) center/cover,
+    var(--ink);
+  background-blend-mode: soft-light;
+  image-rendering: pixelated;
+}
+.deck {
+  max-width: 100%;
+  overflow: auto;
+  align-items: stretch;
+  scrollbar-color: var(--mint) var(--ink);
+}
+.portrait {
+  flex: 0 0 142px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 4px 12px;
+}
+.portrait > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.figure {
+  display: flex;
+  align-items: flex-end;
+  height: 244px;
+}
+.preview {
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px;
+  align-self: stretch;
+  justify-content: space-between;
+}
+.preview .row {
+  align-items: flex-end;
+}
+.atlas {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  max-width: 100%;
+}
+.atlas section {
+  width: min(42vw, 560px);
+}
+.region {
+  position: relative;
+  width: min(45vw, 67vh, 570px);
+  aspect-ratio: 570/748;
+  background: url(/img/region_2x.png) center/100% 100%;
+  image-rendering: pixelated;
+}
+.region svg.abs {
+  width: 100%;
+  height: 100%;
+}
+.pin,
+.you {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 38px;
+  padding: 0;
+}
+.you {
+  background: var(--red);
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ink);
+  pointer-events: none;
+}
+.mark,
+#switch {
+  position: fixed;
+  z-index: 4;
+}
+#switch {
+  right: 140px;
+  bottom: 6px;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .desktop {
+    display: none;
+  }
+  #bar {
+    padding: 12px 16px 38px;
+  }
+  .home {
+    gap: 8px;
+  }
+  .home h1 {
+    padding: 0;
+  }
+  .home h1 svg {
+    max-width: 200px;
+    height: auto;
+  }
+  .home .menu {
+    width: min(320px, 90vw);
+  }
+  #switch {
+    right: 12px;
+    top: 10px;
+    bottom: auto;
+  }
+  #switch .cap {
+    display: none;
+  }
+  .atlas {
+    gap: 14px;
+  }
+  .atlas section {
+    gap: 6px;
+    width: 48vw;
+  }
+  .atlas .t-big,
+  .wide .t-big {
+    font: 37.333px/32px 'Jersey 10';
+  }
+  .preview {
+    display: none;
+  }
+  .mark {
+    bottom: 6px;
+    right: 14px;
+  }
+  .lower-third .who {
+    flex-wrap: wrap;
+  }
+  .lower-third .keys {
+    display: none;
+  }
+}
+@media (max-height: 550px) {
+  .home {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .home .credit {
+    grid-column: 1/-1;
+    max-width: none;
+  }
+  .portrait .figure {
+    height: 100px;
+    align-items: flex-start;
+    overflow: hidden;
+  }
+  .portrait > .px {
+    height: 128px;
+    object-fit: cover;
+    object-position: top;
+  }
+  #bar[data-screen='pause'] {
+    padding-bottom: 118px;
+  }
+}
+@media (max-width: 659px) and (orientation: portrait) {
+  .atlas {
+    flex-direction: column;
+  }
+  .region {
+    width: min(82vw, 34vh);
+  }
+  .atlas section {
+    width: 100%;
+  }
+  .lower-third {
+    max-width: 92vw;
+  }
 }
 
+.card {
+  width: 168px;
+  padding: 4px;
+  align-items: center;
+  text-decoration: none;
+}
+.book {
+  max-width: 932px;
+}
+textarea {
+  min-height: 90px;
+  color: var(--ink);
+  padding: 8px;
+}
+.home .menu {
+  width: min(300px, 90vw);
+}
+@media (min-height: 551px) and (max-height: 740px) {
+  .home h1 svg {
+    max-width: 202px;
+    height: auto;
+  }
+  .home {
+    gap: 6px;
+  }
+  .home h1 {
+    padding: 0;
+  }
+}
 
-.card{width:168px;padding:4px;align-items:center;text-decoration:none}
-.book{max-width:932px}
-textarea{min-height:90px;color:var(--ink);padding:8px}
-.home .menu{width:min(300px,90vw)}
-@media(min-height:551px) and (max-height:740px){.home h1 svg{max-width:202px;height:auto}.home{gap:6px}.home h1{padding:0}}
+.touch-goal {
+  display: none;
+}
+@media (max-height: 490px) {
+  .touch-goal {
+    display: inline;
+    max-width: 46vw;
+  }
+}

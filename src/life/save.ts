@@ -27,8 +27,7 @@ function unpack(text: string) {
     return null
   }
 }
-const toB64 = (s: string) =>
-  btoa(Array.from(new TextEncoder().encode(s), (n) => String.fromCharCode(n)).join(''))
+const toB64 = (s: string) => btoa(Array.from(new TextEncoder().encode(s), (n) => String.fromCharCode(n)).join(''))
 const fromB64 = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)))
 
 /** @param {Storage} [storage] pass a fake in tests. If the browser refuses storage, play goes on and persistent is false: say so on the title screen. */
@@ -163,12 +162,14 @@ export function autosave(saves: ReturnType<typeof makeSaves>, getRun: () => unkn
 }
 
 // Two older export formats predate the save-key prefix. Keep all decoding in the existing save module.
-export function decodeTrade(key:string,text:string){
-  const tag=({'pokkhiraj':'PK1.','thirteen-rivers':'TR1.'} as Record<string,string>)[key]??key+'1.'
-  if(!text.startsWith(tag)||text.length>2000000)return null
-  try{
-    const run=unpack(fromB64(text.slice(tag.length)))?.data?.run
-    if(!run||typeof run!=='object'||/[<>]/.test(JSON.stringify(run)))return null
-    return {[key+'.run.a']:pack(run,1)}
-  }catch{return null}
+export function decodeTrade(key: string, text: string) {
+  const tag = ({ pokkhiraj: 'PK1.', 'thirteen-rivers': 'TR1.' } as Record<string, string>)[key] ?? key + '1.'
+  if (!text.startsWith(tag) || text.length > 2000000) return null
+  try {
+    const run = unpack(fromB64(text.slice(tag.length)))?.data?.run
+    if (!run || typeof run !== 'object' || /[<>]/.test(JSON.stringify(run))) return null
+    return { [key + '.run.a']: pack(run, 1) }
+  } catch {
+    return null
+  }
 }

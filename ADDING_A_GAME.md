@@ -57,9 +57,9 @@ Build the game in `../<id>` until it is fun by itself, with its own repo and its
 | `goal` | What to do there, for somebody who has never been, in one line of at most 60 letters. It is the first thing they read |
 | `keys` | The three keys that matter first: `["E", "Work the net"]`. At most 26 letters each |
 | `pause` | The `data-act` of the button on its pause card that goes back to play |
-| `icon` | A name from `reference/ui/icons.js`. If none fits, draw one there on the 12 x 12 grid |
+| `icon` | Use an existing icon name from `src/ui/icons.ts`, such as `pin` |
 | `pin` | Longitude, latitude. Nudge it if it covers a neighbour on the map |
-| `stops` | Stops on the road where you can walk into it, from `public/world/stops.json` |
+| `stops` | Stops from `public/world/stops.json`. Each gets a sign and an entrance. The first is the destination for map bookings |
 | `first` | The `data-act` names that start a first run, in the order they are pressed |
 | `source` | `folder` from here, `onOwnersPc` in full, `repo`, `commit` in full, `live` |
 | `saveKey` | The start of its storage keys |
@@ -68,7 +68,7 @@ Build the game in `../<id>` until it is fun by itself, with its own repo and its
 
 ### adapter.ts
 
-Four small functions over its saved run. Open `<saveKey>.run.a` in the browser's storage to see what the run looks like.
+Six fields describe its saved run. Open `<saveKey>.run.a` in the browser's storage to see what the run looks like.
 
 | | |
 |---|---|
@@ -81,19 +81,27 @@ Four small functions over its saved run. Open `<saveKey>.run.a` in the browser's
 
 ## C. Bring it in
 
-```
-node handover/tools/check-cousin.mjs <id>     says "fits"
-npm run places                                copies it in, lists its models, dresses you for it
+Replace `<id>` with the folder name in the following commands. Run them from the Open Bengal root with Chrome installed.
+
+```sh
+node handover/tools/check-cousin.mjs <id>
+npm run places
+node handover/tools/portraits.mjs <id>
 npm run build
-npm run check:stitch -- <id>                  plays it twice in a real Chrome
-node handover/tools/portraits.mjs <id>        draws you in its clothes for the trades screen
+npm run check:stitch -- <id>
+npm run check:play
 ```
 
-`check:stitch` proves what matters: it starts, it saves, it goes on where it stopped, the purse comes back whole, K opens the map, it stands where its pin says, and the lower third says what to do there. Fix what it says and run it again.
+`npm run places` copies each game, indexes the models and dresses the player. Generate portraits **before** building so the two `person_<id>_*.png` files in `public/img` are included in `docs/`. The tool also updates `reference/ui/img` when present. Put the game’s credits in its own `handover/credits.md`. The importer copies them and the Credits screen reads them automatically.
 
-Then look at it once yourself: the map, the trades screen, the place, and the road in. Add its credits block to `handover/credits.md`, a line to the table in `AGENTS.md`, and what you did to `handover/STATUS.md`. Push.
+`check:stitch` opens the game twice. It checks the starting position, guidance, purse, saved run and K. `check:play` takes a bus, switches trades and resumes on desktop and touch layouts. Check the new arrival yourself too.
 
-**Nothing else.** If you find yourself adding the id to a list, a switch or a screen, stop: that code should read `ROLES` instead. Fix that code.
+1. Travel to one of its stops. Check the sign and use **E** beside it or tap the job.
+2. Press **K** and choose the new pin. Check the name, goal and route to its first stop when boarding from elsewhere.
+3. Press **Tab**. Scroll the trade cards, check the clothes on each character and switch into the new trade. Return to the road.
+4. Record the source, commit and checks in `handover/STATUS.md`. Push the adapter, game copies, portraits and built `docs/` to `main`.
+
+The map, trades, entrances, credits and offline worker discover the new game automatically. Keep shared code independent of individual ids.
 
 ## The contract
 
@@ -103,13 +111,13 @@ What a game must do so that the bridge can run it untouched is in [`handover/for
 
 When the game gets better in its own repo: pull it there, put the new commit in `cousin.json`, run C again. Old lives keep working as long as its own save module can read its old runs.
 
-To take one out, move `src/cousins/<id>` away and run `npm run places` and `npm run build`. Its shelf stays in people's saves, untouched, in case it comes back.
+To take one out, move `src/cousins/<id>` out of the registry. The importer leaves old files in place. Archive that trade’s generated copies, portraits and wardrobe assets outside the project before running `npm run places` and `npm run build` again. Keep the standalone game and its saves. Check that its pin, trade card and entrance have gone.
 
 ## Smaller than a game
 
 | To add | Change |
 |---|---|
-| A cargo or an errand | One line in `GOODS` or `ERRANDS`, `src/road/goods.ts` (until milestone 4: `reference/journey/goods.js`) |
+| A cargo or an errand | One line in `GOODS` or `ERRANDS`, `src/road/goods.ts` |
 | Something that happens on the way | One line in `EVENTS` in the road's tuning, and its moment in `src/road` |
 | A bus, truck or other ride | One line in `RIDES`, and a model |
 | A stop, or a road | `handover/tools/map/README.md`. `stops_in.py` takes one line for each |

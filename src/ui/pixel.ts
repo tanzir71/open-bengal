@@ -1,4 +1,4 @@
-// Copied from places/rivers/src/ui/pixel.ts. Not changed.
+// Copied from places/rivers/src/ui/pixel.ts. Skip blank optional Bangla labels.
 // Pixel UI kit. One UI pixel (u) = 2 CSS px. Everything snaps to it.
 import { ICONS } from './icons.js'
 export const U = 2
@@ -82,6 +82,7 @@ export function panelCss() {
 // ---------- pixel Bangla: no Bangla pixel font was found, so draw Anek Bangla small, keep only full pixels, scale up
 const memo = new Map()
 export function bangla(text: string, px = 22, u = U, weight = 700) {
+  if (!text.trim()) return ''
   const key = `${text}|${px}|${weight}`
   let r = memo.get(key)
   if (!r) {

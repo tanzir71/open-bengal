@@ -7,7 +7,12 @@ import type { Batches } from './models'
 
 const SPAN = 96,
   mat = grade(
-    new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }),
+    new THREE.MeshLambertMaterial({
+      vertexColors: true,
+      side: THREE.DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+    }),
   ),
   TAR = C('#767a78'),
   WHITE = C('#d9d8cc'),
@@ -20,7 +25,7 @@ function span(roads: Roads, r: Road, a: number, b: number) {
   const V: number[] = [],
     Q: number[] = [],
     tri = (p: number[][], c: THREE.Color, g = 1) => {
-      for (const [x, y, z] of p) V.push(x, y, z), Q.push(c.r * g, c.g * g, c.b * g)
+      for (const [x, y, z] of p) (V.push(x, y, z), Q.push(c.r * g, c.g * g, c.b * g))
     },
     quad = (A: number[], B: number[], D: number[], E: number[], c: THREE.Color, g = 1) => tri([A, B, D, B, E, D], c, g),
     at = (s: number, off: number, lift: number) => {
@@ -31,7 +36,14 @@ function span(roads: Roads, r: Road, a: number, b: number) {
     // dashes count from the start of the road, so they meet across two spans
     for (let s = dash ? Math.ceil(a / (dash * 2)) * dash * 2 : a; s < b; s += dash ? dash * 2 : 6) {
       const e = Math.min(r.len, dash ? s + dash : Math.min(b, s + 6))
-      quad(at(s, u0, lift), at(s, u1, lift), at(e, u0, lift), at(e, u1, lift), c, dash ? 1 : 0.97 + 0.06 * hash(s | 0, r.i, 5))
+      quad(
+        at(s, u0, lift),
+        at(s, u1, lift),
+        at(e, u0, lift),
+        at(e, u1, lift),
+        c,
+        dash ? 1 : 0.97 + 0.06 * hash(s | 0, r.i, 5),
+      )
     }
   }
   const h = r.half
@@ -42,7 +54,14 @@ function span(roads: Roads, r: Road, a: number, b: number) {
     for (let i = 0; i < 16; i++) {
       const u = (i * Math.PI) / 8,
         v = ((i + 1) * Math.PI) / 8
-      tri([[x, y, z], [x + h * Math.cos(v), y, z + h * Math.sin(v)], [x + h * Math.cos(u), y, z + h * Math.sin(u)]], TAR)
+      tri(
+        [
+          [x, y, z],
+          [x + h * Math.cos(v), y, z + h * Math.sin(v)],
+          [x + h * Math.cos(u), y, z + h * Math.sin(u)],
+        ],
+        TAR,
+      )
     }
   }
   ribbon(-h, h, TAR)
@@ -63,7 +82,13 @@ function span(roads: Roads, r: Road, a: number, b: number) {
         const o = g * (h + 0.1)
         quad(at(s, o, 0), at(s, o, 0.85), at(e, o, 0), at(e, o, 0.85), RAIL)
         quad(at(s, o, 0.85), at(s, o + g * 0.3, 0.85), at(e, o, 0.85), at(e, o + g * 0.3, 0.85), RAIL)
-        quad(at(s, o + g * 0.3, 0.85), at(s, o + g * 0.3, -1.4), at(e, o + g * 0.3, 0.85), at(e, o + g * 0.3, -1.4), GIRDER)
+        quad(
+          at(s, o + g * 0.3, 0.85),
+          at(s, o + g * 0.3, -1.4),
+          at(e, o + g * 0.3, 0.85),
+          at(e, o + g * 0.3, -1.4),
+          GIRDER,
+        )
       }
     }
     for (let s = w0 + 8; s < w1; s += 26) {
@@ -94,14 +119,15 @@ function span(roads: Roads, r: Road, a: number, b: number) {
 
 export class RoadMeshes {
   private spans = new Map<number, { mesh: THREE.Mesh; r: Road; a: number }>()
-  private last = ''
+  private last = -1
+  private readonly point = { x: 0, z: 0, yaw: 0 }
   constructor(
     readonly scene: THREE.Scene,
     readonly roads: Roads,
   ) {}
   /** Keep the road around a point built, and drop what is behind */
   stream(x: number, z: number, reachM: number) {
-    const here = Math.round(x / 32) + '_' + Math.round(z / 32)
+    const here = Math.round(x / 32) + 4096 * Math.round(z / 32)
     if (here === this.last) return
     this.last = here
     const want = new Set<number>()
@@ -111,7 +137,7 @@ export class RoadMeshes {
         if (n) want.add(n.r.i * 4096 + Math.floor(n.s / SPAN))
       }
     for (const [k, o] of this.spans)
-      if (!want.has(k)) this.scene.remove(o.mesh), o.mesh.geometry.dispose(), this.spans.delete(k)
+      if (!want.has(k)) (this.scene.remove(o.mesh), o.mesh.geometry.dispose(), this.spans.delete(k))
     for (const k of want) {
       if (this.spans.has(k)) continue
       const r = this.roads.roads[Math.floor(k / 4096)],
@@ -127,7 +153,7 @@ export class RoadMeshes {
       if (r.lanes < 2) continue
       for (let s = a; s < Math.min(r.len, a + SPAN); s += 4) {
         if (hash(s, r.i, 2) > 0.8) continue
-        const p = this.roads.point(r, s)
+        const p = this.roads.point(r, s, 0, this.point)
         if (near(p.x, p.z))
           b.put('bush', p.x, 1.6 + this.roads.deck(r, s), p.z, hash(s, r.i, 3) * 6.28, 0.62 + 0.25 * hash(s, r.i, 4))
       }

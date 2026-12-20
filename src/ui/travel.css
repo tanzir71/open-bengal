@@ -1,42 +1,166 @@
 /* From reference/ui screens 05 and 06. */
-#hud{position:fixed;inset:0;pointer-events:none;z-index:1}
-#hud button{pointer-events:auto}
-#hud.tired{box-shadow:inset 0 0 0 16px #0e2a2e66}
-.sign,#needs,#trip,.actions{position:absolute}
-.sign{left:24px;top:20px}
-#trip{top:20px;left:50%;translate:-50% 0}
-#needs{left:24px;bottom:22px;padding:4px}
-.actions{bottom:22px;left:50%;translate:-50% 0;justify-content:center;width:max-content;max-width:60vw}
-#bar[data-screen=board]{background:#0e2a2e77}
-.board{width:min(490px,100%);margin-right:0!important}
-.fare{padding:4px 10px 8px;text-align:left;width:100%}
-.fare>span:nth-child(2){flex:1}
-.fare img{max-width:none}
-select{background:var(--paper);color:var(--ink);padding:6px;width:100%;border:4px solid var(--raise)}
-@media(max-width:900px),(pointer:coarse){
-  .actions{bottom:30px;right:12px;left:auto;translate:0;max-width:62vw;justify-content:flex-end}
-  #needs{left:12px;bottom:12px}
-  .sign{left:12px;top:10px}
-  .sign .bn,.fare img{display:none}
-  #trip{top:10px}
-  .fare{min-height:54px}
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
 }
-@media(max-width:680px){
-  #trip{top:86px;left:12px;translate:0}
-  #needs{bottom:150px}
-  .actions{max-width:90vw}
+#hud button {
+  pointer-events: auto;
+}
+#hud.tired {
+  box-shadow: inset 0 0 0 16px #0e2a2e66;
+}
+.sign,
+#needs,
+#trip,
+.actions {
+  position: absolute;
+}
+.sign {
+  left: 24px;
+  top: 20px;
+}
+#trip {
+  top: 20px;
+  left: 50%;
+  translate: -50% 0;
+}
+#needs {
+  left: 24px;
+  bottom: 22px;
+  padding: 4px;
+}
+.actions {
+  bottom: 22px;
+  left: 50%;
+  translate: -50% 0;
+  justify-content: center;
+  width: max-content;
+  max-width: 60vw;
+}
+#bar[data-screen='board'] {
+  background: #0e2a2e77;
+}
+.board {
+  width: min(490px, 100%);
+  margin-right: 0 !important;
+}
+.fare {
+  padding: 4px 10px 8px;
+  text-align: left;
+  width: 100%;
+}
+.fare > span:nth-child(2) {
+  flex: 1;
+}
+.fare img {
+  max-width: none;
+}
+select {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 6px;
+  width: 100%;
+  border: 4px solid var(--raise);
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .actions {
+    bottom: 30px;
+    right: 12px;
+    left: auto;
+    translate: 0;
+    max-width: 62vw;
+    justify-content: flex-end;
+  }
+  #needs {
+    left: 12px;
+    bottom: 12px;
+  }
+  .sign {
+    left: 12px;
+    top: 10px;
+  }
+  .sign .bn,
+  .fare img {
+    display: none;
+  }
+  #trip {
+    top: 10px;
+  }
+  .fare {
+    min-height: 54px;
+  }
+}
+@media (max-width: 680px) {
+  #trip {
+    top: 86px;
+    left: 12px;
+    translate: 0;
+  }
+  #needs {
+    bottom: 150px;
+  }
+  .actions {
+    max-width: 90vw;
+  }
 }
 
-#truck{position:absolute;right:18px;top:90px;padding:8px;max-width:340px}
-#truck:empty{display:none}
-#bar[data-screen=truck]{background:#0e2a2e99}
-@media(max-width:900px){#truck{right:12px;top:68px;max-width:44vw}}
+#truck {
+  position: absolute;
+  right: 18px;
+  top: 90px;
+  padding: 8px;
+  max-width: 340px;
+}
+#truck:empty {
+  display: none;
+}
+#bar[data-screen='truck'] {
+  background: #0e2a2e99;
+}
+@media (max-width: 900px) {
+  #truck {
+    right: 12px;
+    top: 68px;
+    max-width: 44vw;
+  }
+}
 
-#event{position:absolute;top:116px;left:24px;max-width:min(340px,45vw)}
-#trip .pap{color:var(--ink)}
-#bar:is([data-screen=work],[data-screen=history]){background:#0e2a2e88}
-@media(min-width:901px){.actions{max-width:calc(100vw - 560px);bottom:42px}}
-@media(max-width:680px){#event{top:180px}}
+#event {
+  position: absolute;
+  top: 116px;
+  left: 24px;
+  max-width: min(340px, 45vw);
+}
+#trip .pap {
+  color: var(--ink);
+}
+#bar:is([data-screen='work'], [data-screen='history']) {
+  background: #0e2a2e88;
+}
+@media (min-width: 901px) {
+  .actions {
+    max-width: calc(100vw - 560px);
+    bottom: 42px;
+  }
+}
+@media (max-width: 680px) {
+  #event {
+    top: 180px;
+  }
+}
 
-#doors{position:absolute;right:24px;top:18px;max-width:50vw;justify-content:flex-end}
-@media(max-width:900px),(pointer:coarse){#doors{right:10px;top:58px}}
+#doors {
+  position: absolute;
+  right: 24px;
+  top: 18px;
+  max-width: 50vw;
+  justify-content: flex-end;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  #doors {
+    right: 10px;
+    top: 58px;
+  }
+}

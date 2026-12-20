@@ -1,5 +1,9 @@
 # Open Bengal (মুক্ত বাংলা)
 
+[Play Open Bengal](https://tanzir71.github.io/open-bengal/) · [Current setup and controls](README.md) · [Milestone log](handover/STATUS.md)
+
+The original build handover follows. The repository and GitHub Pages site are already live.
+
 One country to live in. Ride a bus or hop on a truck anywhere between Tetulia, Teknaf, Kuakata and Kolkata, on the real highways. Where you get down, you can take up a trade: drive the ambulance in Dhaka, fish from a shampan at Kuakata, pick tea in Sylhet, weave in Sonargaon. Every trade is one of your finished games, running inside this one. You stay the same person with the same purse. Only your clothes change.
 
 The name lives in `reference/ui/game.js`.

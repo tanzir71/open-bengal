@@ -26,10 +26,12 @@ const light: Record<string, string> = {
   golpata_nypa: 'far_palm',
 }
 const files = Object.fromEntries(models.map((m) => [m.name, m.file]))
-for(const suit of ['road','helper'])for(const who of ['m','f']) files[suit+'_'+who]='person/'+suit+'_'+who+'.glb'
-for(const set of Object.values(clothes))for(const who of ['m','f'] as const){
-  files['coat_'+set[who].file]=set[who].file
-}
+for (const suit of ['road', 'helper'])
+  for (const who of ['m', 'f']) files[suit + '_' + who] = 'person/' + suit + '_' + who + '.glb'
+for (const set of Object.values(clothes))
+  for (const who of ['m', 'f'] as const) {
+    files['coat_' + set[who].file] = set[who].file
+  }
 const loader = new GLTFLoader()
 const library = new Map<string, Promise<THREE.Object3D>>()
 export function load(name: string) {
@@ -38,7 +40,7 @@ export function load(name: string) {
     p = loader.loadAsync('./' + files[name]).then((g) => {
       const obj = g.scene.children[0]
       obj.traverse((o) => {
-        if(name.startsWith('coat_')&&/head|leg_|hand_|hat/.test(o.name))o.visible=false
+        if (name.startsWith('coat_') && /head|leg_|hand_|hat/.test(o.name)) o.visible = false
         if (o.name === 'lower_sit') o.visible = false
         if (o instanceof THREE.Mesh) {
           o.material = propMat

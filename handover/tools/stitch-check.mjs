@@ -19,7 +19,7 @@ const url = `http://localhost:${server.address().port}/`, args = ['--mute-audio'
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args } : { channel: 'chrome', args })
 let failed = 0
 for (const c of list) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } }), wrong = [], worn = new Set(), say = (s) => wrong.push(s)
+  const page = await browser.newPage({ serviceWorkers:'block',viewport: { width: 1280, height: 720 } }), wrong = [], worn = new Set(), say = (s) => wrong.push(s)
   page.on('pageerror', (e) => say('page error: ' + e.message.slice(0, 160)))
   page.on('response', (r) => r.status() >= 400 && say(r.status() + ' ' + r.url().replace(url, '')))
   page.on('request', (r) => /person\/.*\.glb/.test(r.url()) && worn.add(r.url().split('/').pop()))
@@ -44,7 +44,7 @@ for (const c of list) {
     if (round === 1 && !c.country && off > 60) say(`it starts ${off.toFixed(0)} km from its pin: check from() in adapter.ts`)
     if (round === 2 && Math.hypot(...s.at.map((v, k) => v - spot[k])) > 40) say('it did not go on where it stopped')
     spot = s.at
-    if (round === 1) await page.evaluate(() => document.querySelector('iframe').contentWindow.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyK' }))), (await page.evaluate(() => document.querySelector('#bar,[data-screen=map]')?.classList.contains('open') ?? true)) || say('K did not open the map')
+    if (round === 1) await page.evaluate(() => document.querySelector('iframe').contentWindow.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyK' }))), (await page.evaluate(() => document.querySelector('#bar')?.dataset.screen === 'map' && !!document.querySelector('#bar .pin'))) || say('K did not open the map')
     await page.evaluate(() => stage.close())
     if ((await purse()) !== before) say(`the purse was ${before} and came back ${await purse()}`)
     if (round === 1) console.log(c.id.padEnd(11), s.when.padEnd(16), 'pocket', String(s.tk ?? '-').padStart(6), 'float', String(s.float ?? '-').padStart(6), `${off.toFixed(0)} km from its pin`)
