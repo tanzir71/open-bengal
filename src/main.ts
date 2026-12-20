@@ -47,6 +47,7 @@ if (resumeAt === 'road') life.role = 'road'
 // A closed tab can leave the purse in the trade. Settle it once before any new visit.
 leave(life)
 const j = new Journey(roads, life)
+j.canWalk = (x, z) => world.surface(x, z) > 0
 const sound = new Sound()
 addEventListener('pointerdown', () => sound.init(), { once: true })
 addEventListener('keydown', () => sound.init(), { once: true })
@@ -145,6 +146,7 @@ j.onChange = () => {
 }
 function render(next: string) {
   screen = next
+  if ((next === 'map' || next === 'trades') && selected) stage.warm(ROLES[selected - 1].id)
   j.keys.clear()
   hud.hidden = !!screen || stage.open
   touchControls()
@@ -207,6 +209,7 @@ function render(next: string) {
                                     btn('back', 'Go back', 'mustard'),
                                 )
                               : ''
+  if (next === 'work' && !j.moving && j.doors.length) stage.warm(j.doors[0].c.id)
   if (next === 'title')
     for (const c of ROLES) {
       const portrait = new Image()
@@ -293,8 +296,8 @@ function action(a: string) {
       refresh(stage.saved)
     }
     render('bring')
-  } else if (cmd === 'enter') {
-    if (j.ticket) j.leave()
+  } else if (cmd === 'enter' || cmd === 'trade') {
+    if (cmd === 'enter' && j.ticket) j.leave()
     origin = position()
     be(id)
   } else if (cmd === 'gate') gate(j)
@@ -510,7 +513,7 @@ addEventListener('keydown', (e) => {
     } else if (!j.ticket && k === 'KeyT') action('truck')
     const event = j.s.event?.kind
     if (k === 'KeyP') action('photo')
-    if (k === 'KeyJ') action('work')
+    if (k === 'KeyJ') return action('work')
     if (event === 'hawker' && e.key === '1') action('egg')
     if (event === 'hawker' && e.key === '2') action('water')
     if (event === 'seatmate' && k === 'Enter') action('errand')
@@ -522,7 +525,8 @@ addEventListener('keydown', (e) => {
   }
   if (screen === 'board' && Number(e.key) > 0 && !(e.target instanceof HTMLSelectElement))
     action('buy:' + (Number(e.key) - 1))
-  if (k === 'Escape' && screen !== 'title') action(screen ? 'back' : 'pause')
+  if (screen === 'work' && k === 'KeyJ') action('back')
+  else if (k === 'Escape' && screen !== 'title') action(screen ? 'back' : 'pause')
   else if (menu && k === 'Tab') {
     e.preventDefault()
     action(screen === 'map' ? 'trades' : 'map')

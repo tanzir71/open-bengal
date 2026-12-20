@@ -25,7 +25,7 @@ export function travelView(j: Journey, scene: Scene) {
   const parked = sights(scene)
   const b = scene.batches,
     world = scene.world
-  const ground = (x: number, z: number) => world.ground(x, z)
+  const ground = (x: number, z: number) => world.surface(x, z)
   const view = { x: 0, y: 0, z: 0, vx: 0, vz: 0, view: 0 }
   function focus() {
     const p = j.point,
@@ -79,9 +79,9 @@ export function travelView(j: Journey, scene: Scene) {
       big = j.here.kind === 'terminal'
     b.put('road_' + j.life.who, p.x, ground(p.x, p.z) + Math.abs(Math.sin(f.stride * 2)) * 0.08, p.z, f.yaw, 1.28)
     for (const { c, a } of j.doors) {
-      prop('trail_sign', a, 6, 0, 1.4)
+      prop('trail_sign', a, 4 + CROSS.doorOffsetM, 0, 1.4)
       const outfit = clothes[c.id as keyof typeof clothes]?.[j.life.who]
-      if (outfit) prop('coat_' + outfit.file, a + 0.65, 6, 0, 1.28)
+      if (outfit) prop('coat_' + outfit.file, a + 0.65, 4 + CROSS.doorOffsetM, 0, 1.28)
       if (c.icon === 'ship') boat()
     }
     if (j.here.kind === 'border') {
@@ -116,7 +116,7 @@ export function travelView(j: Journey, scene: Scene) {
     if (j.s.roadside) {
       const q = j.point
       b.put('truck', p.x, p.y, p.z, p.yaw, 1.12)
-      b.put('helper_' + j.life.who, q.x, Math.max(ground(q.x, q.z), p.y - 0.15), q.z, j.s.feet.yaw, 1.22)
+      b.put('helper_' + j.life.who, q.x, ground(q.x, q.z), q.z, j.s.feet.yaw, 1.22)
       traffic(r, car)
     } else if (j.s.crossing === 'ferry') {
       const q = j.point,

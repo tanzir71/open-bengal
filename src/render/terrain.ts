@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import { BIOME, WATER, C, grade, MOOD, waterMaterial } from './look'
 import { World, vn, sm, hash } from '../world/world'
+import { TRAVEL } from '../road/tuning'
 import { tileM, scatterTile } from '../world/props'
 const landMat = grade(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }))
 export function terrain(world: World, ox: number, oz: number, light = false) {
@@ -47,7 +48,8 @@ export function terrain(world: World, ox: number, oz: number, light = false) {
         Z = z + jz,
         s = at(X, Z)
       P[i * 3] = X
-      P[i * 3 + 1] = world.ground(X, Z, s)
+      const rn = world.roads.near(X, Z)
+      P[i * 3 + 1] = world.ground(X, Z, s, rn)
       if (s > 0) water = true
       P[i * 3 + 2] = Z
       let b = s > 0 ? 0 : biomeAt(X, Z)
@@ -59,8 +61,7 @@ export function terrain(world: World, ox: number, oz: number, light = false) {
       const k = sm(0, 7, -s)
       tmp.lerpColors(b === 8 ? C('#a9a497') : b === 4 ? C('#7c7559') : sand, tmp, k)
       if (s > -1.2) tmp.lerp(wet, 0.55)
-      const rn = s < 0 ? world.roads.near(X, Z) : null
-      if (rn && rn.d < rn.r.half + 6) tmp.lerp(dust, 0.75 * (1 - sm(rn.r.half + 1, rn.r.half + 6, rn.d)))
+      if (s < 0 && rn && rn.d < rn.r.half + 6) tmp.lerp(dust, 0.75 * (1 - sm(rn.r.half + 1, rn.r.half + 6, rn.d)))
       const v = 0.93 + 0.14 * vn(X * 0.16 + 40, Z * 0.16) * (hash(x, z, 3) * 0.5 + 0.75)
       K[i * 3] = tmp.r * v
       K[i * 3 + 1] = tmp.g * v
@@ -86,14 +87,14 @@ export function terrain(world: World, ox: number, oz: number, light = false) {
   terr.visible = idx.length > 0
 
   const props = scatterTile(world, ox, oz)
-  return { terr, props, water }
+  return { terr, props, water, x: ox + tileM / 2, z: oz + tileM / 2 }
 }
 
 const wc = Object.fromEntries(Object.entries(WATER).map(([k, v]) => [k, C(v)]))
-export function makeWater() {
-  const n = 161,
+export function makeWater(phone: boolean) {
+  const n = phone ? TRAVEL.phoneShoreSamples : 161,
     size = 640,
-    tn = 64,
+    tn = phone ? TRAVEL.phoneTintSamples : 64,
     M = MOOD.day
   // Half floats support linear sampling on mobile WebGL2.
   const sd = new Uint16Array(n * n),

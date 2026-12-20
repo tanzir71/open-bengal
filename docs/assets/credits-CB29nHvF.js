@@ -1,4 +1,4 @@
-function e(e){let t=0x811c9dc5;for(let n=0;n<e.length;n++)t^=e.charCodeAt(n),t=Math.imul(t,16777619);return t>>>0}function t(t){let n=e(t),r=e(t+``),i=e(t+``),a=1,o=()=>{let e=(n+r|0)+a|0;return a=a+1|0,n=r^r>>>9,r=i+(i<<3)|0,i=i<<21|i>>>11,i=i+e|0,(e>>>0)/4294967296};for(let e=0;e<12;e++)o();return{next:o,range:(e,t)=>e+(t-e)*o(),int:(e,t)=>e+Math.floor((t-e+1)*o()),chance:e=>o()<e,pick:e=>e[Math.floor(o()*e.length)],weighted(e,t){let n=e.map(e=>Math.max(0,t(e))),r=n.reduce((e,t)=>e+t,0);if(!(r>0))return null;let i=o()*r;for(let t=0;t<e.length;t++)if((i-=n[t])<0)return e[t];return e[e.length-1]},shuffle(e){let t=e.slice();for(let e=t.length-1;e>0;e--){let n=Math.floor(o()*(e+1));[t[e],t[n]]=[t[n],t[e]]}return t}}}var n=[`ilish`,`nodi`,`kash`,`pal`,`jowar`,`shapla`,`boitha`,`majhi`,`char`,`haor`,`bhati`,`ujan`,`nouka`,`golui`,`lebu`,`doel`,`batash`,`srabon`,`poush`,`magh`];function r(e=Math.random){return n[Math.floor(e()*n.length)]+`-`+String(Math.floor(e()*1e4)).padStart(4,`0`)}var i=`# Credits and licences
+var e=`# Credits and licences
 
 Show the first block on the credits screen. Keep the short line on the title screen.
 
@@ -40,4 +40,4 @@ Field recordings from Wikimedia Commons. Converted to mono MP3. Ambient loops us
 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/\r
-`;export{r as i,e as n,t as r,i as t};
+`;export{e as t};

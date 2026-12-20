@@ -82,7 +82,7 @@ export class Batches {
   dummy = new THREE.Object3D()
   constructor(readonly scene: THREE.Scene) {}
   add(name: string, g: THREE.BufferGeometry) {
-    const mesh = new THREE.InstancedMesh(g, propMat, 1024)
+    const mesh = new THREE.InstancedMesh(g, propMat, 32)
     mesh.castShadow = mesh.receiveShadow = true
     mesh.frustumCulled = false
     mesh.count = 0

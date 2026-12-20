@@ -8,6 +8,8 @@
     "build": "tsc && vite build && node offline.mjs",
     "preview": "vite preview",
     "places": "node handover/tools/import-places.mjs && node handover/tools/index-models.mjs && node handover/tools/dress.mjs",
+    "check:frame": "node handover/tools/frame-check.mjs",
+    "check:mobile": "node handover/tools/frame-check.mjs ride",
     "check:play": "node handover/tools/play-check.mjs",
     "check:switch": "node handover/tools/switch-check.mjs",
     "check:journey": "tsx handover/tools/journey-check.mjs",

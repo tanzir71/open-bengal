@@ -1,0 +1,1 @@
+import{n as e}from"./voyage-BYWQsDZG.js";function t(){return e(`jhau-1012`,`winter`)}export{t as default};

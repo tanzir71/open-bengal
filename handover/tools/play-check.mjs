@@ -47,6 +47,25 @@ async function play(phone) {
     await click('start')
     await p.waitForTimeout(1800)
     await shot('stop')
+    const work = async () => {
+      await (phone ? click('work') : p.keyboard.press('j'))
+      await p.locator('[data-screen=work]').waitFor()
+      assert.equal(await p.locator('[data-act^="trade:"]').count(), list.length)
+      const stop = await p.evaluate(() => life.road.stop)
+      const local = list.find((c) => c.stops.includes(stop))
+      const first = p.locator('#bar button').first()
+      assert.equal(await first.getAttribute('data-act'), 'trade:' + local.id)
+      assert.ok(
+        await first.evaluate(
+          (b) => b.classList.contains('p-mustard') && b.getBoundingClientRect().bottom < innerHeight,
+        ),
+      )
+      assert.ok((await first.innerText()).includes(local.job))
+      assert.ok(await p.locator('[data-act^="job:"]').count())
+    }
+    await work()
+    await shot('work')
+    await (phone ? click('back') : p.keyboard.press('j'))
     await click('board')
     await shot('board')
     await p.locator('#destination').selectOption('kuakata')
@@ -98,6 +117,25 @@ async function play(phone) {
     assert.equal(end.who, phone ? 'f' : 'm')
     assert.deepEqual(end.purse, start.purse)
     assert.ok(end.time >= riding.time)
+    // Use the real arrival, job board and stage with a fresh stop fixture.
+    const city = 'kolkata'
+    const local = list.find((c) => c.stops.includes(city))
+    await p.evaluate(async (stop) => {
+      life.road = { stop }
+      journey.reset()
+      await world.prepare(journey.point.x, journey.point.z)
+      journey.onChange()
+    }, city)
+    await shot('arrival')
+    await work()
+    await shot('local')
+    await click('trade:' + local.id)
+    await p.waitForFunction((i) => life.role === i && window.log.at(-1) === 'ready ' + i, local.id)
+    await shot('vendor')
+    await (phone ? p.locator('#switch').tap() : p.keyboard.press('k'))
+    await click('road')
+    assert.equal((await read()).stop, city)
+    assert.deepEqual((await read()).purse, end.purse)
     assert.deepEqual(errors, [])
     console.log(width, 'passed', end)
   } catch (e) {

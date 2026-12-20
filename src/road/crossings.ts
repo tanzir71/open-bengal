@@ -64,7 +64,7 @@ export function center(j: Journey) {
 export function crossingTick(j: Journey, dt: number) {
   const s = j.s
   if (s.crossing === 'border' || s.crossing === 'ghat') return
-  if (s.crossing === 'ferry') walk(s.feet, center(j).yaw, j.keys, dt, false, C.deckM, C.deckWidthM)
+  if (s.crossing === 'ferry') walk(s.feet, center(j).yaw, j.keys, dt, false, C.deckM, C.deckWidthM, C.deckWidthM / 2)
   s.crossedMin += dt
   if (s.crossing === 'ferry') j.advance(dt)
   if (s.crossedMin >= (s.crossing === 'ferry' ? FERRY.crossMin : C.walkMin)) {

@@ -1,0 +1,1 @@
+import{r as e}from"./run-B7E8h3h8.js";import{r as t}from"./rng-BnwK_rys.js";function n(){return e({seed:t(),season:`pre_monsoon`,siteId:0,majhi:`majhi`,gunfire:`on`})}export{n as default};

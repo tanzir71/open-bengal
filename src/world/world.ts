@@ -1,7 +1,8 @@
 // The country, as every game already reads it. Streaming from places/rivers/src/world/world.ts, ground() from places/sky.
 // Changed: file paths, and ROAD, which lays the land up to the tar.
 import manifest from '../../public/places/sky/world/manifest.json'
-import { ROAD, type Roads } from './roads'
+import { ROAD, station, type Roads } from './roads'
+import { TRAVEL as T } from '../road/tuning'
 export type Season = 'winter' | 'summer' | 'monsoon' | 'autumn'
 export type Point = { x: number; z: number }
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z)
@@ -18,10 +19,7 @@ export const vn = (x: number, z: number) => {
     g = z - j,
     a = f * f * (3 - 2 * f),
     b = g * g * (3 - 2 * g)
-  return (
-    (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) +
-    (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b
-  )
+  return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b
 }
 export const sm = (a: number, b: number, x: number) => {
   const t = clamp((x - a) / (b - a))
@@ -47,7 +45,28 @@ const planes = manifest.regionFile.planes
 const regionKeys = Object.fromEntries(planes.map((p, i) => [p, i * 65536]))
 export class World {
   season: Season = 'winter'
-  constructor(readonly roads: Roads) {}
+  // Index the stop yards once. The source shoreline is sampled on an 8 m grid
+  // and can otherwise put a stop and its occupants under a bridge.
+  private yards = new Map<number, Point[]>()
+  constructor(readonly roads: Roads) {
+    const radius = Math.max(T.yardRadiusM, T.clearRadiusM)
+    for (const stop of roads.stops) {
+      const p = station(roads, stop).center
+      for (let a = (p.x - radius) >> 7; a <= (p.x + radius) >> 7; a++)
+        for (let b = (p.z - radius) >> 7; b <= (p.z + radius) >> 7; b++) {
+          const key = a + b * 1024
+          if (!this.yards.has(key)) this.yards.set(key, [])
+          this.yards.get(key)!.push(p)
+        }
+    }
+  }
+  yardDistance(x: number, z: number) {
+    const points = this.yards.get((x >> 7) + (z >> 7) * 1024)
+    if (!points) return Infinity
+    let d = Infinity
+    for (const p of points) d = Math.min(d, (p.x - x) ** 2 + (p.z - z) ** 2)
+    return Math.sqrt(d)
+  }
   private chunks = new Map<number, Uint8Array>()
   private regions = new Map<number, Uint8Array>()
   private pending = new Map<number, Promise<void>>()
@@ -128,6 +147,9 @@ export class World {
     return s
   }
   shore(x: number, z: number) {
+    return Math.min(this.shoreline(x, z), this.yardDistance(x, z) - T.yardRadiusM)
+  }
+  private shoreline(x: number, z: number) {
     const u = x / 8 - 0.5,
       v = z / 8 - 0.5,
       c = Math.floor(u),
@@ -141,10 +163,7 @@ export class World {
       (this.sample(b, i) * (1 - f) + this.sample(b, i + 1) * f) * (1 - g) +
       (this.sample(b, i + 258) * (1 - f) + this.sample(b, i + 259) * f) * g
     if (Math.abs(s) >= 40) return s
-    return (
-      s +
-      ((vn(x * 0.045, z * 0.045) - 0.5) * 9 + (vn(x * 0.15 + 9, z * 0.15) - 0.5) * 3) * (1 - Math.abs(s) / 40)
-    )
+    return s + ((vn(x * 0.045, z * 0.045) - 0.5) * 9 + (vn(x * 0.15 + 9, z * 0.15) - 0.5) * 3) * (1 - Math.abs(s) / 40)
   }
   inside(x: number, z: number) {
     return this.reg('country', x, z) === 1
@@ -153,15 +172,16 @@ export class World {
     const el = this.cell(x, z, 0) > 128 ? 0 : this.cell(x, z, 1) * 0.5
     return s > 0
       ? -Math.min(6, 0.25 + s * 0.16)
-      : 0.15 +
-          1.05 * sm(0, 5, -s) +
-          el * sm(10, 60, -s) +
-          (vn(x * 0.09, z * 0.09) - 0.5) * 0.7 * sm(3, 14, -s)
+      : 0.15 + 1.05 * sm(0, 5, -s) + el * sm(10, 60, -s) + (vn(x * 0.09, z * 0.09) - 0.5) * 0.7 * sm(3, 14, -s)
+  }
+  surface(x: number, z: number) {
+    const n = this.roads.near(x, z)
+    if (n && n.d <= n.r.half) return ROAD.topM + this.roads.deck(n.r, n.s)
+    return this.ground(x, z, this.shore(x, z), n)
   }
   /** Height of the ground. ROAD: level under the tar, a bank down to the field, a ramp up to each bridge. */
-  ground(x: number, z: number, s = this.shore(x, z)) {
-    const h = this.land(x, z, s),
-      n = this.roads.near(x, z)
+  ground(x: number, z: number, s = this.shore(x, z), n = this.roads.near(x, z)) {
+    const h = this.land(x, z, s)
     if (!n || n.d > n.r.half + 34) return h
     const y = ROAD.topM + this.roads.deck(n.r, n.s)
     if (s > -1 && y > 3) return h

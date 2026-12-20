@@ -1,0 +1,1 @@
+import{L as e,M as t,i as n}from"./rescue-Cb6p833H.js";function r(){return n(e.find(e=>e.key===`chengi`),t(),`autumn`)}export{r as default};

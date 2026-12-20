@@ -164,3 +164,17 @@ select {
     top: 58px;
   }
 }
+
+.jobs {
+  width: min(560px, 100%);
+  min-width: 0;
+}
+.trade-jobs .btn {
+  white-space: normal;
+  height: auto;
+  min-height: 42px;
+  text-align: left;
+}
+.jobs .fare > span {
+  min-width: 0;
+}

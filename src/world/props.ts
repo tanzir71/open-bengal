@@ -1,6 +1,7 @@
 // What stands on the land, from a hash of the place it stands on. From places/sky/src/world/props.ts.
 // Changed: no helipads, no clearings, tea by place instead of by front, and ROAD, which keeps the road clear and in sight.
 import { type World, hash, vn } from './world'
+import { TRAVEL as T } from '../road/tuning'
 import { country } from '../life/roles'
 // Tea country: Moulvibazar, Habiganj and Sylhet
 const [teaW, teaN] = country(91.3, 25.2),
@@ -32,18 +33,20 @@ export function scatterTile(world: World, ox: number, oz: number) {
   const tea = ox > teaW && ox < teaE && oz > teaN && oz < teaS
   const props: Prop[] = []
   function put(name: string, x: number, z: number, ry: number, s = 1, y: number | null = null) {
+    if (world.yardDistance(x, z) < T.clearRadiusM) return
     const n = world.roads.near(x, z)
     if (n) {
       const [room, tall] = /block/.test(name)
-        ? [11, 14]
+        ? [T.blockSetbackM, 14]
         : /house/.test(name)
           ? [8, 5]
           : /^(field|paddy|tea|pond)/.test(name)
             ? [10, 0]
             : /reeds/.test(name)
               ? [3, 0]
-              : [5, 7]
+              : [T.treeSetbackM, 7]
       if (n.d < n.r.half + room) return
+      if (tall > 0 && tall < 14 && hash(Math.floor(x), Math.floor(z), 15) > T.canopyShare) return
       // The camera looks toward -x, -z. Nothing tall stands between it and the road.
       for (let d = 3; d < tall * 1.41 + 4; d += 5) {
         const m = world.roads.near(x - d * 0.707, z - d * 0.707)
@@ -83,31 +86,24 @@ export function scatterTile(world: World, ox: number, oz: number) {
       }
       if (B === 8) {
         if (!ok(X, Z, 5)) continue
-        if ((a + b) % 2 && s < -5) {
-          let k =
-            r2 < 0.4 ? 'town_block_a' : r2 < 0.58 ? 'town_block_b' : r2 < 0.84 ? 'town_block_c' : 'house_tin'
-          put(k, X, Z, ((r < 0.5 ? 0 : 1) * Math.PI) / 2 + 0, 0.95)
+        if ((a + b) % 2 && s < -5 && hash(a, b, 14) < T.blockShare) {
+          let k = r2 < 0.4 ? 'town_block_a' : r2 < 0.58 ? 'town_block_b' : r2 < 0.84 ? 'town_block_c' : 'house_tin'
+          put(k, X, Z, ((r < 0.5 ? 0 : 1) * Math.PI) / 2, T.blockScale)
         } else if (r < 0.25) put('mango_tree', X, Z, ry, sc * 0.8)
         continue
       }
       if (B === 1 || B === 10) {
         if (D > 0 && r < 0.74 && s < -6) {
           const p_ = hash(Math.floor(a / 2), Math.floor(b / 3), 21) * 0.6 + vn(X * 0.011, Z * 0.011) * 0.4,
-            mix = { winter: 'eebdabc', summer: 'cabaeba', monsoon: 'ddadbda', autumn: 'aabaacb' }[
-              world.season
-            ]
+            mix = { winter: 'eebdabc', summer: 'cabaeba', monsoon: 'ddadbda', autumn: 'aabaacb' }[world.season]
           put('field_' + mix[Math.min(6, Math.floor(p_ * 7))], x, z, 0, 1, H_(x, z) + 0.02)
         } else if (r < 0.83) put('coconut_palm', X, Z, ry, sc)
         else if (r < 0.9) put('banana_clump', X, Z, ry, sc)
         continue
       }
-      if (
-        tea &&
-        (B === 2 || B === 3) &&
-        vn(X * 0.012 + 3, Z * 0.012) > 0.36
-      ) {
-        if (r < 0.86) put('tea_rows', x, z, 0.35, 0.95, H_(x, z) - 0.1)
-        else if (r < 0.95) put('rain_tree', X, Z, ry, sc)
+      if (tea && (B === 2 || B === 3) && vn(X * 0.012 + 3, Z * 0.012) > 0.36) {
+        if (r < T.teaPlotShare) put('tea_rows', x, z, 0.35, T.teaPlotScale, H_(x, z) - 0.1)
+        else if (r > 0.91) put('rain_tree', X, Z, ry, sc)
         continue
       }
       if (B === 2 && r2 < 0.07 && s < -8) {
@@ -115,8 +111,7 @@ export function scatterTile(world: World, ox: number, oz: number) {
         continue
       }
       if (B === 2) {
-        if (r < 0.13)
-          put(r2 < 0.6 ? 'house_tin' : 'house_thatch', X, Z, (Math.floor(r2 * 8) * Math.PI) / 4, 1)
+        if (r < 0.13) put(r2 < 0.6 ? 'house_tin' : 'house_thatch', X, Z, (Math.floor(r2 * 8) * Math.PI) / 4, 1)
         else if (r < 0.42) put('mango_tree', X, Z, ry, sc)
         else if (r < 0.6) put('rain_tree', X, Z, ry, sc * 1.15)
         else if (r < 0.8) put('coconut_palm', X, Z, ry, sc * 1.05)

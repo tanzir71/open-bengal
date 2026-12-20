@@ -12,7 +12,7 @@ const TAG = SAVE.key + '1.'
 const MIGRATE: Record<number, (data: any) => any> = {
   /* 1: (data) => ({ ...data, newField: default }) lifts version 1 to 2 */
 }
-const pack = (data: unknown, n: number) => {
+export const pack = (data: unknown, n: number) => {
   const body = JSON.stringify(data)
   return JSON.stringify({ v: SAVE.version, n, sum: hash(body), body })
 }

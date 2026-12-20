@@ -42,10 +42,12 @@ export function crossingCard(j: Journey) {
 }
 export function signs(j: Journey) {
   if (j.moving || j.s.crossing) return ''
-  const at = j.s.feet.a
+  const near = j.near
   return (
     j.doors
-      .map((d) => btn('enter:' + d.c.id, (Math.abs(at - d.a) < C.reachM ? 'E · ' : '') + d.c.job, 'ink', d.c.icon))
+      .map((d, i) =>
+        btn('enter:' + d.c.id, (d === near ? 'E · ' : '') + d.c.job, !i && !j.ticket ? 'mustard' : 'ink', d.c.icon),
+      )
       .join('') +
     (!j.ticket && port(j.here.id) ? btn('gate', j.here.kind === 'border' ? 'Border' : 'Ferry', 'teal') : '')
   )

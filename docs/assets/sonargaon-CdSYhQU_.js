@@ -1,0 +1,1 @@
+import{r as e,v as t}from"./run-62w26Prn.js";function n(){return e({seed:t()})}export{n as default};

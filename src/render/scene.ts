@@ -28,7 +28,8 @@ export class Scene {
   sun = new T.DirectionalLight()
   sky = new T.HemisphereLight()
   batches = new Batches(this.scene)
-  water = makeWater()
+  phone = matchMedia('(max-width:900px),(pointer:coarse)').matches
+  water = makeWater(this.phone)
   roads: RoadMeshes
   tiles = new Map<number, ReturnType<typeof terrain>>()
   private queue: { x: number; z: number; d: number; key: number }[] = []
@@ -46,7 +47,6 @@ export class Scene {
     )
   }
   private focus!: Focus
-  phone = matchMedia('(max-width:900px),(pointer:coarse)').matches
   constructor(
     readonly world: World,
     box: HTMLElement,
@@ -131,6 +131,7 @@ export class Scene {
         t = terrain(this.world, job.x, job.z, prefs.light)
       this.tiles.set(job.key, t)
       if (t.terr.visible) this.scene.add(t.terr)
+      if (t.water && !this.water.mesh.visible) this.wet = -1
     }
     const wx = Math.round(x / 128),
       wz = Math.round(z / 128),
@@ -179,12 +180,15 @@ export class Scene {
     this.focus = f
     const seen = this.visible
     b.begin()
-    for (const tile of this.tiles.values())
+    for (const tile of this.tiles.values()) {
+      // Cull whole tiles horizontally. Elevation only affects the vertical projection.
+      if (Math.abs((tile.x - X - tile.z + Z) * 0.707) > c.right + tileM + 14) continue
       for (const p of tile.props) {
         if (prefs.light && p.name.startsWith('field_')) continue
         if (!seen(p.x, p.z, p.y + 5, 14)) continue
         b.prop(p.name, p.x, p.y, p.z, p.ry, p.s, prefs.light || (p.x - X) ** 2 + (p.z - Z) ** 2 > FAR_M ** 2)
       }
+    }
     this.roads.put(b, seen)
     actors(this)
     b.end()

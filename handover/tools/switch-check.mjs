@@ -13,10 +13,17 @@ while (stack.length) {
   else route.push(stack.pop())
 }
 const server = await preview({ build: { outDir: process.env.SWITCH_DIR || 'docs' }, preview: { port: 4189 } })
+const phone = process.env.VIEW === 'phone'
 const b = await chromium.launch({ channel: 'chrome', args: ['--mute-audio', '--enable-unsafe-swiftshader'] })
 try {
   for (const who of ['m', 'f']) {
-    const p = await b.newPage({ viewport: { width: 1024, height: 650 }, serviceWorkers: 'block' })
+    const p = await b.newPage({
+      viewport: phone ? { width: 844, height: 390 } : { width: 1024, height: 650 },
+      hasTouch: phone,
+      isMobile: phone,
+      deviceScaleFactor: phone ? 2 : 1,
+      serviceWorkers: 'block',
+    })
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
     await p.goto(server.resolvedUrls.local[0])
@@ -36,17 +43,33 @@ try {
         return life.purse
       })
       assert.deepEqual(purse, { Tk: 1500, '₹': 0 })
-      const stamp = Date.now()
-      await p.evaluate((i) => {
+      // Time selection through the first visible frame in the browser. Keep the
+      // automation process and its polling interval out of the timing sample.
+      const { ms, gap } = await p.evaluate(async (i) => {
+        const start = performance.now()
+        let last = start,
+          gap = 0
         document.querySelector('[data-act="pick:' + i + '"]').click()
         document.querySelector('[data-act=go]').click()
+        for (;;) {
+          await new Promise(requestAnimationFrame)
+          const t = performance.now()
+          gap = Math.max(gap, t - last)
+          last = t
+          if (t - start > 90000 || document.querySelector('#bar').dataset.screen === 'failed')
+            throw Error('Could not open ' + i)
+          const frame = document.querySelector('iframe')
+          if (
+            life.role === i &&
+            frame?.style.visibility === 'visible' &&
+            !document.querySelector('#bar').dataset.screen
+          ) {
+            return { ms: Math.round(t - start), gap: Math.round(gap) }
+          }
+        }
       }, id)
-      await p.waitForFunction(
-        (i) => life.role === i && document.querySelector('#bar').dataset.screen === '' && stage.open,
-        id,
-        { timeout: 90000, polling: 150 },
-      )
-      times.push(Date.now() - stamp)
+      times.push(ms)
+      if (ms >= 2000) console.log(who, route[index - 1] || 'road', 'to', id, ms, 'ms. Longest frame in ms', gap)
       assert.equal(await p.evaluate(() => life.who), who)
       if (index === 20) {
         const change = (await heap()) - base
@@ -69,6 +92,7 @@ try {
     assert.deepEqual(await p.evaluate(() => life.purse), { Tk: 1500, '₹': 0 })
     assert.deepEqual(errors, [])
     await p.close()
+    assert.ok(times.at(-1) < (phone ? 6000 : 3000), 'Switch time exceeded the target')
   }
 } finally {
   await b.close()

@@ -64,7 +64,7 @@ export function travelUI(j: Journey, hud: HTMLElement) {
       )
     const a = j.ticket
       ? btn('down', j.s.down ? 'Stay aboard' : 'Get down', 'ink', 'pin')
-      : btn('board', 'Departures', 'mustard', 'ticket')
+      : btn('board', 'Departures', j.doors.length ? 'ink' : 'mustard', 'ticket')
     const truck = j.s.truck
     return wrap(
       a +

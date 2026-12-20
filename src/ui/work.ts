@@ -1,9 +1,9 @@
 // From reference/ui screens 07, 08, 14 and 15 with live prices, deadlines and receipts.
 import type { Journey } from '../road/journey'
 import { jobs } from '../road/work'
-import { btn, title, body, spr, wrap, panel } from './parts'
+import { btn, title, body, spr, glyph, wrap, panel } from './parts'
 import { WORK, TRAVEL as T } from '../road/tuning'
-import { dayAndTime } from '../life/roles'
+import { dayAndTime, ROLES } from '../life/roles'
 const where = { hand: 'On your lap', roof: 'On the roof', load: 'Truck load' }
 const goods = (size: keyof typeof where) =>
   spr('item_c_' + (size === 'hand' ? 'tiffin' : size === 'roof' ? 'crate' : 'sacks'))
@@ -13,7 +13,30 @@ export function work(j: Journey, history: boolean) {
     r = s.receipt,
     name = (id: string) => j.net.by[id].en
   const footer = wrap(btn('back', 'Back') + (history ? '' : btn('history', 'Past journeys')))
-  const heading = wrap(title('Work for the road', 'must') + body(dayAndTime(s.t)))
+  const local = j.moving ? [] : j.doors
+  const featured = local
+    .map(
+      ({ c }, i) =>
+        `<button class="fare row g12 p-${i === 0 ? 'mustard' : 'paper'}" data-act="trade:${c.id}">${glyph(c.icon)}
+      <span class="col g6">${title(c.job)}${body(c.goal, '')}</span>${title(j.life.seen[c.id] ? 'Resume' : 'Play')}</button>`,
+    )
+    .join('')
+  const elsewhere = ROLES.filter((c) => !local.some((d) => d.c === c))
+    .map((c) => btn('trade:' + c.id, c.job + ' · ' + c.place, 'ink', c.icon))
+    .join('')
+  const heading =
+    wrap(title(j.moving ? 'Work on the road' : 'Work in ' + j.here.en, 'must') + body(dayAndTime(s.t)), 'sp') + featured
+  const board = (deliveries: string) =>
+    panel(
+      'ink',
+      heading +
+        title('Deliveries') +
+        deliveries +
+        footer +
+        (elsewhere ? title(local.length ? 'Trades elsewhere' : 'Trades') + wrap(elsewhere, 'trade-jobs') : ''),
+      'col g12 jobs',
+    )
+
   if (history)
     return panel(
       'ink',
@@ -44,20 +67,16 @@ export function work(j: Journey, history: boolean) {
       'col g12 textcard',
     )
   if (c)
-    return panel(
-      'ink',
-      heading +
-        wrap(goods(c.job.size) + title(c.job.en + ' to ' + name(c.job.to))) +
+    return board(
+      wrap(goods(c.job.size) + title(c.job.en + ' to ' + name(c.job.to))) +
         title('Due ' + dayAndTime(c.start + c.job.within) + ' · Tk ' + c.job.tk, 'must') +
         body(where[c.job.size] + ' · ' + c.job.kg + ' kg · ' + c.job.km + ' km') +
         (!j.ticket
           ? wrap(
-              (c.job.size === 'load' ? '' : btn('board:' + c.job.to, 'Buy a seat', 'mustard')) +
+              (c.job.size === 'load' ? '' : btn('board:' + c.job.to, 'Buy a seat', local.length ? 'ink' : 'mustard')) +
                 (!j.net.crosses(s.stop, c.job.to) ? btn('truck:' + c.job.to, 'Find a truck') : ''),
             )
-          : body('Get down at ' + name(c.job.to))) +
-        footer,
-      'col g12 textcard',
+          : body('Get down at ' + name(c.job.to))),
     )
   const list = !j.moving
     ? jobs(j)
@@ -67,8 +86,8 @@ export function work(j: Journey, history: boolean) {
   ${body(o.slot + ' · within ' + Math.floor(o.within / 60) + ' h ' + (o.within % 60) + ' min', 'teal')}</span>${title('Tk ' + o.tk)}</button>`,
         )
         .join('')
-    : body('Get down at a stop to find work.')
-  return panel('ink', heading + list + footer, 'col g8 textcard')
+    : body('Get down at a stop to pick up a delivery.')
+  return board(list)
 }
 export function encounter(j: Journey) {
   const s = j.s,

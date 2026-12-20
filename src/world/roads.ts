@@ -1,4 +1,5 @@
 // The road network as drawing and rules both need it. Port of reference/lookdev/roads.js. No Three.js here.
+import { TRAVEL as T } from '../road/tuning'
 export const ROAD = {
   laneM: 3.6,
   shoulderM: 2.2,
@@ -160,3 +161,20 @@ export async function openRoads(base = './world/') {
 /** Metres from the middle of the road to a lane, as it was drawn. g: 1 for traffic going the way it was drawn. lane 1 is the outer one. We keep left. */
 export const laneOff = (r: Road, g: number, lane: number) =>
   -g * (r.lanes > 1 ? ROAD.medianM / 2 + (r.lanes - Math.min(lane, r.lanes) + 0.5) * ROAD.laneM : ROAD.laneM * 0.5)
+
+// From src/sim/walk.ts. The terrain and walker must share the same boarding point.
+export function station(roads: Roads, stop: Stop) {
+  const r = roads.roads.find((r) => r.a === stop.node || r.b === stop.node)!
+  const d = Math.min(T.standM, r.len / 2)
+  const p = roads.point(r, r.a === stop.node ? d : r.len - d)
+  const yaw = p.yaw + (Math.sin(p.yaw) < Math.cos(p.yaw) ? Math.PI : 0)
+  const sin = Math.sin(yaw),
+    cos = Math.cos(yaw)
+  const spot = (a: number, b: number, out = { x: 0, z: 0, yaw: 0 }) => {
+    out.x = p.x + sin * a + cos * b
+    out.z = p.z + cos * a - sin * b
+    out.yaw = yaw
+    return out
+  }
+  return { spot, sin, cos, yaw, half: r.half, r, stop, center: spot(0, r.half + 4) }
+}

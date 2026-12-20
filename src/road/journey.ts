@@ -7,8 +7,8 @@ import { tripState, drive, nightWait, spill } from './truck'
 import { events, departures, plan, schedule, fare, type Plan, type Call, type Ticket } from './rides'
 import { CROSS, RIDES, TRUST, DRIVE, TRAVEL as T } from './tuning'
 import { board, whereOn, step, type Ride } from '../sim/ride'
-import { station, feet, walk } from '../sim/walk'
-import type { Roads } from '../world/roads'
+import { feet, walk } from '../sim/walk'
+import { station, type Roads } from '../world/roads'
 import { clamp } from '../world/world'
 import { ROAD, type Note } from '../life/notes'
 
@@ -43,7 +43,7 @@ export class Journey {
   onChange = () => {}
   doors: ReturnType<typeof entrances> = []
   get near() {
-    return this.doors.find((d) => Math.abs(d.a - this.s.feet.a) < CROSS.reachM)
+    return this.doors.find((d) => Math.hypot(d.a - this.s.feet.a, this.s.feet.b - CROSS.doorOffsetM) < CROSS.reachM)
   }
   get s() {
     return this.life.road
@@ -93,12 +93,26 @@ export class Journey {
                           ? 'coach'
                           : 'stop'))
     const at = this.moving ? this.net.by[this.ride.to] : this.here
+    const local = this.doors[0]?.c
+    const note = ROAD[key]
     return {
       kind: 'arrive',
       stayS: T.noticeS,
       bn: at.bn,
       place: (this.moving ? 'To ' : '') + at.en,
-      ...ROAD[key],
+      ...note,
+      ...(key === 'stop' && local
+        ? {
+            icon: local.icon,
+            job: local.job,
+            goal: `Choose ${local.job} in Work or walk to the sign`,
+            keys: [
+              ['J', local.job],
+              ['E', this.near?.c.job || 'Departures'],
+              ['K', 'Map and trades'],
+            ],
+          }
+        : {}),
     } satisfies Note
   }
   private readonly walking = { x: 0, z: 0, yaw: 0 }
@@ -320,16 +334,30 @@ export class Journey {
     this.idle()
     this.onChange()
   }
+  canWalk = (_x: number, _z: number) => true
+  private walk(yaw: number, dt: number) {
+    const f = this.s.feet,
+      a = f.a,
+      b = f.b
+    walk(f, yaw, this.keys, dt, this.s.needs.includes(0))
+    if (a === f.a && b === f.b) return
+    const p = this.point
+    if (!this.canWalk(p.x, p.z)) {
+      f.a = a
+      f.b = b
+      f.speed = 0
+    }
+  }
   tick(dt: number) {
     const s = this.s
     if (s.roadside) {
-      walk(s.feet, this.ride.pose.yaw, this.keys, dt, s.needs.includes(0), T.walkRangeM, 2)
+      this.walk(this.ride.pose.yaw, dt)
       this.advance(dt)
       return
     }
     if (s.crossing) return crossingTick(this, dt)
     if (!this.moving) {
-      walk(s.feet, this.site.yaw, this.keys, dt, s.needs.includes(0))
+      this.walk(this.site.yaw, dt)
       this.advance(dt)
       this.ride.flow += dt * 26
       if (s.dwell) {

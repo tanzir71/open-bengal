@@ -1,0 +1,1 @@
+import{r as e,u as t}from"./run-B9cXhTSV.js";function n(){return e({seed:t(),season:`spring`,who:`woman`,cards:[]})}export{n as default};

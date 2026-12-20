@@ -38,7 +38,7 @@
   }
   // 4. One watermark, the host's. Nothing shows until the game is in play, so its title screen is never seen.
   const css = document.createElement('style')
-  css.textContent = '.mark{display:none!important} body:not(.ob-live)>*{opacity:0!important}'
+  css.textContent = '.mark{display:none!important} html:not(.ob-live) body>*{opacity:0!important}'
   document.head.append(css)
   // On the page and laid out: some games hide their menus instead of removing them.
   const find = (a) =>
@@ -52,6 +52,9 @@
     return true
   }
   const onTitle = () => !!(find('new') && !find('play'))
+  // The title can disappear before the local map or flight is ready. Some menus only change their text.
+  const loading = () => !!document.querySelector('.loading') ||
+    !!document.getElementById('menu')?.textContent.includes('Loading the local map')
   // 5. Every game saves when its page is hidden. That is the host's way to ask for a save at any moment.
   window.OBX = { save: () => window.dispatchEvent(new Event('pagehide')), tap, retire }
   // 6. The one key no game uses opens the regional map.
@@ -62,15 +65,20 @@
       host.map()
     }
   }, true)
-  const until = (test, then, late = 2000) => {
-    let n = 0
-    const t = setInterval(() => {
-      if (test()) clearInterval(t), then()
-      else if (++n > late) clearInterval(t), host.failed(id)
-    }, 30)
+  // React to the actual menu, including buttons installed after the game's asynchronous setup.
+  // stage.show owns the one load deadline.
+  const until = (test, then) => {
+    const check = () => {
+      if (retired) return
+      if (test()) then()
+      else setTimeout(check, 16)
+    }
+    setTimeout(check, 0)
   }
   const live = () => {
-    document.body.classList.add('ob-live')
+    if (retired) return
+    // A game can replace every class on its body while switching screens.
+    document.documentElement.classList.add('ob-live')
     host.ready(id)
     // The host tells the player what the goal is while the game is paused, and notices when they look lost.
     for (const e of ['keydown', 'pointerdown', 'pointermove', 'wheel']) addEventListener(e, () => host.touched(), { capture: true, passive: true })
@@ -84,14 +92,17 @@
   until(() => find('resume') || find('new'), () => {
     if (find('resume')) {
       tap('resume')
-      // Some games come back on their pause card. One more press and it is in play.
-      return void setTimeout(() => (tap('resume'), until(() => !onTitle(), live)), 150)
+      // Resume can first lead to a pause card. Let the game draw before revealing it.
+      return requestAnimationFrame(() => {
+        if (!onTitle() && find('resume')) tap('resume')
+        until(() => !onTitle() && !loading() && (!visit.prepared || host.playable(id)), () => requestAnimationFrame(live))
+      })
     }
     // No run yet: press through the game's own new-run screen, save, and let the host put the purse in.
     const steps = [...visit.first]
     const next = () => {
       const a = steps.shift()
-      if (a) return until(() => find(a), () => (tap(a), setTimeout(next, 90)))
+      if (a) return until(() => find(a), () => { tap(a); next() })
       until(() => (window.OBX.save(), host.born(id)), () => { retire(); location.reload() })
     }
     next()
