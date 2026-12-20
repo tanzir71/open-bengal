@@ -60,6 +60,16 @@ export class Scene {
     resize()
     addEventListener('resize', resize)
   }
+  season(value:World['season']){
+    if(this.world.season===value)return
+    this.world.season=value
+    for(const t of this.tiles.values()){
+      this.scene.remove(t.terr)
+      t.terr.geometry.dispose()
+    }
+    this.tiles.clear()
+    this.last=this.wet=-1
+  }
   mood(name: keyof typeof MOOD) {
     const M = MOOD[name],
       u = this.water.mesh.material.uniforms

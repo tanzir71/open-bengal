@@ -9,6 +9,9 @@ import { makeLost } from './life/lost'
 import { ROAD, arriving, paused, reminding } from './life/notes'
 import { autosave, makeSaves } from './life/save'
 import { makeStage } from './life/stage'
+import { album,capture } from './ui/album'
+import { bring } from './ui/bring'
+import { dayAndTime } from './life/roles'
 import { boardFerry,cross,exchange,gate,stamp } from './road/crossings'
 import { jobs, take, errand } from './road/work'
 import { work } from './ui/work'
@@ -41,9 +44,10 @@ const sound=new Sound()
 addEventListener('pointerdown',()=>sound.init(),{once:true})
 addEventListener('keydown',()=>sound.init(),{once:true})
 j.horn=ok=>sound.horn(ok)
+const imports=bring(life)
 const hud=document.getElementById('hud')!,ui=travelUI(j,hud),trucks=truckUI(j)
 await world.prepare(j.point.x,j.point.z)
-const scene=new Scene(world,box),{focus,draw}=travelView(j,scene)
+const scene=new Scene(world,box),{focus,draw,refresh}=travelView(j,scene)
 scene.stream(focus(),true)
 
 // ---- what to do here. The goal changes with the place, so every arrival says it, a lost player is reminded, and pause shows it
@@ -121,11 +125,12 @@ function render(next:string){
   note.hide()
   mapKey.hidden=!!screen
   const at=resumeId==='road'?where():role(resumeId).place
-  bar.innerHTML=screen==='title'?home(canResume?at:'',saves.persistent):
+  bar.innerHTML=screen==='title'?home(canResume?at:'',saves.persistent,btn('bring','Bring old saves','ink','upload')):
+    screen==='bring'?imports.page():screen==='album'?album(saves):
     screen==='about'?about:screen==='new'?setup(who,canResume):
     screen==='work'||screen==='history'?work(j,screen==='history'):
     screen==='board'?ui.terminal(ui.dest):
-    screen==='pause'?pause(life,where()):
+    screen==='pause'?pause(life,where(),btn('album','Album')+btn('bring','Bring old saves')):
     screen==='map'||screen==='trades'?atlas(screen,selected,life,position(),where(),stage.peek,screen==='map'&&started?ui.map(ROLES[selected-1]?.stops[0]):''):
     screen==='lift'?lift(role(target),origin):
     screen==='failed'?panel('ink',title('Could not open '+role(target).place+'. Your journey is saved.')+btn('back','Go back','mustard')):''
@@ -143,6 +148,7 @@ function be(id:string){
   here='road'
   resumeId=id
   if(id==='road'){
+    refresh(stage.saved)
     render('')
     lost.arrive(sec())
     onRoad()
@@ -155,7 +161,26 @@ function be(id:string){
 }
 function action(a:string){
   const [cmd,id]=a.split(':')
-  if(cmd==='enter'){
+  if(cmd==='photo'){
+    draw(performance.now())
+    const ok=capture(saves,scene.renderer.domElement,j.where+' · '+dayAndTime(j.s.t))
+    note.show({kind:'remind',goal:ok?'Photo added to your album.':'Could not save this photo.',keys:[],stayS:3})
+  }else if(cmd==='bring'){
+    imports.clear()
+    render('bring')
+  }else if(cmd==='scan'||cmd==='paste'){
+    if(cmd==='scan')imports.scan()
+    else imports.paste(document.querySelector<HTMLTextAreaElement>('#tradeText')!.value)
+    render('bring')
+  }else if(cmd==='copy'){
+    if(imports.take(id)){
+      if(!canResume){target='road';render('new');return}
+      saves.saveRun(life)
+      refresh(stage.saved)
+    }
+    render('bring')
+  }
+  else if(cmd==='enter'){
     if(j.ticket)j.leave()
     origin=position()
     be(id)
@@ -206,7 +231,8 @@ function action(a:string){
   else if(cmd==='new'){ target='road'; who=life.who; render('new') }
   else if(cmd==='who'){who=id==='m'?'m':'f';render('new')}
   else if(cmd==='start'){
-    Object.assign(life,newLife(newSeed(),who))
+    const pending=canResume?{}:life.shelves
+    Object.assign(life,newLife(newSeed(),who),{shelves:pending})
     j.reset()
     origin=position()
     started=canResume=true
@@ -216,7 +242,8 @@ function action(a:string){
   else if(cmd==='cancel'||cmd==='road')be('road')
   else if(cmd==='title'){saved.now();started=false;resumeId='road';render('title')}
   else if(cmd==='back'){
-    if(screen==='work'||screen==='history'){
+    if(screen==='album'||screen==='bring')render(started?'pause':'title')
+    else if(screen==='work'||screen==='history'){
       j.s.receipt=null;render('');onRoad();saved.now()
     }else if(screen==='map'||screen==='trades'||screen==='failed'){
       if(returnTo==='title')render('title')
@@ -249,7 +276,14 @@ function action(a:string){
   }else if(cmd==='go')be(ROLES[selected-1]?.id||'road')
   else render(cmd)
 }
-bar.onchange=e=>{const el=e.target as HTMLSelectElement;if(el.id==='destination')bar.innerHTML=ui.terminal(el.value)}
+bar.onchange=async e=>{
+  const input=e.target as HTMLInputElement
+  if(input.id==='tradeFile'){
+    const file=input.files?.[0]
+    if(file){imports.paste(file.size>2000000?'':await file.text());if(screen==='bring')render('bring')}
+    return
+  }
+  const el=e.target as HTMLSelectElement;if(el.id==='destination')bar.innerHTML=ui.terminal(el.value)}
 hud.onclick=e=>{
   const a=(e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act
   if(a){lost.touch(sec()); action(a)}
@@ -266,6 +300,7 @@ bar.addEventListener('error',e=>{
 },true)
 mapKey.onclick=()=>action('map')
 addEventListener('keydown',e=>{
+  if(e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLInputElement)return
   if(e.repeat||e.altKey||e.metaKey||e.ctrlKey)return
   const k=e.code,menu=screen==='map'||screen==='trades'
   if(k==='KeyK'){e.preventDefault();action(screen==='lift'?'cancel':menu?'back':'map');return}
@@ -285,6 +320,7 @@ addEventListener('keydown',e=>{
       if(j.s.truck.mode==='helper'&&j.s.event?.kind==='gap'&&(k==='KeyA'||k==='KeyD'))action(k==='KeyA'?'hold':'wave')
     }else if(!j.ticket&&k==='KeyT')action('truck')
     const event=j.s.event?.kind
+    if(k==='KeyP')action('photo')
     if(k==='KeyJ')action('work')
     if(event==='hawker'&&e.key==='1')action('egg')
     if(event==='hawker'&&e.key==='2')action('water')

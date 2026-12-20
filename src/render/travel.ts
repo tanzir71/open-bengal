@@ -1,6 +1,7 @@
 // From reference/lookdev/main.js lamps, shots.js stops and src/render/scene.ts batches.
 import * as T from 'three'
 import type { Scene } from './scene'
+import { sights } from './sights'
 import { whereOn } from '../sim/ride'
 import clothes from '../../public/person/index.json'
 import { CROSS,TRAVEL } from '../road/tuning'
@@ -11,6 +12,7 @@ export function travelView(j:Journey,scene:Scene){
   const beam=new T.Mesh(new T.PlaneGeometry(TRAVEL.lightWidthM,TRAVEL.lightLengthM).rotateX(-Math.PI/2).translate(0,0,14),beamMat)
   beam.renderOrder=4
   scene.scene.add(beam)
+  const parked=sights(scene)
   const b=scene.batches,world=scene.world
   const ground=(x:number,z:number)=>world.ground(x,z)
   function focus(){
@@ -68,6 +70,8 @@ export function travelView(j:Journey,scene:Scene){
   const car=(name:string,road:typeof j.site.r,at:number,g:number,lane:number)=>scene.drive(name,road,at,g,lane)
   function actors(){
     const r=j.ride,p=r.pose
+    const pos=j.point
+    parked.draw(pos.x,pos.z)
     beam.visible=j.moving&&j.mood==='night'
     if(j.s.crossing==='ferry'){
       const q=j.point,scale=CROSS.deckScale,x=Math.sin(q.yaw),z=Math.cos(q.yaw),f=j.s.feet
@@ -107,8 +111,9 @@ export function travelView(j:Journey,scene:Scene){
   }
   let last=''
   function draw(t:number){
+    scene.season(j.season)
     if(last!==j.mood)scene.mood(j.mood),last=j.mood
     scene.draw(focus(),t/1000,actors)
   }
-  return {focus,draw}
+  return {focus,draw,refresh:parked.refresh}
 }

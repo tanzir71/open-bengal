@@ -47,12 +47,12 @@ export class Journey {
     return this.site.spot(f.a,this.site.half+4+f.b)
   }
   get hour(){return this.s.t/60%24}
-  get season(){return ['winter','summer','monsoon','autumn'][Math.floor(this.s.t/1440)%4]}
+  get season(){return (['winter','summer','monsoon','autumn'] as const)[Math.floor(this.s.t/1440)%4]}
   get mood(){
     if(this.s.event?.kind==='fog')return 'fogm'
     if(this.s.event?.kind==='rain')return 'storm'
     const h=this.hour
-    return h<T.dawnHour||h>=T.nightHour?'night':h<T.fogHour?'fogm':h<T.morningHour||h>=T.duskHour?'dawn':'day'
+    return h<T.dawnHour||h>=T.nightHour?'night':h<T.fogHour&&this.season==='winter'?'fogm':h<T.morningHour||h>=T.duskHour?'dawn':'day'
   }
   constructor(readonly roads:Roads,readonly life:Life){
     this.net=makeNet(roads.stops)

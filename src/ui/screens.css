@@ -62,3 +62,9 @@ button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--m
   .lower-third{max-width:92vw}
 }
 
+
+.card{width:168px;padding:4px;align-items:center;text-decoration:none}
+.book{max-width:932px}
+textarea{min-height:90px;color:var(--ink);padding:8px}
+.home .menu{width:min(300px,90vw)}
+@media(min-height:551px) and (max-height:740px){.home h1 svg{max-width:202px;height:auto}.home{gap:6px}.home h1{padding:0}}

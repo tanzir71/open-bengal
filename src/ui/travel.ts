@@ -43,7 +43,7 @@ export function travelUI(j:Journey,hud:HTMLElement){
     const a=j.ticket?btn('down',j.s.down?'Stay aboard':'Get down','ink','pin'):btn('board','Departures','mustard','ticket')
     const truck=j.s.truck
     return wrap(a+btn('work','Work','ink','bag')+(!truck&&!j.ticket?btn('truck','Truck','ink','truck'):'')+(truck?.mode==='driver'?'':btn('sleep',j.s.sleep?'Wake up':j.s.dwell?'Leave now':j.ticket?'Sleep':'Rest','ink','moon'))+
-      (!j.moving?btn('food','Tea · Tk '+T.foodTk,'ink','food')+btn('water','Tk '+T.waterTk,'ink','water'):truck?.mode==='sacks'?'':btn('look','Look','ink','map'))+btn('pause','Pause','ink','pause'),'actions')
+      (!j.moving?btn('food','Tea · Tk '+T.foodTk,'ink','food')+btn('water','Tk '+T.waterTk,'ink','water'):truck?.mode==='sacks'?'':btn('look','Look','ink','map'))+btn('photo','Photo')+btn('pause','Pause','ink','pause'),'actions')
   }
   function update(t:number,force=false){
     if(!force&&t<next)return
