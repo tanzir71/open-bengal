@@ -116,3 +116,80 @@ Reused the role registry, stage and common purse. The supplied adapters read the
 The build completed with 809 indexed models, 14 outfits per character and eight new portraits. All four individual contract checks reported “fits”. A new life in the Chrome preview showed twelve pins. Entering each trade from K and returning with K worked without console errors. The road purse was Tk 1,500 after each return. Bogura needed Back to play as expected. The supplied reference icons accompany the patch so the contract check also works in a fresh checkout.
 
 Next is J2, covering every trade and switch, journeys, offline play, arrival pictures and remaining gaps.
+
+## J2 · Checking twelve trades
+
+Tested the J1 build at `fcd042d`. Reused the handover checks, the existing journey simulator and the game's own controls. The joining patch and the four source games are unchanged. The public [GitHub Pages build](https://tanzir71.github.io/open-bengal/) opened all four new pins in Chrome. Starting play and returning with K left Tk 1,500 each time, with no console or HTTP errors.
+
+### Trades and journeys
+
+- `check:cousin` found all twelve source games. All twelve fit. Sylhet's Vite plugin reminder is informational.
+- `check:stitch` passed two visits per trade, 12 played and 0 to fix. The table shows the first visit. Each pocket included the Tk 1,500 road purse, which came back intact.
+- `check:road` simulated 7,200 jobs in 120 runs over 1,540,993 km, reaching all 76 stops, with 19 goods and 486 trips abroad. Late deliveries were 7.8%, mean pay Tk 1,492, two offers 12.8% and no ride within 12 hours 1.9%. The median and 90th percentile were 5 and 11 game minutes for the wait, 179 and 525 seconds of play for the ride. There were 3.1 events per 100 km.
+- `check:journey` reached every other destination from Mohakhali with a reload. Crossings, payment, truck trust, driving restrictions and reminders passed.
+- `check:play` passed a 60-second bus ride, trade changes, reload, crossings and the Kolkata food vendor through **Take a job** on both layouts. Rahim kept Tk 680 after the fare at 1366 × 768 and Rima kept Tk 675 at 844 × 390. The map showed 12 pins and the deck held 13 cards including the road.
+
+| Trade | Own funds (Tk) | First pocket (Tk) | Start from pin |
+|---|---:|---:|---:|
+| Rajshahi | 9,000 | 10,500 | 24 km, in Puthia |
+| Bogura | 2,400 | 3,900 | 1 km |
+| Khulna | 800 | 2,300 | 6 km |
+| Chittagong | 900 | 2,400 | 2 km |
+
+### Arrival review
+
+Inspected all eight [arrival pictures](../arrivals/) against screens 25–28 and p7. All eight reported ready. The capture tool printed 4.4–5.1 seconds on desktop and 4.0–4.6 seconds on touch, including its 3.4-second hold and the screenshot. Switch measurements below use the first visible frame.
+
+| Place | 1440 × 810 | 844 × 390 |
+|---|---|---|
+| Rajshahi | [Puthia orchard](../arrivals/1440-in-rajshahi.png) with the mango goal and three key hints | [The goal](../arrivals/844-in-rajshahi.png) fits between the direction marker and basket. Spray and Trap are clear. |
+| Bogura | [The workshop](../arrivals/1440-in-bogura.png) opens paused as in screen 26 | [Back to play](../arrivals/844-in-bogura.png) is clear of the goal and continues the shift. |
+| Khulna | [Sahas farm](../arrivals/1440-in-khulna.png) shows the Today panel and the okra direction | [The arrival text](../arrivals/844-in-khulna.png) briefly covers part of “Pick okra”. |
+| Chittagong | [Port Gate 1](../arrivals/1440-in-chittagong.png) shows the shift goal, tide and jobs | [The goal](../arrivals/844-in-chittagong.png) brushes the Sampan button as in p7. Jobs remains readable. |
+
+The live desktop **Map and trades** button is larger than the hint in the reference pictures. On touch it sits over part of the top-right display in the farm and port. The scene, trade and objective agree with the references. Clock times and the port tide vary between runs.
+
+### Switches
+
+Both layouts passed 312 directed changes each. With twelve trade folders, `check:switch` covers 12 × 11 pairs per person, or 264 changes for Rahim and Rima combined. Ran it once on desktop and once with `VIEW=phone`. It includes the initial load from the road in the timing sample. Each switch checks identity, and the next map visit checks the purse.
+
+| Chrome layout | Character | Pairs | Median (ms) | Slowest (ms) | Heap change after 20 (MiB) |
+|---|---|---:|---:|---:|---:|
+| 1024 × 650 | Rahim | 132 | 400 | 1,404 | +12.4 |
+| 1024 × 650 | Rima | 132 | 361 | 1,099 | +12.9 |
+| 844 × 390 touch | Rahim | 132 | 364 | 1,300 | +11.4 |
+| 844 × 390 touch | Rima | 132 | 348 | 796 | +11.8 |
+
+For the 48 remaining changes per layout, reused the play and switch checks' browser controls. From a fresh life for each character, opened **Your trades**, scrolled to each card, entered the trade and returned to the road. Each return kept the same character, Mohakhali stop and Tk 1,500. The longest load after pressing Go was 1,517 ms at 1440 × 810 and 1,002 ms at 844 × 390. The card selection can preload assets before Go. The first animation frame after returning took at most 13 and 18 ms respectively.
+
+The twelve outfits and the road card loaded for each person. The touch deck shows cropped portraits in the available height, with names and jobs below. The desktop port worker card shows the known gap above Rahim's boots. All local switches met three seconds. First visits on Pages can take longer while downloading assets.
+
+### At the stops
+
+Booked the first bus from each new pin at Mohakhali and advanced the normal journey in 1/60-second steps. Checked the pin name, goal, destination, sign and highlighted **Take a job** at the stop. On desktop, positioned Rahim beside the sign and pressed E. On touch, Rima tapped the first trade on the board. All eight visits returned to the correct stop with the post-fare purse intact. The latest save slot after each bus trip and trade visit ranged from 3,625 to 17,634 bytes.
+
+| Stop | Desktop purse (Tk) | Touch purse (Tk) | Desktop ground | Touch ground |
+|---|---:|---:|---:|---:|
+| Rajshahi | 785 | 785 | 89.12% | 84.61% |
+| Bogura | 930 | 930 | 84.27% | 83.61% |
+| Khulna | 805 | 835 | 87.46% | 81.12% |
+| Chattogram | 785 | 785 | 87.18% | 86.75% |
+
+### Offline and rendering
+
+`check:offline` passed for Dhaka and the road. Repeated the same check with each new trade selected in turn. All five runs covered blocked storage, completed caching, an offline reload and return, interruption during a switch and explicit backup restoration. The opening counters were 641 KB for Dhaka, 671 for Rajshahi, 593 for Bogura, 381 for Khulna and 612 for Chittagong. The cold transfer test below measures the full first stop separately.
+
+Ran `check:frame` with `ALL=1` and `VERBOSE=1` on both layouts. All 76 stops and 246 road views per layout passed. The first three rows use visible ground alone and require dry footing. Roads count visible ground and water together. The measurement uses the scene before the HUD, with buildings, vehicles and other objects blocking the terrain. It samples the camera view and cannot prove that every visible point is reachable.
+
+| Sample | Touch minimum | Desktop minimum | Touch peak calls / triangles | Desktop peak calls / triangles |
+|---|---:|---:|---:|---:|
+| 15 terminals | 80.64% | 81.64% | 36 / 33,587 | 65 / 72,258 |
+| 6 ghats | 81.30% | 86.21% | 30 / 27,361 | 57 / 49,110 |
+| 55 other stops | 82.51% | 86.72% | 30 / 27,420 | 57 / 60,218 |
+| 246 road views | 72.97% | 78.10% | 39 / 44,835 | 81 / 133,420 |
+
+`check:mobile` used Chrome at 844 × 390 on AMD Radeon graphics with no CPU slowdown. The cold first stop transferred 3,599,335 bytes with the service worker blocked. Over 60 seconds the Cumilla ride averaged 59.94 fps, with median and 95th percentile frames of 16.7 and 16.8 ms, zero frames over 25 ms, 42 peak draw calls and 49,172 peak triangles.
+
+### Changes and next steps
+
+J2 adds the eight captures and these notes. No gameplay, source-game or check code changed. All nine joining items are in [open gaps](open-gaps.md). Next, measure sustained play and cold network loads on Android Chrome and iPhone Safari, review the overlapping controls on those screens and have a native reader check the Bangla signs and goals.
