@@ -1,6 +1,6 @@
 # Open Bengal: rules for coding agents
 
-A browser game made of other finished games. A country you cross by bus and truck, and eight games that are the trades you take up on the way.
+A browser game made of other finished games. A country you cross by bus and truck, and twelve games that are the trades you take up on the way.
 
 **Building it?** `handover/02-milestones.md`. **Asked to add a game, a place or a trade?** `ADDING_A_GAME.md`, and nothing else first.
 
@@ -22,8 +22,12 @@ This project: `C:\Users\tanzir\Desktop\game-stack\open-bengal`. Games marked `ga
 | sonargaon | Sonargaon (Tana Poren) | `game-stack\sonargaon` | sonargaon |
 | kolkata | Garam Tawa | `game-stack\kolkata` | garam-tawa |
 | sky | Pokkhiraj | `game-stack\pilot` | pokkhiraj |
+| rajshahi | Madhumas | `game-stack\rajshahi` | madhumas |
+| bogura | Doi Pata | `game-stack\bogura` | doi-pata |
+| khulna | Jonaki | `game-stack\khulna` | khulna |
+| chittagong | High Water | `game-stack\chittagong` | chittagong |
 
-Coming later, built in their own folders: `game-stack\chittagong`, `game-stack\bogura`, `game-stack\rajshahi`. **Do not build them here.** They join by `ADDING_A_GAME.md` when they are done.
+Khulna and Chittagong were built as "districts" with a small host of their own, before this project had a contract. That host is what runs here, untouched. Their district interface is not used.
 
 Each plays at `https://tanzir71.github.io/<repo>/`. The exact path, commit and link are in `src/cousins/<id>/cousin.json`. Those folders are **read only**: never edit, build or commit in them. Copies are already in `places/` and `public/places/`.
 

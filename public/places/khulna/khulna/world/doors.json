@@ -1,0 +1,10 @@
+[
+  {"id":"north-jashore","kind":"road","at":{"lon":89.4358,"lat":22.9919},"game":[2367,283],"to":"The Jashore road north through Phultala and Noapara"},
+  {"id":"west-satkhira","kind":"road","at":{"lon":89.2504,"lat":22.7886},"game":[518,2563],"to":"The Satkhira road west past Chuknagar"},
+  {"id":"east-bagerhat","kind":"road","at":{"lon":89.6595,"lat":22.8573},"game":[4721,1802],"to":"Over the Rupsha bridge towards Bagerhat and Mongla"},
+  {"id":"north-east-terokhada","kind":"road","at":{"lon":89.6929,"lat":22.9788},"game":[5064,456],"to":"Terokhada and the Gopalganj road"},
+  {"id":"south-pasur","kind":"water","at":{"lon":89.63,"lat":22.3496},"game":[4418,7425],"to":"Down the Pasur to Mongla and the Bay"},
+  {"id":"sonadanga-bus","kind":"road","at":{"lon":89.542,"lat":22.8186},"game":[3394,2234],"to":"Sonadanga bus terminal: buses to Dhaka, Jashore, Satkhira, Barishal"},
+  {"id":"khulna-rail","kind":"rail","at":{"lon":89.5581,"lat":22.8202},"game":[3718,2190],"to":"Khulna railway station: trains to Rajshahi, Dhaka and Benapole"},
+  {"id":"rupsha-ghat","kind":"water","at":{"lon":89.5586,"lat":22.823},"game":[3726,2114],"to":"Rupsha ghat: launches and trawlers down the rivers"}
+]

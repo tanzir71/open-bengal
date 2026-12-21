@@ -1,0 +1,85 @@
+.ctg-port {
+  &.overlay #controls,
+  &.overlay #port {
+    display: none;
+  }
+  #menu:not([hidden]) {
+    font: 18.667px/20px 'ctg-Jersey 10';
+    background: rgba(14, 42, 46, 0.6);
+    padding: 16px 16px 42px;
+    overflow: auto;
+    touch-action: pan-y;
+  }
+  .title-art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .dither {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: max(58vw, 540px);
+    image-rendering: pixelated;
+  }
+  .home {
+    position: relative;
+    justify-self: start;
+    margin-left: 5vw;
+    max-width: 90vw;
+    text-shadow: 2px 2px var(--ink);
+  }
+  .home h1 {
+    margin-bottom: 16px;
+  }
+  .home .btn {
+    flex: 1;
+  }
+  .credit {
+    position: absolute;
+    left: 24px;
+    bottom: 12px;
+    max-width: calc(100% - 180px);
+    text-shadow: 2px 2px var(--ink);
+  }
+  .dialog {
+    max-width: min(470px, 94vw);
+    width: max-content;
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+    touch-action: pan-y;
+  }
+  .dialog .btn {
+    flex-shrink: 0;
+  }
+  .dialog a {
+    color: var(--mint);
+  }
+  input,
+  select {
+    font: inherit;
+    background: var(--paper);
+    border: 2px solid var(--raise);
+    color: var(--ink);
+    padding: 4px;
+    user-select: text;
+    max-width: 100%;
+  }
+  input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+  }
+  @media (max-height: 540px) {
+    .home {
+      gap: 4px;
+    }
+    .home h1 {
+      margin: 0;
+    }
+    .credit {
+      bottom: 2px;
+      left: 10px;
+    }
+  }
+}

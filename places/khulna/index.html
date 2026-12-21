@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex" />
+    <script>window.OB_PLACE = "khulna"</script>
+    <script src="../bridge.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Jonaki – A Farming Game in Khulna, Bangladesh</title>
+    <meta name="author" content="Tanzir Rahman" />
+  </head>
+  <body class="khulna">
+    <canvas id="land" aria-label="Sahas homestead and the surrounding Khulna district"></canvas>
+    <main id="district" class="khulna"></main>
+    <div id="controls"></div>
+    <section id="overlay">
+      <div class="intro">
+        <h1 class="t-big">Jonaki <span lang="bn">জোনাকি</span></h1>
+        <p class="t-title">A farming game set in Khulna, Bangladesh</p>
+        <p class="t-body">Grow vegetables in Sahas and carry fireflies home after dusk.</p>
+        <p class="t-body mut" id="loading">Opening the farm…</p>
+        <noscript>Enable JavaScript and WebGL 2 to play.</noscript>
+      </div>
+    </section>
+    <div id="rotate" class="p-ink t-title">Turn your phone sideways to play</div>
+    <a class="mark" href="https://tanziro.com/" target="_blank" rel="noopener">tanziro.com</a>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

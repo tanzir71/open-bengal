@@ -40,9 +40,11 @@
   const css = document.createElement('style')
   css.textContent = '.mark{display:none!important} html:not(.ob-live) body>*{opacity:0!important}'
   document.head.append(css)
+  // The attributes the family's games name their buttons with. Chittagong and Khulna were built with data-menu and data-action.
+  const NAMES = ['act', 'do', 'menu', 'action']
   // On the page and laid out: some games hide their menus instead of removing them.
   const find = (a) =>
-    [...document.querySelectorAll(`[data-act="${a}"],[data-do="${a}"]`)].find((b) => b.getClientRects().length)
+    [...document.querySelectorAll(NAMES.map((n) => `[data-${n}="${a}"]`).join(','))].find((b) => b.getClientRects().length)
   const tap = (a) => {
     const b = find(a)
     if (!b) return false

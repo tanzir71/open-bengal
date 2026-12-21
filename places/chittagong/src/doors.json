@@ -1,0 +1,37 @@
+[
+  {
+    "id": "north-dhaka-road",
+    "kind": "road",
+    "at": { "lon": 91.7543, "lat": 22.4129 },
+    "game": [2567, 0],
+    "to": "Dhaka-Chattogram highway, towards Kattali and Sitakunda"
+  },
+  {
+    "id": "north-hathazari",
+    "kind": "road",
+    "at": { "lon": 91.8188, "lat": 22.4061 },
+    "game": [4809, 0],
+    "to": "Oxygen and the Hathazari road"
+  },
+  {
+    "id": "east-kalurghat",
+    "kind": "road",
+    "at": { "lon": 91.948, "lat": 22.3016 },
+    "game": [9216, 4111],
+    "to": "Kalurghat and the Kaptai road"
+  },
+  {
+    "id": "south-anwara",
+    "kind": "road",
+    "at": { "lon": 91.948, "lat": 22.25 },
+    "game": [9216, 6016],
+    "to": "Over the Shah Amanat Bridge to Anwara and Cox's Bazar"
+  },
+  {
+    "id": "sea",
+    "kind": "water",
+    "at": { "lon": 91.7145, "lat": 22.1475 },
+    "game": [1200, 9800],
+    "to": "The Bay of Bengal past Anchorage A"
+  }
+]

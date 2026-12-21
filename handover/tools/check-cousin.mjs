@@ -29,30 +29,34 @@ for (const c of list) {
   if (!/src="(\.?\/)src\/main\.ts"/.test(html)) fix('index.html must start the game with <script type="module" src="/src/main.ts">')
   for (const f of find(/(?:fetch|loadAsync|new URL|Worker)\(\s*[`'"]\//)) fix(`${f} loads a file by a path that starts with /. Use ./ so it works one folder down`)
   // start, go on, stop
-  const act = (a) => html.includes(`="${a}"`) || any(new RegExp(`data-(?:act|do)=\\\\?["'\`]${a}\\b|["'\`]${a}["'\`]`))
-  if (!any(/data-(act|do)=/) && !html.includes('data-act=')) fix('buttons need data-act="...": the bridge presses them by that name')
+  const act = (a) => html.includes(`="${a}"`) || any(new RegExp(`data-(?:act|do|menu|action)=\\\\?["'\`]${a}\\b|["'\`]${a}["'\`]`))
+  if (!any(/data-(act|do|menu|action)=/) && !/data-(act|do|menu|action)=/.test(html)) fix('buttons need data-act="..." (or data-do, data-menu, data-action): the bridge presses them by that name')
   for (const a of ['new', 'resume', ...(c.first || [])]) if (!act(a)) fix(`no button called "${a}" was found`)
   // the save
   if (!any(/\.run\.a/) || !any(/sum: hash\(body\)/)) fix('it does not save the way the family does. Copy src/life/save.ts and change the key')
   if (!any(/pagehide/)) fix('it must save on pagehide: that is how Open Bengal asks for a save')
-  if (c.saveKey && !any(new RegExp(`['"\`]${c.saveKey}['"\`.]`))) fix(`saveKey is "${c.saveKey}", which its code never mentions`)
+  // A host may put its own prefix in front, as 'jonaki.' + 'khulna.run.a'. Each part must be in the code
+  if (c.saveKey && c.saveKey.split('.').some((k) => !any(new RegExp(`['"\`]${k}['"\`.]`)))) fix(`saveKey is "${c.saveKey}", which its code never mentions`)
   if (any(/\b(indexedDB|sessionStorage)\b/)) see(`${find(/\b(indexedDB|sessionStorage)\b/)}: only localStorage reaches the one save. Anything kept elsewhere stays behind`)
   // the page it lives in
-  if (any(/KeyK\b|['"]k['"]/)) fix(`${find(/KeyK\b|['"]k['"]/)} uses K. K opens the regional map everywhere`)
+  // 'k' + i builds a name, not a key
+  if (any(/KeyK\b|['"]k['"](?!\s*\+)/)) fix(`${find(/KeyK\b|['"]k['"](?!\s*\+)/)} uses K. K opens the regional map everywhere`)
   if (any(/\b(window\.top|window\.parent|top\.location|parent\.)/)) see('it reaches outside its own page')
   if (any(/location\.(assign|replace)\(|location\.href\s*=/)) fix('it navigates away. Inside Open Bengal that would lose the frame')
   if (!/class="mark"/.test(html) && !any(/class=\\?["']mark|\.mark\b/)) see('the tanziro.com link should have class="mark", so two of them never show at once')
   // the person
-  if (has('public/models/manifest.json')) {
-    const kit = JSON.parse(read('public/models/manifest.json'))
-    if (!kit.every((m) => m.name && m.file)) fix('public/models/manifest.json must list { name, file } for every model')
+  // Most games keep their models in public/models. A game that keeps them deeper says where in cousin.json "models"
+  const dir = 'public/' + (c.models || 'models')
+  if (has(dir + '/manifest.json')) {
+    const kit = JSON.parse(read(dir + '/manifest.json'))
+    if (!kit.every((m) => m.name && m.file)) fix(`${dir}/manifest.json must list { name, file } for every model`)
     for (const [w, n] of Object.entries(c.person || {}).filter(([k]) => k === 'm' || k === 'f')) {
       const m = kit.find((q) => q.name === n)
       if (!m) { fix(`person.${w} is "${n}", which is not in its manifest`); continue }
-      const b = readFileSync(join(root, 'public/models', m.file)), nodes = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12))).nodes.map((q) => q.name)
+      const b = readFileSync(join(root, dir, m.file)), nodes = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12))).nodes.map((q) => q.name)
       for (const k of ['head', 'arm_l', 'arm_r']) if (!nodes.includes(k)) fix(`${n} has no node called ${k}, so it cannot be dressed as you`)
     }
-  } else see('no public/models/manifest.json: the road cannot borrow its models and the player cannot be dressed')
+  } else see(`no ${dir}/manifest.json: the road cannot borrow its models and the player cannot be dressed. If they are elsewhere, set "models" in cousin.json`)
   if (!c.person && !c.loose) see('cousin.json has no "person", so the player will not be the same person as everywhere else')
   // size and papers
   const size = (d) => readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? size(join(d, e.name)) : statSync(join(d, e.name)).size), 0)

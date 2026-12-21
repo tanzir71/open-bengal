@@ -1,0 +1,26 @@
+{
+  "id": "bogura",
+  "order": 10,
+  "job": "Doi maker",
+  "place": "Bogura",
+  "bn": "বগুড়া",
+  "goal": "Make doi by night, sell it round Bogura by day",
+  "keys": [["Space", "Steady, or what needs you"], ["E", "Set down and sell"], ["C", "Chalk the price slate"]],
+  "icon": "bhar",
+  "pin": [89.373, 24.848],
+  "stops": ["bogura"],
+  "first": ["new", "start"],
+  "pause": "play",
+  "source": {
+    "folder": "../bogura",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\bogura",
+    "repo": "https://github.com/tanzir71/doi-pata",
+    "commit": "40cc8a485640b18e6dfb9bb4034a05cab66b461c",
+    "live": "https://tanzir71.github.io/doi-pata/"
+  },
+  "saveKey": "doi-pata",
+  "person": {
+    "m": "doiwala",
+    "f": "doiwali"
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "worldM": [
+  9216,
+  10240
+ ],
+ "chunkM": 1024,
+ "cells": 128,
+ "gutter": 1,
+ "cellM": 8,
+ "planes": [
+  "low",
+  "high",
+  "ground",
+  "height"
+ ],
+ "heightStepM": 0.4,
+ "ground": {
+  "1": "field",
+  "2": "village trees",
+  "3": "hill forest",
+  "4": "port paving",
+  "5": "grass",
+  "6": "sand and mud",
+  "7": "town",
+  "8": "mangrove",
+  "9": "airfield"
+ },
+ "scale": {
+  "port": "1 game m = 1 real m within 2,650 m of the quay",
+  "outside": "1 game m = 3 real m",
+  "ring": "the ring between gives the room back"
+ },
+ "lens": {
+  "corner": {
+   "lon": 91.68,
+   "lat": 22.405
+  },
+  "centre": {
+   "lon": 91.806,
+   "lat": 22.303
+  },
+  "scale": 3.0,
+  "flatM": 2650.0,
+  "share": 0.6,
+  "shift": [
+   16.0,
+   291.0
+  ],
+  "mPerDeg": [
+   102994.34585070527,
+   110780.0
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "worldM": [
+  10240,
+  13312
+ ],
+ "chunkM": 1024,
+ "cells": 128,
+ "gutter": 1,
+ "cellM": 8,
+ "planes": [
+  "dry",
+  "flood",
+  "ground",
+  "height"
+ ],
+ "ground": {
+  "1": "field",
+  "2": "village trees",
+  "3": "Barind field",
+  "4": "orchard",
+  "5": "grass",
+  "6": "sand",
+  "7": "town",
+  "8": "beel bed",
+  "9": "young orchard"
+ },
+ "heightStepM": 0.4,
+ "scale": {
+  "countryside": "1 game m = 10 real m",
+  "places": "about 1 game m = 3.3 real m at the centre"
+ },
+ "corner": {
+  "lon": 88.03,
+  "lat": 25.25
+ },
+ "lens": {
+  "scale": 10.0,
+  "core": 0.3333333333333333,
+  "rmax": 900.0,
+  "mx": 101175.686,
+  "mz": 110780.0
+ }
+}

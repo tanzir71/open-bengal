@@ -48,7 +48,7 @@ export function setup(who: Life['who'], old: boolean) {
     )
     .join('')
   return `<div class="wide col g16">${headline('New life')}${body('Choose one person for the whole journey. Only your clothes change.')}
-    <div class="row g8">${cards}<div class="p-ink preview col g12">${title(names[who] + ' at work', 'must')}<div class="row sp g16">${ROLES.map((r) => person(who, r.id)).join('')}</div></div></div>
+    <div class="row g8">${cards}<div class="p-ink preview col g12">${title(names[who] + ' at work · ' + ROLES.length + ' trades', 'must')}<div class="row sp g4 lineup">${ROLES.map((r) => person(who, r.id)).join('')}</div></div></div>
     ${title('Mohakhali, Dhaka · 06:40 · Tk 1,500')}
     ${old ? body('Starting replaces your previous life. You can still go back.', 'must') : ''}
     ${wrap(btn('start', 'Start as ' + names[who], 'mustard', 'play') + back)}</div>`
@@ -130,5 +130,5 @@ export function atlas(
     .join('')
   return `<div class="wide col g12">${wrap(headline('Your trades') + tabs, 'sp')}<div class="deck row g8">${cards}</div>
     ${panel('paper', title((r?.job || names[l.who]) + ' · Tk ' + l.purse.Tk + ' · ₹' + l.purse['₹']) + body(goal, 'mutp'))}
-    ${wrap(go + body('1–9 to switch · Tab for map', 'mut desktop') + body(goal, 'touch-goal'))}</div>`
+    ${wrap(go + body('Arrows to choose · 1–9 straight there · Tab for map', 'mut desktop') + body(goal, 'touch-goal'))}</div>`
 }

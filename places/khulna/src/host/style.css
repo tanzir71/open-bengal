@@ -1,0 +1,533 @@
+body {
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#land,
+#district,
+#overlay,
+.modal {
+  position: absolute;
+  inset: 0;
+}
+#overlay:empty,
+.modal:empty {
+  display: none;
+}
+#overlay,
+.modal {
+  display: grid;
+  place-items: center;
+  background: rgba(14, 42, 46, 0.5);
+}
+#overlay {
+  z-index: 5;
+}
+.intro {
+  text-align: center;
+  display: grid;
+  gap: 14px;
+}
+.mark {
+  z-index: 99;
+}
+button {
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+button:hover,
+button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 1px;
+}
+button:active {
+  transform: translateY(2px);
+}
+.btn {
+  justify-content: center;
+}
+.grow {
+  flex: 1;
+}
+.lights {
+  position: absolute;
+  top: 82px;
+  right: 24px;
+}
+.ff {
+  color: #e6f07a;
+}
+.warning {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.side {
+  position: absolute;
+  right: 24px;
+  top: 136px;
+  max-width: calc(100% - 32px);
+}
+.chores,
+.sheet {
+  min-width: 286px;
+  max-height: calc(100dvh - 338px);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  overflow: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.sheet {
+  max-height: calc(100dvh - 76px);
+  min-width: min(320px, 95vw);
+}
+.sheet > *,
+.chores > * {
+  flex-shrink: 0;
+}
+.item {
+  padding: 4px;
+  text-align: left;
+}
+.guide {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.arrow {
+  width: 18px;
+  height: 18px;
+  background: var(--mustard);
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 25% 50%);
+}
+.atlas {
+  position: relative;
+  margin: auto;
+}
+.atlas img {
+  height: min(52dvh, 480px);
+}
+.pin,
+.atlas i {
+  position: absolute;
+  background: var(--mustard);
+  width: 10px;
+  height: 10px;
+  outline: 2px solid var(--ink);
+}
+nav {
+  position: absolute;
+  top: 106px;
+  left: 24px;
+}
+#controls {
+  display: none;
+}
+@media (max-width: 900px), (max-height: 559px), (pointer: coarse) {
+  #controls {
+    display: block;
+  }
+  .open ~ #controls {
+    display: none;
+  }
+  #stick {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    width: 112px;
+    height: 112px;
+    opacity: 0.88;
+  }
+  #stick i {
+    position: absolute;
+    top: 26px;
+    left: 26px;
+    width: 44px;
+    height: 44px;
+  }
+  [data-hold] {
+    position: absolute;
+    bottom: 34px;
+    right: 20px;
+    min-width: 82px;
+    height: 76px;
+    max-width: 128px;
+    white-space: normal;
+  }
+  [data-hold='second'] {
+    right: 28px;
+    bottom: 124px;
+    height: 54px;
+  }
+  [data-name='State'] {
+    left: 50% !important;
+    transform: translateX(-50%);
+    bottom: 8px !important;
+  }
+  [data-name='State'] [data-name='Meters'] {
+    display: none;
+  }
+  [data-name='State'] .t-head {
+    font: 27px/24px 'Jersey 15';
+  }
+  [data-name='State'] .col {
+    flex-direction: row;
+    align-items: center;
+  }
+  [data-name='State'] .bar {
+    display: none;
+  }
+  [data-name='Place sign'] {
+    left: 10px !important;
+    top: 10px !important;
+  }
+  [data-name='Score'] {
+    top: 10px !important;
+    right: 10px !important;
+  }
+  nav {
+    left: 10px;
+    top: 76px;
+  }
+  .side {
+    right: 120px;
+    top: 10px;
+    z-index: 2;
+  }
+  .chores {
+    max-height: calc(100dvh - 56px);
+  }
+  .guide {
+    bottom: 62px;
+  }
+  .mark {
+    right: 12px;
+    bottom: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .side {
+    right: 14px;
+    top: 108px;
+  }
+  .chores {
+    max-height: 44vh;
+  }
+  .guide {
+    bottom: 194px;
+  }
+  [data-name='State'] {
+    display: none;
+  }
+  .bn {
+    display: none;
+  }
+}
+.cover {
+  background: var(--ink) var(--titlepic) center/cover !important;
+  justify-items: start !important;
+}
+.shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: min(900px, 98vw);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.menu {
+  position: relative;
+  align-items: flex-start;
+  max-width: calc(100vw - 36px);
+  padding: 12px;
+  margin-left: 4vw;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  touch-action: pan-y;
+}
+.menu > * {
+  flex-shrink: 0;
+}
+.menu h1 {
+  margin-bottom: 12px;
+}
+.choices {
+  justify-content: center;
+}
+.choices button {
+  align-items: center;
+  padding: 6px;
+  min-width: 150px;
+}
+#seed {
+  font: 18.667px/20px 'Jersey 10';
+  color: var(--paper);
+  background: var(--ink);
+  padding: 8px;
+  border: none;
+}
+.savewarn {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  background: var(--ink);
+  padding: 6px;
+}
+@media (max-height: 560px) {
+  .choices img {
+    display: none;
+  }
+  .menu {
+    gap: 4px;
+  }
+  .menu h1 svg:not(.bn) {
+    width: 190px;
+    height: auto;
+  }
+  .menu .bn {
+    display: none;
+  }
+  .menu h1 {
+    margin-bottom: 2px;
+  }
+}
+.stops {
+  max-height: 52dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 2px;
+}
+.stops > * {
+  flex-shrink: 0;
+}
+.offer {
+  max-width: min(460px, 84vw);
+  text-align: left;
+  align-items: flex-start;
+  padding: 5px 10px;
+}
+.offer img {
+  max-width: 96px;
+}
+.brief {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  max-width: 44vw;
+}
+.brief button {
+  align-items: flex-start;
+  text-align: left;
+}
+.brief .t-title {
+  white-space: normal;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.sheet {
+  max-width: min(550px, 94vw);
+}
+.awayreport {
+  position: absolute;
+  left: 50%;
+  bottom: 110px;
+  transform: translateX(-50%);
+  padding: 6px;
+}
+
+.clear :is(.t-hero, .t-head, .t-title, .t-big, .btn, .t-body, .cap, .mark, #seed) {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.clear :is(.t-head, .t-hero, .t-big) {
+  font-size: 24px;
+  font-weight: 700;
+}
+.reduced * {
+  animation: none !important;
+  transition: none !important;
+}
+.mark {
+  right: max(14px, env(safe-area-inset-right), 24px);
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+#rotate {
+  display: none;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #rotate {
+    display: block;
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90vw;
+    padding: 6px;
+    z-index: 8;
+    pointer-events: none;
+  }
+}
+@media (max-width: 900px), (max-height: 559px), (pointer: coarse) {
+  .brief {
+    top: 8px;
+    max-width: 46vw;
+  }
+  .brief .offer {
+    max-width: 46vw;
+  }
+  .brief .t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  .warning {
+    top: 86px;
+  }
+  [data-hold='second'] {
+    bottom: max(34px, env(safe-area-inset-bottom));
+    right: calc(max(24px, env(safe-area-inset-right)) + 98px);
+    height: 76px;
+    max-width: 96px;
+  }
+  [data-hold='act'] {
+    right: max(14px, env(safe-area-inset-right));
+    max-width: 100px;
+  }
+  #stick,
+  nav,
+  [data-name='Place sign'] {
+    left: max(12px, env(safe-area-inset-left)) !important;
+  }
+  #district.climb ~ #controls #stick {
+    display: none;
+  }
+  #district.climb ~ #controls [data-hold='act'] {
+    left: 24px;
+    right: auto;
+  }
+  #district.climb ~ #controls [data-hold='second'] {
+    right: 24px;
+  }
+  #district.night [data-name='State'] .t-head {
+    color: #e6f07a;
+  }
+  .menu {
+    background: var(--ink);
+    margin: 0;
+    padding: 12px 24px 12px max(24px, env(safe-area-inset-left));
+    width: 390px;
+    max-height: 100dvh;
+    height: 100%;
+    justify-content: safe center;
+  }
+  .shade {
+    display: none;
+  }
+  .sheet {
+    min-width: min(320px, 95vw);
+    max-height: calc(100dvh - 62px);
+    gap: 6px;
+  }
+  .guide {
+    bottom: 64px;
+  }
+  .side {
+    right: 12px;
+    top: 12px;
+  }
+  .chores {
+    max-height: calc(100dvh - 130px);
+  }
+  #district.breach .brief {
+    min-width: 260px;
+  }
+  .mark {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    right: max(14px, env(safe-area-inset-right));
+  }
+  [data-name='State'] {
+    max-width: 42vw;
+  }
+}
+@media (min-width: 2201px) {
+  #district,
+  #overlay,
+  #controls,
+  .mark {
+    zoom: 1.5;
+  }
+}
+
+body:has(#overlay:not(:empty)) #controls {
+  display: none;
+}
+.menu .mut {
+  max-width: 340px;
+  background: var(--ink);
+  padding: 4px;
+  color: var(--paper);
+}
+@media (max-height: 560px) {
+  .choose .sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 95vw;
+    max-height: calc(100dvh - 48px);
+    gap: 6px 14px;
+  }
+  .choose .sheet > header,
+  .choose .sheet > span,
+  .choose .sheet > .choices,
+  .choose .sheet > .wrap {
+    grid-column: 1/-1;
+  }
+  .choose .sheet > .btn.p-mustard {
+    grid-column: 1/-1;
+  }
+  .choose .sheet > label {
+    max-width: 240px;
+  }
+  #seed {
+    width: 156px;
+  }
+  .menu .btn {
+    height: 38px;
+  }
+  .menu .mut {
+    padding: 0;
+  }
+}
+
+@media (max-width: 900px), (max-height: 559px), (pointer: coarse) {
+  #district:has(.brief) nav {
+    top: 100px;
+  }
+  #district:has(.brief) .warning {
+    top: 144px;
+  }
+  #district:has(.brief) nav button {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+  #district:has(.brief) .brief {
+    max-width: 54vw;
+  }
+  #district:has(.brief) .brief .offer {
+    max-width: 54vw;
+  }
+}

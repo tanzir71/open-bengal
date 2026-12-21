@@ -1,0 +1,718 @@
+/* From ../sylhet/src/ui/style.css */
+@import './pixel.css';
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--paper);
+  background: var(--ink);
+  touch-action: none;
+  user-select: none;
+}
+#world,
+#game,
+#menu,
+#touch,
+#hud {
+  position: absolute;
+  inset: 0;
+}
+#game,
+#touch,
+#hud {
+  pointer-events: none;
+}
+#menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  background: rgba(14, 42, 46, 0.28);
+  padding: 16px 16px 40px;
+}
+#menu:empty,
+#game:has(#menu:not(:empty)) :is(#hud, #touch) {
+  display: none;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 16px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: min(346px, 100%);
+}
+button,
+[data-act],
+#touch > * {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn {
+  justify-content: center;
+}
+.btn:active {
+  transform: translateY(2px);
+}
+.btn:focus-visible,
+.btn:hover {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+.mark {
+  z-index: 100;
+}
+#touch {
+  display: none;
+}
+#touch > div {
+  touch-action: none;
+}
+#thumb {
+  pointer-events: none;
+  position: absolute;
+  left: 26px;
+  top: 26px;
+  width: 44px;
+  height: 44px;
+}
+#stick {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: 112px;
+  height: 112px;
+  opacity: 0.85;
+}
+#pads {
+  position: absolute;
+  right: 22px;
+  bottom: 34px;
+  display: flex;
+  gap: 6px;
+  align-items: end;
+}
+#pads button {
+  height: 68px;
+  min-width: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  touch-action: none;
+}
+[data-name='Beat'] {
+  white-space: nowrap;
+}
+.tip {
+  left: 50%;
+  top: 64%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+@media (pointer: coarse), (max-width: 900px), (max-height: 520px) {
+  #touch {
+    display: block;
+  }
+  #hud [data-name='Keys'],
+  #hud [data-name='Chart window'] {
+    display: none;
+  }
+  #hud [data-name='Place sign'] {
+    left: 10px !important;
+    top: 10px !important;
+  }
+  #hud [data-name='Score'] {
+    right: 10px !important;
+    top: 10px !important;
+  }
+  #hud [data-name='Job strip'] {
+    top: 10px !important;
+  }
+  #hud [data-name='State'] {
+    left: 50% !important;
+    bottom: 8px !important;
+    transform: translateX(-50%);
+  }
+  #hud [data-name='State'] .bar {
+    display: none;
+  }
+  #hud [data-name='State'] .col {
+    gap: 0;
+  }
+  #hud [data-name='State'] .row:has(.bar) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #hud [data-name='Place sign'] .bn,
+  #hud [data-name='Place sign'] .mut {
+    display: none;
+  }
+  #hud [data-name='Job strip'] {
+    top: 66px !important;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 560px) {
+  #hud [data-name='State'] {
+    bottom: 150px !important;
+    white-space: nowrap;
+  }
+  .tip {
+    top: 57%;
+  }
+}
+
+body {
+  font: 18.667px/20px 'Jersey 10';
+  letter-spacing: 0.5px;
+}
+#menu:has(.cover) {
+  background: none;
+  justify-content: start;
+  padding-left: 5vw;
+}
+.cover {
+  gap: 3vh;
+  z-index: 1;
+  align-items: flex-start;
+  max-width: 94vw;
+}
+.cover h1 {
+  margin: 0;
+}
+.cover .btn {
+  min-width: 220px;
+  justify-content: start;
+  padding-left: 12px;
+}
+.shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max(62.5vw, 650px);
+  height: 100%;
+}
+.credit {
+  position: absolute;
+  bottom: 20px;
+  left: 5vw;
+  width: min(460px, 62%);
+}
+#hud [data-name='Score'] {
+  right: 86px !important;
+}
+.pause {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+#sway {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+#sway i {
+  display: block;
+  width: 6px;
+  height: 10px;
+  background: var(--muted-paper);
+}
+#sway i.good {
+  background: var(--mint);
+}
+#sway i.tick {
+  height: 20px;
+  background: var(--paper);
+}
+#menu:has(.pauseCard) {
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.wrap {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+@media (max-width: 1050px) {
+  [data-name='Keys'] {
+    bottom: 128px !important;
+  }
+}
+@media (max-width: 900px), (max-height: 520px), (pointer: coarse) {
+  #hud [data-name='Score'] {
+    display: none;
+  }
+  #hud [data-name='Place sign'] .bn,
+  #hud [data-name='Job strip'] [data-name='Divider'] ~ *,
+  #hud [data-name='Job strip'] [data-name='Divider'] {
+    display: none;
+  }
+  .pause {
+    right: 12px;
+    top: 12px;
+  }
+  .credit {
+    bottom: 6px;
+  }
+  .cover {
+    gap: 8px;
+  }
+  #sway {
+    top: 39%;
+  }
+}
+@media (max-width: 560px) {
+  #sway {
+    top: 33%;
+  }
+  .credit {
+    bottom: 32px;
+  }
+}
+
+input {
+  font: inherit;
+  max-width: 190px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 6px;
+}
+article {
+  max-width: min(100%, 620px);
+  touch-action: pan-y;
+}
+article > * {
+  flex-shrink: 0;
+}
+.calls {
+  display: grid;
+  gap: 2px;
+}
+.calls button {
+  display: grid;
+  grid-template-columns: minmax(124px, 1fr) 88px 62px 122px;
+  text-align: left;
+  min-height: 38px;
+  background: none;
+}
+.pauseCard {
+  max-height: min(100%, 616px);
+}
+.cover .btn {
+  height: 40px;
+}
+@media (max-height: 520px) {
+  .cover h1 {
+    display: none;
+  }
+  .cover .bn {
+    height: 32px;
+  }
+  .cover {
+    gap: 4px;
+  }
+  .credit {
+    bottom: 2px;
+  }
+  .calls button {
+    min-height: 36px;
+  }
+}
+@media (max-width: 480px) {
+  .calls button {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pauseCard {
+    min-width: 0;
+    max-width: 80vw;
+  }
+}
+
+.dates {
+  display: grid;
+  gap: 4px;
+}
+.dates > div {
+  border-bottom: 2px solid var(--raise);
+  min-height: 26px;
+  flex-wrap: wrap;
+}
+#hud [data-name='Place sign'],
+#hud [data-name='Chart window'] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.offer {
+  background: none;
+  text-align: left;
+  min-height: 80px;
+  font: inherit;
+}
+.map {
+  position: relative;
+  width: min(340px, 52vw);
+  flex: none;
+}
+.map img {
+  width: 100%;
+  height: auto;
+}
+.map svg {
+  position: absolute;
+  inset: 0;
+}
+.atlas {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+}
+.places {
+  max-height: min(440px, 54vh);
+  overflow: auto;
+  touch-action: pan-y;
+}
+.places button {
+  flex-shrink: 0;
+}
+
+a {
+  color: var(--teal);
+}
+.clear,
+.clear :is(.btn, .cap, .t-title, .t-body, .mark, .t-head, .t-hero, .t-big) {
+  font:
+    600 16px/1.25 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+}
+.clear :is(.t-head, .t-big, .t-hero) {
+  font-size: 27px;
+}
+.safe [class*='p-red']::before,
+.safe .red::before {
+  content: '! ';
+  font-weight: bold;
+}
+.safe #sway .good {
+  outline: 2px solid var(--paper);
+}
+.reduced * {
+  animation: none !important;
+}
+#game {
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+.mark {
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  right: calc(24px + env(safe-area-inset-right));
+}
+.cover {
+  gap: 12px;
+  max-height: 100%;
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 4px;
+}
+.cover > * {
+  flex-shrink: 0;
+}
+@media (max-height: 620px) {
+  .cover {
+    gap: 4px;
+  }
+  .cover .btn {
+    height: 38px;
+  }
+  .credit {
+    font: 18.667px/18px 'Jersey 10';
+    width: 65%;
+    bottom: 4px;
+  }
+  .cover h1,
+  .cover .bn {
+    display: none;
+  }
+  #menu:has(.cover) {
+    padding-top: 4px;
+    padding-bottom: 44px;
+  }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  #menu:has(.cover)::after {
+    content: 'Turn sideways for more room';
+    position: absolute;
+    top: 12px;
+    left: 6vw;
+  }
+  .credit {
+    bottom: 38px;
+    width: 90%;
+  }
+  #hud [data-name='Job strip'] {
+    max-width: 98vw;
+    white-space: normal;
+  }
+  #hud [data-name='State'] {
+    bottom: 120px !important;
+    max-width: 95%;
+  }
+  #pads {
+    gap: 2px;
+    right: 12px;
+  }
+  #pads button {
+    min-width: 54px;
+    height: 60px;
+  }
+  #stick {
+    left: 8px;
+    bottom: 18px;
+  }
+}
+@media (min-width: 2200px) {
+  #game,
+  .mark {
+    zoom: 1.5;
+  }
+}
+@media (min-width: 3200px) {
+  #game,
+  .mark {
+    zoom: 2;
+  }
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .pause {
+    display: flex;
+    gap: 4px;
+  }
+  #pads {
+    max-width: 40%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .tip {
+    top: 59%;
+  }
+}
+
+@media (max-height: 620px) {
+  .cover h1 {
+    display: block;
+  }
+  .cover .subhead {
+    display: none;
+  }
+  .cover {
+    width: min(85vw, 530px);
+    overflow: auto;
+  }
+  .cover .col {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cover .col > .mut {
+    align-self: center;
+  }
+  .cover .btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .cover .col .btn:first-child {
+    grid-column: span 2;
+  }
+  .shade {
+    width: 100%;
+  }
+  #menu:has(.cover) {
+    padding-left: 4vw;
+  }
+  .credit {
+    width: 76%;
+    left: 4vw;
+    bottom: 8px;
+  }
+}
+@media (max-width: 620px) and (max-height: 620px) {
+  .cover .col {
+    display: flex;
+  }
+  .cover .btn {
+    min-width: 220px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #menu:has(.setup) {
+    padding: 4px 8px 36px;
+  }
+  .setup {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    max-width: 800px;
+    gap: 4px 12px;
+    padding: 6px 10px 10px;
+  }
+  .setup > .t-head {
+    display: none;
+  }
+  .setup > .wrap:nth-child(2) {
+    grid-area: 1/1;
+  }
+  .setup > .t-title {
+    display: none;
+  }
+  .setup > [data-act^='home-'] {
+    grid-column: 2;
+  }
+  .setup > [data-act='home-puthia'] {
+    grid-row: 1;
+  }
+  .setup > [data-act='home-shibganj'] {
+    grid-row: 2;
+  }
+  .setup > [data-act='home-porsha'] {
+    grid-row: 3;
+  }
+  .setup > .wrap:nth-last-child(3) {
+    grid-area: 2/1;
+    flex-direction: column;
+    align-items: start;
+  }
+  .setup > .wrap:nth-last-child(2) {
+    grid-area: 3/1;
+    max-width: 264px;
+  }
+  .setup > .wrap:last-child {
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  .setup input {
+    max-width: 120px;
+  }
+  #hud [data-name='Job strip'] .t-head {
+    display: none;
+  }
+  #hud [data-name='Job strip'] {
+    top: 8px !important;
+  }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  #menu:has(.atlas) {
+    padding: 4px 8px 32px;
+  }
+  #menu:has(.atlas) article {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) 160px;
+    gap: 8px;
+    max-width: 96vw;
+  }
+  #menu:has(.atlas) .atlas {
+    grid-column: 1;
+    grid-row: 1/4;
+  }
+  #menu:has(.atlas) .map {
+    width: min(33vw, calc((100dvh - 86px) * 0.769));
+  }
+  #menu:has(.atlas) .places {
+    max-height: calc(100dvh - 86px);
+  }
+  #menu:has(.atlas) .t-head {
+    font: 27px/24px 'Jersey 15';
+  }
+  #menu:has(.atlas) .wrap {
+    align-content: start;
+  }
+  .pauseCard {
+    width: min(540px, 77vw);
+    gap: 6px;
+  }
+  .pauseCard .wrap {
+    gap: 6px;
+  }
+  #hud [data-name='Chart window'] {
+    display: block;
+    transform: scale(0.7);
+    transform-origin: top right;
+    top: 58px;
+    right: 6px !important;
+    bottom: auto !important;
+  }
+  #hud #sway {
+    left: 64%;
+    top: 38%;
+  }
+}
+@media (max-width: 640px) {
+  #hud [data-name='Chart window'] {
+    display: none;
+  }
+}
+@media (max-width: 1150px) {
+  #hud [data-name='Score'] {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (min-height: 521px) {
+  #sway {
+    left: 61%;
+    top: 31%;
+  }
+}
+#hud [data-name='Job strip'] {
+  pointer-events: auto;
+}
+#hud [data-name='Keys'] {
+  white-space: nowrap;
+}
+
+.calls {
+  flex-shrink: 1;
+  overflow-y: auto;
+  touch-action: pan-y;
+  min-height: 100px;
+}
+.calls button {
+  height: 38px;
+}
+@media (max-height: 480px) {
+  article:has(.calls) {
+    gap: 4px;
+    padding: 2px 8px 6px;
+  }
+}
+
+#game:has(#menu:not(:empty)) #alerts {
+  display: none;
+}
+#alerts [data-name='Weather'] {
+  white-space: nowrap;
+}
+@media (max-height: 520px) {
+  #alerts [data-name='Weather'] {
+    top: auto !important;
+    bottom: 90px;
+  }
+}
+@media (max-width: 600px) {
+  #alerts [data-name='Weather'] {
+    white-space: normal;
+    max-width: 96vw;
+  }
+}

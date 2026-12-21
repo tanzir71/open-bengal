@@ -8,8 +8,10 @@ for (const c of cousins()) if (!order.includes(c.id)) order.push(c.id)
 const out = {}
 const own = 'public/models/manifest.json'
 if (existsSync(own)) for (const m of JSON.parse(readFileSync(own))) out[m.name] = { ...m, file: 'models/' + m.file, from: 'road' }
-for (const id of order.filter((id) => existsSync('public/places/' + id + '/models/manifest.json')))
-  for (const m of JSON.parse(readFileSync('public/places/' + id + '/models/manifest.json')))
-    out[m.name] ??= { ...m, file: 'places/' + id + '/models/' + m.file, from: id }
+// A place that keeps its models deeper says where in cousin.json "models"
+const dir = Object.fromEntries(cousins().map((c) => [c.id, c.models || 'models']))
+for (const id of order.filter((id) => existsSync(`public/places/${id}/${dir[id]}/manifest.json`)))
+  for (const m of JSON.parse(readFileSync(`public/places/${id}/${dir[id]}/manifest.json`)))
+    out[m.name] ??= { ...m, file: `places/${id}/${dir[id]}/${m.file}`, from: id }
 writeFileSync('public/models/index.json', JSON.stringify(Object.values(out)))
 console.log(Object.keys(out).length, 'models')

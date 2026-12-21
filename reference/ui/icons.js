@@ -1,5 +1,5 @@
 // 24 px icons on a 12 x 12 pixel grid. From Make Way Dhaka and Thirteen Rivers, pixelarticons (MIT, Gerrit Halfmann) and drawn for those games.
-// New here: ticket, truck, passport, bag, heli.
+// New here: ticket, truck, passport, bag, heli. From the games that joined later: bhar (Doi Pata), mango (Madhumas), container (High Water, its box), firefly (Jonaki).
 export const ICONS = {
  "tools": "M9 22H7v-2h2v2Zm12-6h2v6h-6v-6h2v-6h2v6Zm-2 2v2h2v-2h-2ZM7 20H5v-8h2v8Zm4 0H9v-8h2v8Zm-6-8H3v-2h2v2Zm8 0h-2v-2h2v2ZM3 10H1V4h2v6Zm12 0h-2V4h2v6Zm4 0h-2V4h2v6Zm4 0h-2V4h2v6ZM7 6h2V2h4v2h-2v4H5V4H3V2h4v4Zm14-2h-2V2h2v2Z",
  "map": "M4 20h2v2H2V6h2v14Zm12 0h2v2h-4v-2h-2v-2h2V8h-2V6h4v14Zm-8 0H6v-2h2v2Zm12 0h-2v-2h2v2ZM10 4h2v2h-2v10h2v2H8V4H6V2h4v2Zm12 14h-2V4h-2V2h4v16ZM6 6H4V4h2v2Zm12 0h-2V4h2v2Z",
@@ -84,4 +84,8 @@ export const ICONS = {
  "passport": "M4 2h16v20H4V2Zm2 2v16h12V4H6Zm4 2h4v2h2v4h-2v2h-4v-2H8V8h2V6Zm-2 10h8v2H8v-2Z",
  "bag": "M8 2h8v4h4v16H4V6h4V2Zm2 2v2h4V4h-4ZM6 8v12h12V8H6Zm4 4h4v2h-4v-2Z",
  "heli": "M2 4h20v2h-9v2h5v2h2v6h-2v2H8v-2H6v-4H2V8h4V6h5H2V4Zm10 6v4h6v-4h-6ZM6 20h14v2H6v-2Z",
+ "bhar": "M0 2h24v2h-24ZM0 4h2v2h-2ZM4 4h2v2h-2ZM18 4h2v2h-2ZM22 4h2v2h-2ZM0 6h2v2h-2ZM4 6h2v2h-2ZM18 6h2v2h-2ZM22 6h2v2h-2ZM0 8h2v2h-2ZM4 8h2v2h-2ZM18 8h2v2h-2ZM22 8h2v2h-2ZM4 10h2v2h-2ZM18 10h2v2h-2ZM0 12h8v2h-8ZM16 12h8v2h-8ZM0 14h8v2h-8ZM16 14h8v2h-8ZM2 16h4v2h-4ZM18 16h4v2h-4Z",
+ "mango": "M12 0h4v2h-4zM10 2h2v2h-2zM14 2h6v2h-6zM8 4h8v2h-8zM6 6h12v2h-12zM4 8h16v2h-16zM2 10h20v2h-20zM2 12h20v2h-20zM2 14h18v2h-18zM4 16h14v2h-14zM6 18h10v2h-10zM8 20h6v2h-6z",
+ "container": "M0 4h24v2h-24zM0 6h2v2h-2zM4 6h2v2h-2zM10 6h2v2h-2zM16 6h2v2h-2zM22 6h2v2h-2zM0 8h2v2h-2zM4 8h2v2h-2zM10 8h2v2h-2zM16 8h2v2h-2zM22 8h2v2h-2zM0 10h2v2h-2zM4 10h2v2h-2zM10 10h2v2h-2zM16 10h2v2h-2zM22 10h2v2h-2zM0 12h2v2h-2zM4 12h2v2h-2zM10 12h2v2h-2zM16 12h2v2h-2zM22 12h2v2h-2zM0 14h2v2h-2zM4 14h2v2h-2zM10 14h2v2h-2zM16 14h2v2h-2zM22 14h2v2h-2zM0 16h24v2h-24z",
+ "firefly": "M8 2h2v2h-2zM14 2h2v2h-2zM10 4h4v2h-4zM8 6h8v2h-8zM6 8h2v2h-2zM10 8h4v2h-4zM16 8h2v2h-2zM4 10h2v2h-2zM10 10h4v2h-4zM18 10h2v2h-2zM8 12h8v2h-8zM8 14h8v2h-8zM6 16h12v2h-12zM6 18h12v2h-12zM8 20h8v2h-8zM10 22h4v2h-4z",
 };

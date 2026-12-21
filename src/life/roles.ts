@@ -30,6 +30,8 @@ export interface Cousin {
   source: { folder: string; onOwnersPc: string; repo: string; commit: string; live: string }
   /** The first part of its storage keys: <saveKey>.run.a and .run.b */
   saveKey: string
+  /** Where its models are, inside its public folder, when not in models/: "ctg-port/models" */
+  models?: string
   /** Its own player models, by name. They are swapped for you, in that trade's clothes */
   person?: { m: string; f: string; grow?: number; dye?: Record<string, string> }
   /** gives: public/world is copied from this game. shares: its map chunks are not copied again */

@@ -110,6 +110,15 @@ select:focus-visible {
 .preview .row {
   align-items: flex-end;
 }
+/* Ten people fit at 1440 px. More scroll, like the trades deck */
+.lineup {
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-color: var(--mint) var(--ink);
+}
+.lineup > img {
+  flex: none;
+}
 .atlas {
   display: flex;
   align-items: center;

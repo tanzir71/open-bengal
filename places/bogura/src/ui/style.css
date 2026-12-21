@@ -1,0 +1,612 @@
+@import './pixel.css';
+html,
+body,
+main,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  user-select: none;
+  touch-action: none;
+  font: 18.667px/20px 'Jersey 10';
+  background: var(--ink);
+  color: var(--paper);
+}
+.mark {
+  z-index: 20;
+}
+button {
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+}
+button,
+[data-act] {
+  cursor: pointer;
+}
+button:focus-visible,
+[data-act]:focus-visible {
+  outline: 4px solid var(--mint);
+}
+.btn {
+  height: auto;
+  min-height: 42px;
+  justify-content: center;
+}
+.btn:active {
+  transform: translateY(2px);
+}
+.btn.p-ink,
+.btn.p-slot,
+.btn.p-line,
+.btn.p-pick {
+  padding-bottom: 0;
+}
+.btn:hover {
+  color: var(--teal);
+}
+.btn.p-ink:hover,
+.btn.p-slot:hover {
+  color: var(--mint);
+}
+.home {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(100%, 510px);
+  background: var(--ink);
+  padding: clamp(18px, 5vw, 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 26px;
+  overflow: auto;
+  touch-action: pan-y;
+}
+.home nav {
+  width: 100%;
+  align-items: stretch;
+}
+.home h1 {
+  margin: 0;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(27, 34, 38, 0.56);
+  padding: 12px 12px 40px;
+}
+.card {
+  max-width: min(720px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  padding: 14px 18px 18px;
+}
+.card .row {
+  flex-wrap: wrap;
+}
+.card button {
+  flex-shrink: 0;
+}
+.card > .row {
+  justify-content: space-between;
+}
+.choice {
+  padding: 6px;
+  align-items: center;
+  flex: 1;
+}
+#notice {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  transform: translate(-50%, -50%);
+  max-width: 90%;
+  pointer-events: none;
+  z-index: 12;
+}
+.tools {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pads {
+  position: absolute;
+  bottom: 46px;
+  right: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+#stick {
+  position: absolute;
+  left: 20px;
+  bottom: 26px;
+  width: 112px;
+  height: 112px;
+  display: none;
+}
+#stick span {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  left: 26px;
+  top: 26px;
+}
+.touch #stick {
+  display: block;
+}
+.touch [data-name='Needs'] {
+  bottom: 160px !important;
+}
+@media (max-height: 655px) {
+  .home {
+    gap: 10px;
+    padding: 14px 36px;
+    width: min(410px, 100%);
+  }
+  .home .credit {
+    display: none;
+  }
+  .home h1 svg {
+    width: 128px;
+    height: 110px;
+  }
+  .card {
+    gap: 6px;
+    padding: 6px 10px 10px;
+  }
+}
+@media (max-width: 1120px), (max-height: 550px) {
+  [data-name='Needs'],
+  [data-name='Chart window'] {
+    display: none;
+  }
+  .pads {
+    right: 12px;
+    bottom: 40px;
+  }
+  .tools {
+    top: 64px;
+    width: 100%;
+  }
+  [data-name='Bhar'] {
+    bottom: 8px !important;
+  }
+}
+@media (max-width: 700px) {
+  [data-name='Bhar'] {
+    bottom: 150px !important;
+  }
+  .tools {
+    top: 104px;
+  }
+  .card .choice {
+    min-width: 40%;
+  }
+  .home {
+    background: rgba(27, 34, 38, 0.9);
+  }
+}
+@media (min-width: 2201px) {
+  main,
+  .mark,
+  #notice {
+    zoom: 1.5;
+  }
+}
+.strip,
+.service {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  max-width: 95%;
+  overflow: auto;
+  touch-action: pan-x;
+}
+.strip .choice {
+  min-width: 74px;
+  padding: 2px 4px;
+}
+.service {
+  bottom: 140px;
+  white-space: nowrap;
+}
+[data-name='Want'] {
+  white-space: nowrap;
+}
+.card [data-name='Perforation'] {
+  width: 100%;
+}
+.card > * {
+  flex-shrink: 0;
+}
+@media (max-height: 550px) {
+  .strip {
+    bottom: 4px;
+  }
+  .service {
+    left: auto;
+    right: 8px;
+    bottom: 48px;
+    transform: none;
+    flex-direction: column;
+  }
+  [data-page='day']:has(.strip) .pads {
+    left: 8px;
+    right: auto;
+    bottom: 16px;
+    align-items: flex-start;
+  }
+  [data-page='day'] .service {
+    max-width: 24%;
+    white-space: normal;
+    align-items: stretch;
+  }
+  [data-page='day'] .strip {
+    max-width: 56%;
+  }
+  .strip .choice {
+    min-width: 56px;
+  }
+  .strip {
+    max-width: 66%;
+  }
+}
+.cookStrip,
+.cookBtns {
+  position: absolute;
+  bottom: 44px;
+  right: 24px;
+}
+.cookBtns {
+  left: 24px;
+  right: auto;
+}
+.rack {
+  max-width: 600px;
+  overflow: auto;
+  max-height: 36vh;
+  touch-action: pan-y;
+}
+@media (max-height: 540px) {
+  .cookStrip {
+    bottom: 32px;
+    right: 6px;
+  }
+  .cookBtns {
+    bottom: 10px;
+    left: 10px;
+  }
+  [data-name='Thermometer'] {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  .cookStrip {
+    flex-direction: column;
+    bottom: 186px;
+  }
+  .cookBtns {
+    bottom: 18px;
+  }
+}
+.map {
+  position: relative;
+  width: min(390px, 50vw);
+  flex-shrink: 1;
+}
+.map img {
+  width: 100%;
+  height: auto;
+}
+.mapkey {
+  max-width: 208px;
+}
+.mapkey select {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font: 18.667px 'Jersey 10';
+  max-width: 200px;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--ink);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--paper);
+}
+.chosen {
+  width: 18px;
+  height: 18px;
+  background: var(--mustard);
+  z-index: 2;
+}
+.here {
+  background: var(--red);
+  pointer-events: none;
+  z-index: 3;
+  width: 12px;
+  height: 12px;
+}
+@media (max-height: 550px) {
+  .map {
+    width: 240px;
+  }
+  .mapkey {
+    max-width: 180px;
+  }
+  .maprow {
+    flex-wrap: nowrap !important;
+  }
+}
+.order {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.tie {
+  position: relative;
+  background: var(--ink);
+  height: 38px;
+  width: min(380px, 75vw);
+}
+.tie i,
+.tie b {
+  position: absolute;
+  top: 0;
+  width: 12%;
+  height: 100%;
+  transform: translateX(-50%);
+  background: var(--shade);
+}
+.tie b {
+  background: var(--mustard);
+  width: 6px;
+}
+.tie .hit {
+  background: var(--mint);
+}
+@media (max-width: 1120px), (max-height: 550px) {
+  .order {
+    top: 110px;
+  }
+}
+:root {
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+main {
+  inset: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+  width: auto;
+  height: auto;
+}
+#stick {
+  left: calc(var(--safe-l) + 16px);
+  bottom: calc(var(--safe-b) + 20px);
+  touch-action: none;
+}
+.mark {
+  right: calc(24px + var(--safe-r));
+  bottom: calc(12px + var(--safe-b));
+}
+.clear,
+.clear .t-body,
+.clear .cap {
+  font:
+    16px/20px Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.clear .btn,
+.clear .t-title,
+.clear .t-head,
+.clear .t-big,
+.clear button {
+  font:
+    bold 18px/22px Arial,
+    sans-serif;
+}
+.home nav > .row button {
+  flex: 1;
+}
+.home nav .btn.p-ink {
+  justify-content: flex-start;
+}
+#notice:not(:empty) {
+  padding: 2px 8px;
+  text-align: center;
+}
+#notice:empty {
+  display: none;
+}
+[data-page='pause'] .card {
+  max-width: 510px;
+}
+[data-page='pause'] .cover {
+  align-items: flex-start;
+  padding-top: min(20vh, 160px);
+}
+[data-page='day'] .card {
+  z-index: 5;
+}
+[data-page='day'] .cover {
+  z-index: 4;
+}
+@media (max-height: 630px) {
+  .home {
+    padding: 10px 22px;
+    gap: 6px;
+    justify-content: safe center;
+  }
+  .home h1 svg {
+    width: 116px;
+    height: 100px;
+  }
+  .home .bn {
+    height: 32px;
+    width: auto;
+  }
+  .home nav {
+    gap: 2px;
+  }
+  .home .btn {
+    min-height: 38px;
+  }
+  .home > span.t-title {
+    font: 18.667px/20px 'Jersey 10';
+  }
+  .card .choice [data-name^='who_'] {
+    height: 100px !important;
+  }
+  .card .choice img {
+    max-height: 100px;
+    object-fit: contain;
+  }
+  .cover {
+    padding-top: 6px;
+  }
+  .card .t-head {
+    line-height: 32px;
+  }
+  .tools .btn,
+  .pads .btn,
+  .service .btn {
+    min-height: 40px;
+  }
+  .tools {
+    top: 6px;
+    gap: 2px;
+    left: 50%;
+    width: auto;
+    flex-wrap: nowrap;
+  }
+  [data-name='Place sign'] {
+    top: 54px !important;
+    left: 10px !important;
+  }
+  [data-name='Tin'] {
+    top: 54px !important;
+    right: 10px !important;
+  }
+  .pads {
+    right: 10px;
+    max-width: 134px;
+  }
+  .service {
+    bottom: 144px;
+  }
+  .mark {
+    right: calc(14px + var(--safe-r));
+    bottom: calc(6px + var(--safe-b));
+  }
+  [data-page='night'] [data-name='Place sign'] {
+    top: 10px !important;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  body:is([data-page='day'], [data-page='night'])::after {
+    content: 'Turn your phone sideways for more room';
+    position: absolute;
+    bottom: calc(38px + var(--safe-b));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .home {
+    padding: 18px;
+    gap: 16px;
+  }
+  .home h1 svg {
+    height: 160px;
+    width: auto;
+  }
+  .card {
+    max-width: 100%;
+    padding: 6px 8px 10px;
+  }
+  .map {
+    width: 100%;
+  }
+  .mapkey {
+    max-width: 100%;
+  }
+  .tools {
+    width: 100%;
+  }
+  [data-name='Tin'] {
+    top: 56px !important;
+    left: 16px;
+    right: auto !important;
+  }
+  .service {
+    bottom: 260px;
+  }
+  .strip {
+    bottom: 150px;
+  }
+}
+.orders {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 28%;
+  max-width: 96%;
+  overflow-x: auto;
+  touch-action: pan-x;
+}
+.orders > div {
+  flex: none;
+}
+[data-page='day']:has(.orders) #notice {
+  top: 20%;
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+  .orders {
+    top: 25%;
+    max-width: 74%;
+  }
+  [data-page='day']:has(.order) .orders {
+    top: 34%;
+  }
+  [data-page='day']:has(.orders) #notice {
+    top: 19%;
+  }
+  .order {
+    top: 50px;
+    white-space: nowrap;
+  }
+  [data-page='day'] .service {
+    bottom: 124px;
+  }
+  [data-page='day']:has(.order) .service {
+    bottom: 54px;
+  }
+  [data-page='day']:has(.order) .strip {
+    max-width: 48%;
+  }
+}

@@ -9,18 +9,19 @@ import { cousins } from './cousins.mjs'
 const HEAD = { m: ['rivers', 'majhi'], f: ['rivers', 'majhi_woman'] }
 // Which models are the player comes from person in each cousin.json. dye: new colours for the shirt and the cloth below it.
 // grow: for a game whose people stand shorter. The road has no cousin.json, so its two sets are here.
-const CAST = {}
+const CAST = {}, DIR = {} // DIR: where each place keeps its models, inside public/places/<id>. "models" in cousin.json, or models
+for (const c of cousins()) DIR[c.id] = c.models || 'models'
 for (const c of cousins())
   if (c.person) CAST[c.id] = { m: [c.id, c.person.m], f: [c.id, c.person.f], grow: c.person.grow, dye: Object.entries(c.person.dye || {}) }
 CAST.road = { m: ['dhaka', 'man_shirt'], f: ['dhaka', 'woman_sari2'] } // yourself, travelling
 CAST.helper = { m: ['dhaka', 'helper'], f: ['rangamati', 'driver_woman'] } // yourself, on a truck's step
 const list = {},
   where = (place, name) => {
-    list[place] ??= JSON.parse(readFileSync(`public/places/${place}/models/manifest.json`))
+    list[place] ??= JSON.parse(readFileSync(`public/places/${place}/${DIR[place] || 'models'}/manifest.json`))
     return list[place].find((m) => m.name === name).file
   }
 function open(place, name) {
-  const b = readFileSync(`public/places/${place}/models/${where(place, name)}`),
+  const b = readFileSync(`public/places/${place}/${DIR[place] || 'models'}/${where(place, name)}`),
     n = b.readUInt32LE(12)
   return { j: JSON.parse(b.subarray(20, 20 + n)), bin: Buffer.from(b.subarray(28 + n)) }
 }

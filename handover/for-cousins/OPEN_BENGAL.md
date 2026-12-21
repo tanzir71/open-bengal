@@ -10,12 +10,12 @@ Open Bengal is in `C:\Users\tanzir\Desktop\game-stack\open-bengal`, and will be 
 
 1. **It builds the family way.** Vite, strict TypeScript, Three.js 0.187.0, started by `/src/main.ts` from `index.html`. No other run-time package unless Open Bengal has it too.
 2. **It loads by relative path.** `./world/map.json`, never `/world/map.json`. It will live one folder down.
-3. **Its title screen has `data-act="new"`**, and `data-act="resume"` when there is a run to go on with. No screen in play shows "new" without also showing "play".
+3. **Its title screen has `data-act="new"`**, and `data-act="resume"` when there is a run to go on with. No screen in play shows "new" without also showing "play". `data-do`, `data-menu` and `data-action` are read the same way.
 4. **The whole run is plain JSON**, saved by the family's `save.ts`: keys `<key>.run.a` and `.run.b`, each `{ v, n, sum, body }`. Nothing that matters lives anywhere else. Resuming puts the player where they stopped, somewhere safe.
 5. **It saves when the page is hidden** (`pagehide`).
 6. **One pocket.** Money is one number in the run, in taka (or rupees, outside Bangladesh). What a new run starts with stays with the trade. Everything above it goes home with the player.
 7. **K is never used.** It opens Open Bengal's map everywhere.
-8. **The player is loaded by name** from `models/manifest.json`, has nodes called `head`, `arm_l` and `arm_r`, and comes as a man and a woman, chosen at the start and kept in the run. People from the family's model kit already have all of this.
+8. **The player is loaded by name** from `models/manifest.json` (or another folder in `public`, named in `cousin.json`), has nodes called `head`, `arm_l` and `arm_r`, and comes as a man and a woman, chosen at the start and kept in the run. People from the family's model kit already have all of this.
 9. **It stays in its page.** No navigating away, no reaching for `parent` or `top`, no second window.
 10. **Its pause card has one button back to play** and leaves the lower left of the screen free. Open Bengal shows the goal there.
 11. **The `tanziro.com` link has the class `mark`.**

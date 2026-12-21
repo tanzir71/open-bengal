@@ -1,0 +1,27 @@
+{
+  "id": "chittagong",
+  "order": 12,
+  "job": "Port worker",
+  "place": "Chittagong",
+  "bn": "চট্টগ্রাম",
+  "goal": "Book a shift at Gate 1. Have her ready by high water",
+  "keys": [["J", "Shift board"], ["E", "Work, lift, load"], ["M", "Port chart"]],
+  "icon": "container",
+  "pin": [91.806, 22.303],
+  "stops": ["chattogram"],
+  "first": ["new", "start"],
+  "pause": "continue",
+  "source": {
+    "folder": "../chittagong",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\chittagong",
+    "repo": "https://github.com/tanzir71/chittagong",
+    "commit": "f212faf76ccf8723c29da4b09cb50a9e3ad4c611",
+    "live": "https://tanzir71.github.io/chittagong/"
+  },
+  "saveKey": "high-water.ctg-port",
+  "models": "ctg-port/models",
+  "person": {
+    "m": "docker",
+    "f": "docker_woman"
+  }
+}

@@ -6,18 +6,6 @@ Building a game somewhere else that should join later? Copy `handover/for-cousin
 
 A **cousin** is a small game that stands on its own, in its own folder and repo. Open Bengal shows it as a place: a pin on the map, a trade you can take up, your own face in its clothes, your purse in its pocket. The cousin does not know this. It only keeps the contract in `handover/for-cousins/OPEN_BENGAL.md`.
 
-## Waiting to join
-
-Being built in their own folders, to be brought in here when they are done. **Do not build them from this project**, and do not make `src/cousins` folders for them until they are.
-
-| id | Folder | Nearest stop | When it is built |
-|---|---|---|---|
-| chittagong | `C:\Users\tanzir\Desktop\game-stack\chittagong` | `chattogram` | B, then C |
-| bogura | `C:\Users\tanzir\Desktop\game-stack\bogura` | `bogura` | B, then C |
-| rajshahi | `C:\Users\tanzir\Desktop\game-stack\rajshahi` | `rajshahi` | B, then C |
-
-Their handovers should carry `handover/for-cousins/OPEN_BENGAL.md`. If one was built without it, B says what to change.
-
 ## Which of the three is it?
 
 | They want | Do |
@@ -45,7 +33,7 @@ Build the game in `../<id>` until it is fun by itself, with its own repo and its
 ## B. Bring in one that exists
 
 1. `node handover/tools/check-cousin.mjs ../<folder>`. It changes nothing. Each line marked FIX says what does not fit and what to do. Make those changes **in the game's own folder**, and only with the owner's yes: it is a finished game with its own players. If a change there is not wanted, handle it in `public/places/bridge.js` for that id and write down why.
-2. Make `src/cousins/<id>/cousin.json` and `adapter.ts`. Copy the nearest one: `kuakata` for a game with its own map, `rivers` for one on the country map itself, `sky` for one without money.
+2. Make `src/cousins/<id>/cousin.json` and `adapter.ts`. Copy the nearest one: `kuakata` for a game with its own map, `rivers` for one on the country map itself, `sky` for one without money, `khulna` for one built as a district with its own small host.
 
 ### cousin.json
 
@@ -56,13 +44,14 @@ Build the game in `../<id>` until it is fun by itself, with its own repo and its
 | `job`, `place`, `bn` | "Tea stall keeper", "Sreemangal", "শ্রীমঙ্গল". Job at most three words |
 | `goal` | What to do there, for somebody who has never been, in one line of at most 60 letters. It is the first thing they read |
 | `keys` | The three keys that matter first: `["E", "Work the net"]`. At most 26 letters each |
-| `pause` | The `data-act` of the button on its pause card that goes back to play |
+| `pause` | The `data-act` of the button on its pause card that goes back to play. `data-do`, `data-menu` and `data-action` work too |
 | `icon` | Use an existing icon name from `src/ui/icons.ts`, such as `pin` |
 | `pin` | Longitude, latitude. Nudge it if it covers a neighbour on the map |
 | `stops` | Stops from `public/world/stops.json`. Each gets a sign and an entrance. The first is the destination for map bookings |
 | `first` | The `data-act` names that start a first run, in the order they are pressed |
 | `source` | `folder` from here, `onOwnersPc` in full, `repo`, `commit` in full, `live` |
 | `saveKey` | The start of its storage keys |
+| `models` | Only if its models are not in `public/models`: the folder inside `public` that has its `manifest.json`, such as `ctg-port/models` |
 | `person` | The names of its man and woman models. `grow` if its people stand shorter than 1.97 m, `dye` to change cloth colours if another trade already wears them |
 | `country` | Only for a game on the country map itself: `"shares"` |
 

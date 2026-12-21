@@ -1,0 +1,306 @@
+.ctg-port {
+  .goal-dot {
+    background: var(--mustard);
+    border: 2px solid var(--ink);
+    width: 10px;
+    height: 10px;
+  }
+  #rotate {
+    display: none;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .options.keys {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .credits {
+    overflow-wrap: anywhere;
+  }
+  &.clear-type :is(.t-body, .t-title, .btn, .t-head, .t-hero, .t-big, .mark, .dialog, .cap) {
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+  &.clear-type :is(.t-head, .t-big, .t-hero, h1) {
+    font-size: 24px;
+    font-weight: 700;
+  }
+  &.safe .red {
+    color: var(--paper);
+    background: var(--ink);
+    text-decoration: underline double;
+  }
+  &.safe .red:before {
+    content: '! ';
+  }
+  &.safe .selected {
+    outline: 4px double var(--ink);
+  }
+  &.reduced * {
+    animation: none !important;
+    transition: none !important;
+  }
+  &.reduced button {
+    transform: none;
+  }
+  .mark {
+    right: max(env(safe-area-inset-right), 24px);
+    bottom: max(env(safe-area-inset-bottom), 12px);
+  }
+  .btn:focus-visible,
+  .offer:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 2px;
+  }
+  @media (min-width: 2201px) {
+    #port,
+    #menu {
+      zoom: 1.5;
+    }
+  }
+  @media (min-width: 3300px) {
+    #port,
+    #menu {
+      zoom: 2;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 700px) {
+    &:not(.overlay) #rotate {
+      display: flex;
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      padding: 8px;
+      width: max-content;
+      pointer-events: none;
+    }
+    .home {
+      max-width: calc(100vw - 32px);
+      margin: 0;
+    }
+    .home > .row,
+    .board > .row {
+      flex-wrap: wrap;
+    }
+    .credit {
+      max-width: calc(100% - 32px);
+      bottom: 40px;
+    }
+    #menu {
+      padding-bottom: 100px !important;
+    }
+    [data-name='Place sign'] {
+      max-width: 55%;
+      overflow: hidden;
+    }
+    [data-name='Place sign'] > .row {
+      display: none;
+    }
+    [data-name='Job strip'] {
+      left: 10px !important;
+      top: 100px !important;
+    }
+    .side {
+      top: 175px;
+      max-height: calc(100dvh - 360px);
+    }
+    .actions {
+      bottom: 100px;
+    }
+  }
+  @media (max-width: 900px), (max-height: 540px) {
+    .mark {
+      right: max(env(safe-area-inset-right), 14px);
+      bottom: max(env(safe-area-inset-bottom), 6px);
+    }
+    .stick {
+      left: max(14px, env(safe-area-inset-left));
+      bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    #menu {
+      padding: 6px max(env(safe-area-inset-right), 8px) 40px max(env(safe-area-inset-left), 8px) !important;
+    }
+    .home {
+      gap: 4px;
+    }
+    .home .btn {
+      height: 38px;
+    }
+    .home h1 {
+      margin-bottom: 0;
+    }
+    .credit {
+      font-family: 'ctg-Jersey 10';
+      line-height: 16px;
+    }
+    .pause {
+      display: flex;
+      gap: 4px;
+      top: 62px;
+      right: max(8px, env(safe-area-inset-right));
+    }
+    [data-name='Place sign'] {
+      left: max(8px, env(safe-area-inset-left)) !important;
+      gap: 0;
+      padding: 0 4px !important;
+    }
+    [data-name='Place sign'] > .row {
+      padding-top: 0 !important;
+    }
+    [data-name='Tide'] {
+      height: 18px !important;
+      overflow: hidden;
+      max-width: 100px;
+    }
+    [data-name='State'] {
+      padding: 0 4px !important;
+      gap: 6px;
+      bottom: max(env(safe-area-inset-bottom), 4px) !important;
+      max-width: 260px;
+    }
+    [data-name='Meters'] .bar i:nth-child(even) {
+      display: none;
+    }
+    [data-name='State'] .t-head,
+    [data-name='Score'] .t-head {
+      font-size: 27px;
+      line-height: 24px;
+    }
+    .side {
+      right: max(8px, env(safe-area-inset-right));
+      top: 106px;
+      max-height: calc(100dvh - 150px);
+      overflow: auto;
+    }
+    .side > .col {
+      gap: 4px;
+      padding: 4px !important;
+    }
+    .offers.board {
+      gap: 4px;
+      padding-top: 6px;
+      padding-bottom: 32px;
+    }
+    .offers.board h2 {
+      font-size: 37.333px;
+      line-height: 32px;
+    }
+    .offers.board > .t-body:last-child {
+      display: none;
+    }
+    .offers.board .offer {
+      padding: 0 6px;
+      gap: 6px;
+    }
+    .offers.board .offer > .col {
+      gap: 0;
+    }
+    .offers.board .offer > .t-head {
+      width: 20px;
+      font: 27px/24px 'ctg-Jersey 15';
+    }
+    .offers.board .offer > .col > .row .t-title {
+      font: 18.667px/20px 'ctg-Jersey 10';
+    }
+    .offers.board .offer .ic {
+      width: 18px;
+      height: 18px;
+    }
+    .board {
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+    .actions {
+      bottom: 58px;
+      right: max(12px, env(safe-area-inset-right));
+      max-width: 268px;
+      gap: 4px;
+    }
+    .home svg {
+      height: min(26dvh, 132px);
+      width: auto;
+    }
+    .options.keys {
+      grid-template-columns: 1fr 1fr;
+    }
+    .legend {
+      max-width: 34%;
+    }
+  }
+  @media (orientation: landscape) and (max-width: 900px) {
+    [data-name='Job strip'] {
+      left: 33% !important;
+      max-width: 44%;
+      top: 8px !important;
+    }
+    [data-name='Job strip'] [data-name='Divider'],
+    [data-name='Job strip'] [data-name='Divider'] + span {
+      display: none;
+    }
+    [data-name='Place sign'] {
+      max-width: 31%;
+      overflow: hidden;
+    }
+    [data-name='Place sign'] .row {
+      max-width: 100%;
+    }
+  }
+}
+
+.ctg-port .work-list {
+  max-height: calc(100dvh - 390px);
+  min-height: 120px;
+  overflow: auto;
+  touch-action: pan-y;
+}
+@media (orientation: landscape) and ((max-width: 900px) or (max-height:540px)) {
+  .ctg-port #port:has(.tall) {
+    .tall {
+      top: max(env(safe-area-inset-top), 8px);
+      max-height: calc(100dvh - 42px);
+      max-width: 52vw;
+    }
+    .tall > .col {
+      gap: 2px;
+    }
+    .tall [data-key^='row'].cell {
+      gap: 2px;
+    }
+    .tall [data-key^='row'].cell > span[data-name] {
+      height: 22px !important;
+    }
+    .tall .work-list {
+      max-height: calc(100dvh - 194px);
+      min-height: 64px;
+    }
+    [data-name='Score'] {
+      display: none;
+    }
+    [data-name='State'] {
+      left: 20% !important;
+    }
+    [data-name='Job strip'] {
+      left: 8px !important;
+      top: 110px !important;
+      transform: none !important;
+    }
+    .pause {
+      top: auto;
+      bottom: 76px;
+      left: 8px;
+      right: auto;
+    }
+    .toast {
+      top: 48%;
+      left: 23%;
+      max-width: 42vw;
+    }
+  }
+  .ctg-port #port:has(.tall, .board, .chart) ~ #controls {
+    display: none;
+  }
+}

@@ -99,3 +99,20 @@ Confirmed that the game reused all five response bodies, that Work opened the pi
 Removed the separate top-right trade shortcut. The road now highlights **J · Take a job** on the action bar and the arrival card when the stop has a local trade. On touch the button reads **Take a job**. Departures stays primary at other stops. The job board still lists local trades first. Kept the physical signs and E interaction, the map, and the separate ferry and border controls.
 
 Reused the existing entrance data, the settings key lookup, the road controls from reference/ui and the stable HUD pattern from the pilot game. Checked the reuse map, src/ui, reference/ui and places for a way to keep the arrival card above wrapped controls. The action row now reports its height when it resizes. The browser check covers the highlighted button, ordinary stops, crossing controls, narrow layouts and opening the Kolkata food cart from the board. Next, include portrait and landscape in the physical phone checks.
+
+## J1 · Twelve trades
+
+Applied the supplied joining patch to 7da98ec. Imported only the games below, with the existing importer, model indexer, wardrobe and portrait generator. Each source matched its recorded commit. No builds or edits ran inside the standalone games.
+
+| Game | Commit | Trade | Stops |
+|---|---|---|---|
+| Madhumas | 7570f3a | Mango grower | Rajshahi, Chapai, Natore |
+| Doi Pata | 40cc8a4 | Doi maker | Bogura |
+| Jonaki | 666ec7d | Farmer | Khulna |
+| High Water | f212faf | Port worker | Chattogram |
+
+Reused the role registry, stage and common purse. The supplied adapters read the original saves. The shared bridge recognises the two additional button attributes. The supplied icon definitions, nested model paths, clothes, scrolling lineup and map pins use the normal UI. The build includes zzfx 1.4.0. Vite serves the port's compressed files unmodified and warns about High Water's nested blink rule.
+
+The build completed with 809 indexed models, 14 outfits per character and eight new portraits. All four individual contract checks reported “fits”. A new life in the Chrome preview showed twelve pins. Entering each trade from K and returning with K worked without console errors. The road purse was Tk 1,500 after each return. Bogura needed Back to play as expected. The supplied reference icons accompany the patch so the contract check also works in a fresh checkout.
+
+Next is J2, covering every trade and switch, journeys, offline play, arrival pictures and remaining gaps.

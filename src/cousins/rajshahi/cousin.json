@@ -1,0 +1,27 @@
+{
+  "id": "rajshahi",
+  "order": 9,
+  "job": "Mango grower",
+  "place": "Rajshahi",
+  "bn": "রাজশাহী",
+  "goal": "Pick mangoes on their day and sell by the true kilo",
+  "keys": [["F", "Pull when it rests"], ["E", "Empty the net, load, sell"], ["M", "Chart and calendar"]],
+  "icon": "mango",
+  "pin": [88.6, 24.37],
+  "stops": ["rajshahi", "chapai", "natore"],
+  "first": ["new", "start"],
+  "pause": "play",
+  "source": {
+    "folder": "../rajshahi",
+    "onOwnersPc": "C:\\Users\\tanzir\\Desktop\\game-stack\\rajshahi",
+    "repo": "https://github.com/tanzir71/madhumas",
+    "commit": "7570f3a29e44f85804a1002e09b840248582e2da",
+    "live": "https://tanzir71.github.io/madhumas/"
+  },
+  "saveKey": "madhumas",
+  "person": {
+    "m": "farmer_man",
+    "f": "farmer_woman",
+    "dye": {"shirt": "#d6c38b", "cloth": "#557a45"}
+  }
+}
