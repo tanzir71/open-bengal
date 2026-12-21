@@ -38,7 +38,45 @@
   }
   // 4. One watermark, the host's. Nothing shows until the game is in play, so its title screen is never seen.
   const css = document.createElement('style')
-  css.textContent = '.mark{display:none!important} html:not(.ob-live) body>*{opacity:0!important}'
+  // Keep the original controls and rotation hints apart inside the embedded phone view.
+  css.textContent = `
+    .mark { display: none !important }
+    html:not(.ob-live) body > * { opacity: 0 !important }
+    @media (max-width: 900px), (pointer: coarse) {
+      body[data-page="pause"] > #notice { top: 9% }
+      #port:has(.board) ~ #controls .stick { display: none }
+    }
+    @media (orientation: portrait) and (max-width: 660px) {
+      #district ~ #rotate { top: max(124px, 22%); bottom: auto }
+      #district ~ #overlay:not(:empty) ~ #rotate,
+      #district:has(.side:not(:empty), .modal:not(:empty), .brief) ~ #rotate,
+      #port:has(.board, .side, .chart, [data-name="Job strip"]) ~ #rotate { display: none }
+      #district .guide { bottom: 148px }
+      #port ~ #rotate { top: max(136px, 22%) }
+      #port .actions { bottom: 136px }
+      #port [data-name="State"] {
+        left: auto !important;
+        right: 12px !important;
+        bottom: 24px !important;
+        transform: none;
+      }
+      #game:has(#alerts) #hud [data-name="State"] { bottom: 144px !important }
+      #game #hud .tip { top: auto; bottom: 228px }
+      main#game:has(#menu:empty):has(.shortcuts)::after { top: max(180px, 28%) }
+      body.play:has(#controls .buttons)::before { top: 220px }
+      #hud:has([data-name="Helm"]) [data-name="Place sign"] {
+        max-width: calc(100% - 194px);
+        flex-direction: column;
+        gap: 0;
+        align-items: start;
+      }
+      #hud:has([data-name="Helm"]) [data-name="Place sign"] .t-title {
+        font: 18.667px/20px 'Jersey 10';
+        white-space: normal;
+      }
+      #hud:has([data-name="Helm"]) [data-name="Helm"] { top: 110px !important }
+    }
+  `
   document.head.append(css)
   // The attributes the family's games name their buttons with. Chittagong and Khulna were built with data-menu and data-action.
   const NAMES = ['act', 'do', 'menu', 'action']

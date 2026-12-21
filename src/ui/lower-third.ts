@@ -1,5 +1,5 @@
-// The one place where the player is told what to do. It sits over the road and over every trade alike, lower left, where none of
-// the eight games has anything but its gauges. It never takes a click or a key.
+// Shared goals sit above the road controls and below the mobile trade viewport.
+// The message never takes a click or a key.
 import { bangla, icon, panelCss } from './pixel'
 import './pixel.css'
 import './lower-third.css'

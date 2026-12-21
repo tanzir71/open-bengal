@@ -382,3 +382,95 @@ summary {
     padding-inline: 3vw;
   }
 }
+
+/* A trade owns its entire viewport, including both thumb zones. Keep the shared
+   controls in a separate row. A hidden goal keeps its space so the camera stays put. */
+@media (max-width: 900px), (pointer: coarse) {
+  body:has(#stage > iframe) {
+    display: grid;
+    height: 100dvh;
+    padding: var(--t) env(safe-area-inset-right) var(--b) env(safe-area-inset-left);
+    grid-template:
+      'game game game' minmax(0, 1fr)
+      'map goal mark' minmax(48px, auto) / auto minmax(0, 1fr) auto;
+    column-gap: 8px;
+    align-items: center;
+
+    #stage {
+      grid-area: game;
+      position: relative;
+      align-self: stretch;
+      overflow: hidden;
+      container-type: size;
+    }
+    /* Leave room for the trades' original landscape controls on short phones.
+       Size the frame by the remaining space, including when a safe inset changes. */
+    @container (orientation: landscape) and (height < 380px) {
+      iframe {
+        zoom: 0.88;
+      }
+    }
+    @container (orientation: landscape) and (height < 334px) {
+      iframe {
+        zoom: 0.8;
+      }
+    }
+    @container (orientation: landscape) and (height < 304px) {
+      iframe {
+        zoom: 0.7;
+      }
+    }
+    @container (orientation: portrait) and (width < 360px) {
+      iframe {
+        zoom: 0.88;
+      }
+    }
+    #switch,
+    .mark,
+    .lower-third {
+      position: static;
+      margin: 0;
+    }
+    #switch {
+      grid-area: map;
+      margin-left: 8px;
+      min-height: 44px;
+    }
+    .mark {
+      grid-area: mark;
+      margin-right: 12px;
+    }
+    .lower-third {
+      grid-area: goal;
+      width: auto;
+      max-width: none;
+      text-align: center;
+      translate: unset;
+      transform: none;
+      overflow-wrap: anywhere;
+    }
+    .lower-third > .p-ink {
+      border: 0;
+      padding: 0;
+      justify-content: center;
+    }
+    &:not(.clear) :is(#switch, .lower-third .t-title) {
+      font: 18.667px/20px 'Jersey 10';
+    }
+    .lower-third :is(.who, .key) {
+      display: none;
+    }
+    @media (max-width: 540px) {
+      grid-template:
+        'game game' minmax(0, 1fr)
+        'goal goal' minmax(40px, auto)
+        'map mark' 48px / 1fr auto;
+      #switch {
+        justify-self: start;
+      }
+      .lower-third {
+        padding-inline: 12px;
+      }
+    }
+  }
+}

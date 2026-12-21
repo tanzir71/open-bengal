@@ -27,7 +27,6 @@ These are the open items from the joining handover. The four original games are 
 | Port worker on the trades card | The man's legs end at 0.34 m and his shorts start at 0.51 m. The gap is clearest on the card. Any repair to `docker.glb` and `lasher_b` belongs in High Water's model kit, with its owner's decision. |
 | Leaving a district | Sonadanga opens Jonaki's “Beyond Khulna” card. The port exit has no road connection. Use K and **Return to road**. Linking either exit to a stop would require work in the shared bridge. |
 | Doi Pata | The game opens its own pause card on return. Choose **Back to play** to continue. The arrival goal can appear alongside it. |
-| Small screens | At 844 × 390 the arrival goal briefly covers part of Jonaki's “Pick okra” prompt. In High Water it touches the top left of **Sampan**. The **J · Jobs** row was readable in this capture but can overlap at other widths. **Map and trades** also covers part of the games' top-right displays. Check spacing on physical phones. |
 | Time away | Each trade waits where it was left. Jonaki's neighbour care through `passTime(..., { away: true })` stays inactive. |
 | Port dues | High Water takes dues from the working pocket, which includes the shared purse. Spending time in port can reduce what comes back. |
 | Port animation | High Water nests `@keyframes blink` inside `.ctg-port`. Vite warns and browsers drop the animation. The fix belongs in the original stylesheet. |

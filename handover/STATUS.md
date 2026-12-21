@@ -193,3 +193,15 @@ Ran `check:frame` with `ALL=1` and `VERBOSE=1` on both layouts. All 76 stops and
 ### Changes and next steps
 
 J2 adds the eight captures and these notes. No gameplay, source-game or check code changed. All nine joining items are in [open gaps](open-gaps.md). Next, measure sustained play and cold network loads on Android Chrome and iPhone Safari, review the overlapping controls on those screens and have a native reader check the Bangla signs and goals.
+
+## Mobile trade controls
+
+The arrival goal, reminders, pause goal, **Map and trades** and the tanziro.com link now occupy a row below an open trade on phones. Narrow screens put the goal on its own line. The space stays reserved when the message fades. Short landscape screens scale the embedded view to leave room for the game's controls. The road and desktop keep their existing layouts.
+
+Reused the lower third, mobile safe insets and pixel controls from Open Bengal and the shared bridge's embedded styles. Checked the reuse map, reference phone layouts and the games' existing HUD styles. In [Khulna](../arrivals/844-in-khulna.png) the okra direction and farm controls remain visible. In [Chittagong](../arrivals/844-in-chittagong.png) the rotation hint and joystick clear the job board. The bridge also separates cramped portrait signs, meters, directions and pause messages in Sonargaon, Sylhet, Rajshahi and Bogura. No changes to the original games, imported copies or adapters.
+
+- Built the Pages site and refreshed the four 844 × 390 arrival pictures. The [original J2 captures](https://github.com/tanzir71/open-bengal/tree/de58c61/arrivals) show the earlier overlaps.
+- Added `node handover/tools/trade-ui-check.mjs`, based on the arrival and play tools. All 12 trades passed at 844 × 390, 932 × 430, 667 × 375, 568 × 320, 320 × 568, 360 × 740 and 390 × 844. These 84 Chrome touch viewport checks cover shared controls and common HUD elements on entry. Also checked Clear type in both orientations, pause and reminder messages, hiding the goal, the port board and returning to the road.
+- Separately tapped pause and the job controls on the farm and at the port at 844 × 390, 568 × 320, 390 × 844 and 320 × 568. The farm pointed to the Sahas board. All three port offers could be selected and **Leave** returned to play. The road purse stayed at Tk 1,500. The desktop and touch play checks passed with four-second rides.
+
+Next, try physical phones with a notch and browser controls visible. Some trades still ask players to turn sideways by design.
